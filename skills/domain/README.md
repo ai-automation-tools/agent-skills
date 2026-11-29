@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/tier-domain-F59E0B?style=for-the-badge" alt="Domain tier">
-  <img src="https://img.shields.io/badge/skills-20-0078D4?style=for-the-badge" alt="20 skills">
+  <img src="https://img.shields.io/badge/skills-22-0078D4?style=for-the-badge" alt="22 skills">
   <img src="https://img.shields.io/badge/scope-user,_opt--in-8B5CF6?style=for-the-badge" alt="User scope, opt-in">
   <a href="../core/README.md"><img src="https://img.shields.io/badge/↔-Core_skills-2ea44f?style=for-the-badge" alt="Core skills"></a>
   <a href="../../README.md"><img src="https://img.shields.io/badge/↩-repository_root-6B7280?style=for-the-badge" alt="Repository root"></a>
@@ -53,6 +53,8 @@ source changes. [`docs/HARVEST.md`](../../docs/HARVEST.md) lists every one with 
 | **Security** | [`vulnerability-disclosure`](./security/vulnerability-disclosure/SKILL.md) | security-agent | Run coordinated disclosure — report a flaw to its owner, negotiate a timeline and embargo, request a CVE, or stand up an inbound disclosure process. |
 | **Security** | [`security-report-writing`](./security/security-report-writing/SKILL.md) | security-agent | Turn verified findings into a client-ready report — one-page executive summary, impact-and-fix findings, honest severity, redaction. |
 | **Security** | [`security-metrics-and-posture`](./security/security-metrics-and-posture/SKILL.md) | security-agent | Measure a security program over time — decision-driving metrics, remediation SLAs and MTTR, a living risk register, honest trend reporting to leadership. |
+| **Security** | [`grc-and-compliance`](./security/grc-and-compliance/SKILL.md) | security-agent | Do GRC work that survives an audit — risk scoring, control mapping across NIST CSF, ISO 27001, SOC 2 and CIS, honest gap analysis, evidence per control, vendor risk. |
+| **Security** | [`threat-intelligence`](./security/threat-intelligence/SKILL.md) | security-agent | Produce and consume threat intel — the intelligence cycle, IOC enrichment, STIX/TAXII and MISP, Diamond/Kill Chain/ATT&CK, scored sources, attribution with confidence levels. |
 | **Media** | [`post-publish-analytics`](./media/post-publish-analytics/SKILL.md) | media-agent | Turn post-publish numbers into the next decision — reach vs engagement vs conversion, retention curves, fair thumbnail and title A/B tests. |
 | **Media** | [`captions-and-accessibility`](./media/captions-and-accessibility/SKILL.md) | media-agent | Make media usable by everyone and verify it — accurate captions, alt text, contrast, safe-area, audio description. |
 | **Media** | [`media-rights-and-licensing`](./media/media-rights-and-licensing/SKILL.md) | media-agent | Establish that every music, footage, font, AI-generated, or likeness element is cleared, and record it, before publishing. |

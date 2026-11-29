@@ -1,10 +1,10 @@
 # Org skill catalog
 
-Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-11-27 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
+Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-11-29 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
 
 **Kinds:** `Core` / `Domain` are this repo's tiers. `portable` = a repo's `skills/` (travels; installable elsewhere). `wired` = `.claude/skills/` (loads only inside that repo; `+ .agents` = also mirrored for Codex and Antigravity). `bundled` = shipped inside app source. **Copies:** `=` the other repo's folder is byte-identical, `≠` it has drifted, `≈` a third-party skill each repo vendors on its own (not drift).
 
-**86 skills** (88 folders) in **12 of 20 repos**. Drifted copies: **0**.
+**88 skills** (90 folders) in **14 of 22 repos**. Drifted copies: **0**.
 
 ## agent-skills (public)
 
@@ -125,6 +125,18 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
 | [**ghost-grant**](https://github.com/ai-automation-tools/ghost-grant/tree/main/skills/ghost-grant) | portable | — | Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. |
+
+## mcp-frisk (public)
+
+| Skill | Kind | Copies | What it does |
+|:---|:---|:---|:---|
+| [**mcp-frisk**](https://github.com/ai-automation-tools/mcp-frisk/tree/main/skills/mcp-frisk) | portable | — | Install, run and read mcp-frisk (CLI `mcpfrisk`), an offline linter for MCP config files |
+
+## mcp-tool-rugpull-gate (public)
+
+| Skill | Kind | Copies | What it does |
+|:---|:---|:---|:---|
+| [**mcp-tool-rugpull-gate**](https://github.com/ai-automation-tools/mcp-tool-rugpull-gate/tree/main/skills/mcp-tool-rugpull-gate) | portable | — | Run mcp-tool-rugpull-gate (CLI `rugpull-gate`), an offline lock file for MCP tool definitions |
 
 ## project-hub (public)
 
