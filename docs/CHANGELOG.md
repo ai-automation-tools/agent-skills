@@ -26,6 +26,9 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 
 ## Unreleased
 
+**Fixed**
+- `docs/UPSTREAMS.md`: the opencode release check points at `github.com/anomalyco/opencode/releases`; `sst/opencode` now redirects there. The Kimi row names both docs sites. Every upstream row re-read 2026-12-01 with no other drift.
+
 **Changed**
 - `agent-workspace-builder` and `repo-docs-builder`: the standard drops `CLAUDE.md`. Claude Code reads `AGENTS.md` directly, so a workspace keeps one agent doc and puts Claude-only notes in a closing *Claude Code only* section. `check-structure.py` now fails on a `CLAUDE.md` (it used to require one), `check-org-layout.py` flags one, `assets/CLAUDE.md` is gone, and the SKILL, standard reference, AGENTS.md template, upkeep prompt and showcase say so. The six org agent workspaces carry the new script in the same change.
 
