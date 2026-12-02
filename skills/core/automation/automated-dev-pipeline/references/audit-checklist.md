@@ -75,6 +75,7 @@ schedule is a claim to verify, not evidence.
 ## 8. Feedback
 
 - [ ] Does every runner write a `start` and an `end` record to one run history that isn't pruned with the logs? List each `start` with no `end`: those are silent deaths
+- [ ] Is a missed run (a due slot with no `start` record at all) found by a script that computes each due slot from the trigger's own interval, not by a model comparing last-run times with a scheduler's summary listing? Summaries label an every-two-weeks trigger "weekly", so the model flags a healthy task as missed or lets a dead one pass
 - [ ] Is a non-zero session exit with no commits reported as `failed`? grep the logs for `API Error` beside a "quiet" outcome
 - [ ] Does a run cut off by the plan's usage limit get one rerun after the reset? grep the `failed` runs' logs for the limit message: each one without a later rerun is a lost week
 - [ ] Which tool errors recur across runs (quoting, `/tmp`, refused deletes, oversized reads)? Is each one in the shared traps file?
