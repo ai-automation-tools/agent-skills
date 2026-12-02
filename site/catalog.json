@@ -5,7 +5,7 @@
   "install": "pwsh scripts/install-skills.ps1 [-Core | -Domain] [-Skill <name>]  (-Core includes the tool skills)",
   "counts": {
     "core": 13,
-    "domain": 20,
+    "domain": 22,
     "tool": 6
   },
   "skills": [
@@ -310,6 +310,16 @@
       "has_references": false
     },
     {
+      "name": "grc-and-compliance",
+      "tier": "domain",
+      "group": "security",
+      "description": "Use for governance, risk, and compliance work — risk assessment and scoring, control mapping across NIST CSF 2.0 / ISO 27001:2022 / SOC 2 / CIS Controls v8, gap analysis, audit-evidence preparation, and policy generation — because the default failure is compliance theater: a wall of \"controls\" and a green dashboard that maps to no real risk and produces no evidence an auditor accepts, so the org is certified and still exposed. A control that isn't implemented, evidenced, and owned is a checkbox, not a control. Triggered by \"risk assessment\", \"control mapping\", \"NIST CSF / ISO 27001 / SOC 2 / CIS\", \"gap analysis\", \"audit readiness\", \"compliance\", \"write a security policy\", \"vendor risk\".",
+      "path": "skills/domain/security/grc-and-compliance",
+      "has_scripts": false,
+      "has_evals": false,
+      "has_references": false
+    },
+    {
       "name": "security-metrics-and-posture",
       "tier": "domain",
       "group": "security",
@@ -325,6 +335,16 @@
       "group": "security",
       "description": "Turn verified findings into a client-ready security report that gets read and acted on — an executive summary a non-technical decision-maker can act from, findings structured so each carries impact, evidence, and a verifiable fix, correct severity communication, and redaction that keeps secrets and raw exploit detail out of a document that will be forwarded. Use when writing up an assessment, drafting the executive summary, structuring findings, or reviewing a report before it leaves.",
       "path": "skills/domain/security/security-report-writing",
+      "has_scripts": false,
+      "has_evals": false,
+      "has_references": false
+    },
+    {
+      "name": "threat-intelligence",
+      "tier": "domain",
+      "group": "security",
+      "description": "Use when producing or consuming cyber threat intelligence — the intelligence cycle, IOC extraction/normalization/enrichment, STIX/TAXII and MISP, structured analytic models (Diamond, Kill Chain, ATT&CK), source and confidence scoring, actor/campaign tracking, and finished reporting — because the default failure is a pile of indicators with no assessment: a list of IPs and hashes tells a defender nothing about who, why, or what to do, and unscored attribution stated as fact is how CTI misleads instead of informs. Triggered by \"threat intel\", \"CTI\", \"IOCs\", \"STIX/TAXII\", \"MISP\", \"who is this actor\", \"attribution\", \"enrich these indicators\", \"intel report\", \"Diamond Model\".",
+      "path": "skills/domain/security/threat-intelligence",
       "has_scripts": false,
       "has_evals": false,
       "has_references": false
