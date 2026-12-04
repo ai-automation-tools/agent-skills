@@ -76,7 +76,8 @@ def kind(repo: str, folder: str) -> str:
         return folder.split("/")[1].capitalize()  # Core / Domain
     if folder.startswith(".claude/skills/"):
         return "wired"
-    if folder.startswith("skills/"):
+    # A suite repo (nhi-toolkit, mcp-toolkit) keeps each tool's skills in tools/<tool>/skills/.
+    if folder.startswith("skills/") or (folder.startswith("tools/") and folder.split("/")[2:3] == ["skills"]):
         return "portable"
     return "bundled"
 
@@ -191,6 +192,8 @@ def self_check() -> int:
     assert kind("agent-skills", "skills/domain/api/x") == "Domain"
     assert kind("roundtable", ".claude/skills/x") == "wired"
     assert kind("cronsole", "skills/x") == "portable"
+    assert kind("mcp-toolkit", "tools/mcp-frisk/skills/x") == "portable"
+    assert kind("mcp-toolkit", "tools/mcp-frisk/src/skills/x") == "bundled"
     assert kind("cronsole", "backend/src/tools/x") == "bundled"
     md = '---\nname: x\ndescription: >-\n  Use when testing a longer thing — not other things. More.\nlicense: MIT\n---\nbody'
     assert description(md) == "Use when testing a longer thing", description(md)
