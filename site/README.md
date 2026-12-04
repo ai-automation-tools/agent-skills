@@ -19,13 +19,14 @@ Three files, an icon and an image folder. No framework, no `package.json`, nothi
 
 | File | What it is |
 |:---|:---|
-| [**index.html**](./index.html) | The page: hero, the Core skill cards, the Domain and Project lists, the install commands, and a Resources block linking the repo's docs and the org home. Everything renders before JavaScript runs. The cards, filter chips, lists and counts sit between `<!-- gen:… -->` markers and are **generated** — don't hand-edit inside them. |
+| [**index.html**](./index.html) | The page: hero, the Core skill cards, the Domain and Project lists, the install commands, the Schedule it list of Cronsole templates, and a Resources block linking the repo's docs and the org home. Everything renders before JavaScript runs. The cards, filter chips, lists and counts sit between `<!-- gen:… -->` markers and are **generated** — don't hand-edit inside them. |
 | [**showcase.json**](./showcase.json) | The hand-written card copy: each Core skill's glyph, tagline, feature bullets and screenshot `alt` text, plus the glyph for each Domain and Project group. Card order follows this file. |
 | [**styles.css**](./styles.css) | The org house style (the [`web-house-style`](../skills/core/web/web-house-style/SKILL.md) skill): its dark token block and the `html.light` block, Inter + JetBrains Mono, the dot-grid ground, and this site's amber accent. Rules below the tokens use token names only. A card takes its colour from its `data-category`, which means a new category is one `--c-<name>` variable. |
 | [**favicon.svg**](./favicon.svg) | The Agent Skills icon from the shared icon set, used as the favicon and the top-bar mark. Copy it from the set again if it changes there; don't redraw it. |
 | [**script.js**](./script.js) | The Light \| Dark switch (key `agent-skills.theme`, dark by default), the phone menu sheet, scroll-spy, the typewriter hero, category filters, copy buttons, and the screenshot lightbox. |
 | [**assets/img/**](./assets/img/README.md) | The screenshots, plus the naming rules the page follows. |
 | [**assets/diagrams/**](./assets/diagrams/task-router.html) | Sources for any diagram that ships as an image. `task-router.html` is a 1600 × 1000 page that renders to `assets/img/task-router.webp`; edit it and screenshot it again if the tiers change. Also published pages that a skill's overview links to: `automated-dev-pipeline-workflow.html` is the interactive Archify diagram, generated from its JSON source in `resources/skill-data/` (don't hand-edit). |
+| [**registry/**](./registry/index.json) | The **generated** Cronsole catalog (Registry v1): `index.json`, one file per template, one pack, each with a sha256 over its exact bytes. `scripts/build-registry.py` writes it (`--check` in CI); never edit it by hand. The page's Schedule it section reads `registry/index.json` live, with a static item for no-JavaScript visitors. `registry-drift.yml` checks the hosted copy daily. |
 | [**CNAME**](./CNAME) | `agent-skills.ai-automation-tools.dev`. Shipped inside the published folder so the custom domain re-asserts itself on every deploy. |
 
 ## 🚀 Run it

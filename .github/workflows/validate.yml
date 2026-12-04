@@ -25,6 +25,9 @@ jobs:
       # the skills/ tree. Fails when a skill was added, renamed or removed without
       # re-running the generator, so the site can't fall behind the catalog.
       - run: python scripts/build-showcase.py --check
+      # The Cronsole catalog in site/registry/ is generated with a sha256 per file. Fails when
+      # build-registry.py changed without a rebuild, or a registry file was edited by hand.
+      - run: python scripts/build-registry.py --check
       # Every relative link in the READMEs, docs/ and the showcase page, plus the
       # showcase's GitHub links back into this repo, must point at a real path.
       # Case-sensitive, so a renamed skill fails here instead of 404ing quietly.

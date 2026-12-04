@@ -60,6 +60,7 @@
       <a href="#domains">Domains</a>
       <a href="#projects">Projects</a>
       <a href="#install">Install</a>
+      <a href="#schedule">Schedule</a>
       <a href="#resources">Resources</a>
     </nav>
     <div class="topbar-right">
@@ -77,7 +78,7 @@
     </div>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Sections">
-    <a href="#catalog">Catalog</a><a href="#domains">Domains</a><a href="#projects">Projects</a><a href="#install">Install</a><a href="#resources">Resources</a>
+    <a href="#catalog">Catalog</a><a href="#domains">Domains</a><a href="#projects">Projects</a><a href="#install">Install</a><a href="#schedule">Schedule</a><a href="#resources">Resources</a>
   </nav>
 </header>
 
@@ -745,10 +746,39 @@
     </div>
   </section>
 
+  <!-- ────────────────────────── SCHEDULE ───────────────────────── -->
+  <section id="schedule">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><b>05</b> · Schedule it</p>
+      <h2>Keep every agent current with Cronsole</h2>
+      <p class="sub">
+        The site publishes a <a href="https://github.com/ai-automation-tools/cronsole" target="_blank" rel="noopener">Cronsole</a>
+        catalog. Download a template, import it under <strong>Templates → Import</strong>, point it at
+        your clone, and it pulls <code>main</code> and reinstalls the skills into every agent CLI on a
+        schedule. Each run overwrites the copies it installed before, so edit skills in the clone,
+        never in an installed copy. The list below is read live from
+        <a href="registry/index.json"><code>registry/index.json</code></a>.
+      </p>
+    </div>
+    <!-- Filled by script.js from registry/index.json; this item is what shows without JavaScript. -->
+    <ul class="proj-list reveal" id="registryList">
+      <li>
+        <a class="proj" href="registry/templates/agent-skills-update.json">
+          <span class="proj-glyph" aria-hidden="true">⏱️</span>
+          <span class="proj-main">
+            <span class="proj-name">Agent Skills: Update and Install</span>
+            <span class="proj-skills"><code>agent-skills-update</code><span>Pulls your agent-skills clone, then reinstalls its skills into every agent CLI on the machine.</span></span>
+          </span>
+          <span class="proj-go" aria-hidden="true">↓</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
   <!-- ────────────────────────── RESOURCES ──────────────────────── -->
   <section id="resources">
     <div class="sec-head reveal">
-      <p class="eyebrow"><b>05</b> · Resources</p>
+      <p class="eyebrow"><b>06</b> · Resources</p>
       <h2>Read the source</h2>
       <p class="sub">Everything on this page comes from the repository. These are the documents behind it, and the rest of the org.</p>
     </div>

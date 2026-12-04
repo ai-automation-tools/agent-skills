@@ -1,0 +1,27 @@
+name: Registry drift
+
+# Daily: is the Cronsole catalog the site serves (agent-skills.ai-automation-tools.dev/registry/) the
+# one on main? A Pages deploy that failed or never ran leaves site/registry/ correct and the public
+# copy stale, and nothing inside the repo can see that. A failure here means re-run the Showcase site
+# workflow on main.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'ai-automation-tools/agent-skills'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - name: Hosted catalog matches site/registry/
+        run: python scripts/check-registry-published.py

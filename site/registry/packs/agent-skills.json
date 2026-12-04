@@ -1,0 +1,65 @@
+{
+  "cronsoleCatalogVersion": "1.0",
+  "pack": {
+    "id": "agent-skills",
+    "name": "Agent Skills",
+    "description": "Keep the Agent Skills library current in every agent CLI on the machine."
+  },
+  "templates": [
+    {
+      "schemaVersion": "1.0",
+      "id": "agent-skills-update",
+      "name": "Agent Skills: Update and Install",
+      "description": "Pulls your agent-skills clone, then reinstalls its skills into every agent CLI on the machine. It installs what main holds into each skills folder whose CLI is present (~/.claude/skills, ~/.agents/skills, ~/.gemini/config/skills): the Core tier and its tool skills by default, or the Domain tier. Each run overwrites the copies earlier installs left there, so an edit made in an installed copy is lost; edit the skill in your clone instead. A same-named skill you wrote yourself is skipped, never replaced. For Core and Domain both, apply the template twice. Needs git and PowerShell 7 (pwsh) where it runs. When the pull can't fast-forward, the run fails and installs nothing.",
+      "runtime": "powershell",
+      "os": "cross-platform",
+      "category": "dev-workflow",
+      "tags": [
+        "agent-skills",
+        "claude-code",
+        "git",
+        "skills",
+        "update"
+      ],
+      "icon": "Download",
+      "trigger": {
+        "kind": "schedule",
+        "cron": "0 9 * * *"
+      },
+      "commandTemplate": "pwsh -NoProfile -Command \"git -C '{{clonePath}}' pull --ff-only; if ($LASTEXITCODE) { exit $LASTEXITCODE }; & '{{clonePath}}/scripts/install-skills.ps1' -AllAgents -Ref origin/main -{{tier}}; exit $LASTEXITCODE\"",
+      "parameters": [
+        {
+          "key": "clonePath",
+          "label": "agent-skills clone",
+          "type": "path",
+          "required": true,
+          "help": "Absolute path to your local clone of ai-automation-tools/agent-skills, checked out on main."
+        },
+        {
+          "key": "tier",
+          "label": "Tier",
+          "type": "select",
+          "options": [
+            "Core",
+            "Domain"
+          ],
+          "default": "Core",
+          "required": true,
+          "help": "Core: the portable skills and the tool skills. Domain: the field skills, opt-in."
+        }
+      ],
+      "compatibleTargets": [
+        "windows",
+        "cronsole-native",
+        "linux",
+        "macos"
+      ],
+      "execution": {
+        "timeoutSec": 600,
+        "retries": 0
+      },
+      "author": "ai-automation-tools",
+      "version": "0.1.0"
+    }
+  ]
+}
