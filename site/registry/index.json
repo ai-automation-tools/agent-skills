@@ -1,0 +1,40 @@
+{
+  "registryVersion": "1.0",
+  "templates": [
+    {
+      "id": "agent-skills-update",
+      "name": "Agent Skills: Update and Install",
+      "description": "Pulls your agent-skills clone, then reinstalls its skills into every agent CLI on the machine. It installs what main holds into each skills folder whose CLI is present (~/.claude/skills, ~/.agents/skills, ~/.gemini/config/skills): the Core tier and its tool skills by default, or the Domain tier. Each run overwrites the copies earlier installs left there, so an edit made in an installed copy is lost; edit the skill in your clone instead. A same-named skill you wrote yourself is skipped, never replaced. For Core and Domain both, apply the template twice. Needs git and PowerShell 7 (pwsh) where it runs. When the pull can't fast-forward, the run fails and installs nothing.",
+      "category": "dev-workflow",
+      "tags": [
+        "agent-skills",
+        "claude-code",
+        "git",
+        "skills",
+        "update"
+      ],
+      "runtime": "powershell",
+      "os": "cross-platform",
+      "compatibleTargets": [
+        "windows",
+        "cronsole-native",
+        "linux",
+        "macos"
+      ],
+      "path": "templates/agent-skills-update.json",
+      "sha256": "a0d70076f9038292a9b3a6d1fcb9c771f86f207e2194d072b9db7f152dda91fa"
+    }
+  ],
+  "packs": [
+    {
+      "id": "agent-skills",
+      "name": "Agent Skills",
+      "description": "Keep the Agent Skills library current in every agent CLI on the machine.",
+      "templateIds": [
+        "agent-skills-update"
+      ],
+      "path": "packs/agent-skills.json",
+      "sha256": "071deb792035d314a167f0cc84a8d698baded4c74a2762f966f861af0779bd10"
+    }
+  ]
+}

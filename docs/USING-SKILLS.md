@@ -88,6 +88,14 @@ Skills are picked up from an agent's skills directory. Three options:
    beside the destination and swapped in with renames, so a locked file leaves the old copy whole;
    the other skills still install and the run exits 1. `reports/`, `__pycache__/`, `.venv/` and
    `*.pyc` never ship. `-AllAgents`' target folders are in `scripts/install-targets.json`.
+
+   **On a schedule, with Cronsole.** The showcase site publishes a [Cronsole](https://github.com/ai-automation-tools/cronsole)
+   catalog at `https://agent-skills.ai-automation-tools.dev/registry/` (built by `scripts/build-registry.py`
+   into `site/registry/`). Its one template, `agent-skills-update`, runs
+   `git -C <clone> pull --ff-only`, then `install-skills.ps1 -AllAgents -Ref origin/main -Core` (or
+   `-Domain`; apply it twice for both), daily at 09:00 UTC by default. Download
+   `registry/templates/agent-skills-update.json`, import it under **Templates → Import**, and give it the
+   path to your clone. Each run overwrites the copies earlier installs left, so edit skills in the clone.
 2. **Point at this repo** — configure your agent's skills path to include this repo's `skills/core/` folder.
 3. **Copy an individual skill** — copy a single `<skill-name>/` folder (the leaf folder, not its tier or category) into your agent's skills directory.
 

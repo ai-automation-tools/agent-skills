@@ -20,14 +20,17 @@ agent-skills/
 ├── AGENTS.md                       # this file: the rules every agent CLI reads (Claude Code included; no CLAUDE.md)
 ├── SECURITY.md                     # how to report a vulnerability, what's in scope, the secret-scan command
 ├── .gitignore
+├── .gitattributes                  # keeps site/registry/ LF on every checkout (Cronsole hashes its bytes)
 ├── .github/workflows/
 │   ├── pages.yml                   # publishes site/ to agent-skills.ai-automation-tools.dev
 │   ├── copies.yml                  # weekly: scripts/check-copies.py and scan-org-skills.py --check, fail when a copy in another repo drifted
-│   └── validate.yml                # runs validate-skills.py, build-showcase.py --check, check-links.py, every shipped --self-check, test-install-skills.ps1 and test-skill-scripts.py/.ps1 on every push to main and every PR; a windows-latest job reruns the PowerShell tests
+│   ├── registry-drift.yml          # daily: scripts/check-registry-published.py, fails when the hosted Cronsole catalog isn't main's
+│   └── validate.yml                # runs validate-skills.py, build-showcase.py --check, build-registry.py --check, check-links.py, every shipped --self-check, test-install-skills.ps1 and test-skill-scripts.py/.ps1 on every push to main and every PR; a windows-latest job reruns the PowerShell tests
 ├── site/                           # the showcase page — vanilla HTML/CSS/JS, no build step
 │   ├── index.html · styles.css · script.js   # cards, chips, lists and counts are GENERATED (see below)
 │   ├── showcase.json               # hand-written card copy keyed by skill name, plus tool-skill glyphs and one-liners
 │   ├── CNAME                       # agent-skills.ai-automation-tools.dev
+│   ├── registry/                   # GENERATED Cronsole catalog (Registry v1): index.json, templates/, packs/; never edit by hand
 │   ├── favicon.svg                 # the shared Agent Skills icon (house style: web-house-style skill)
 │   └── assets/img/ · assets/diagrams/
 ├── scripts/
@@ -40,6 +43,8 @@ agent-skills/
 │   ├── trigger-cases.json          # its cases: two requests that should load each Core skill, one near miss that shouldn't (all 14)
 │   ├── validate-skills.py          # stdlib-only check of every SKILL.md + the indexes (run before a PR)
 │   ├── build-showcase.py           # stdlib-only: regenerates the showcase and site/catalog.json from skills/, tool-skills.json + site/showcase.json; --check in CI (offline)
+│   ├── build-registry.py           # stdlib-only: writes site/registry/ (the Cronsole catalog) from the templates it defines; --check in CI
+│   ├── check-registry-published.py # stdlib-only: the hosted catalog vs site/registry/, byte for byte; daily in registry-drift.yml
 │   ├── check-links.py              # stdlib-only: every relative link in READMEs, docs/ and site/index.html resolves (case-sensitive)
 │   ├── check-copies.py             # stdlib-only: hand-kept copies in other repos (copies.json) vs the source here; weekly in copies.yml
 │   ├── copies.json                 # those copies: source, repo, path, ref
@@ -213,6 +218,8 @@ When asked to validate / review / audit skills, check:
 **Run `python scripts/validate-skills.py` first.** It's stdlib-only and checks every skill in both tiers: the frontmatter parses; `name` is kebab-case, matches its folder and is unique; `description` is 40–1,024 characters; every `references/…` and `prompts/…` path the body names exists (plus `scripts/…` and `evals/…` when the skill ships that folder, since a skill may name another repo's `scripts/`); the skill has a row in `README.md` (Domain: its domain folder's row) and in its tier README; and every `resources/skill-data/` folder mirrors a real `skills/` path. It prints every failure and exits 1 if there are any. `.github/workflows/validate.yml` runs it on every push to `main` and every pull request, so a failing PR shows a red check. Fix the repo, never the rule. A path in another skill should be written with that skill's name in front (`cronsole/references/task-authoring.md`) so it isn't read as this skill's own.
 
 **Then run `python scripts/check-links.py`.** Also stdlib-only, and also in `validate.yml`. It checks every relative link in every `README.md`, every `docs/*.md` and `site/index.html` — Markdown links, `href`/`src` attributes, and the showcase's `github.com/ai-automation-tools/agent-skills/blob|tree/main/…` links back into this repo — and fails on any that don't resolve. It matches case exactly, as git and Linux CI do, so a `Docs/` link to `docs/` fails on Windows too. Web links and `#anchors` are skipped.
+
+**If you changed `scripts/build-registry.py`, run `python scripts/build-registry.py`, then `--check`.** It writes the Cronsole catalog the site publishes (`site/registry/`: `index.json`, one file per template, one pack), checks each template against Cronsole's Registry v1 rules, and records a sha256 per file. Cronsole verifies those hashes over the exact bytes, so never edit a file in `site/registry/` by hand; `.gitattributes` keeps them LF. `validate.yml` runs `--check`. After a merge, `registry-drift.yml` runs `python scripts/check-registry-published.py` daily and fails when the hosted copy isn't the one on `main`: re-run the Showcase site workflow.
 
 **If you changed `scripts/install-skills.ps1`, run `pwsh -NoProfile -File scripts/test-install-skills.ps1`.** Also in `validate.yml`. It installs every tier into a temp directory (never `~/.claude`) and asserts one `<dir>/<name>/SKILL.md` per leaf skill, that a bare run installs Core only, that `-Skill` narrows and `reports/` is dropped, and — in a scratch copy of `skills/` with one name duplicated — that the install throws and writes nothing. It also runs `-AllAgents` against a fake home in the temp directory: the three shared folders get Core, an absent CLI gets nothing, and an old copy in a folder `-AllAgents` no longer writes is removed while the user's own skills there stay. Then the safety cases: a hand-made same-named skill survives without `-Force`, a previous install (marked, or an unmarked copy of a shipped `SKILL.md`) is replaced, a retired folder linked to `~/.claude/skills` isn't deleted through, a locked file (Windows) leaves the old copy whole while the other skill installs and the run exits 1, and `-Ref` in a scratch git repo ships no untracked file and records the commit in the marker.
 

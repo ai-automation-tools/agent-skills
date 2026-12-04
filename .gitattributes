@@ -1,0 +1,2 @@
+# Cronsole checks each registry file's sha256 over its exact bytes: keep them LF on every checkout.
+site/registry/** text eol=lf

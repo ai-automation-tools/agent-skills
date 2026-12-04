@@ -319,6 +319,50 @@
   });
 
   /* ---------------------------------------------------------
+     Cronsole catalog: rebuild the Schedule list from registry/index.json,
+     so the page lists whatever scripts/build-registry.py published. On any
+     failure the static fallback item in index.html stays.
+     --------------------------------------------------------- */
+  var registryList = document.getElementById("registryList");
+  if (registryList && window.fetch) {
+    fetch("registry/index.json").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (index) {
+      var templates = (index && index.templates) || [];
+      if (!templates.length) return;
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      }
+      registryList.textContent = "";
+      templates.forEach(function (t) {
+        var a = el("a", "proj");
+        a.href = "registry/" + t.path;
+        a.setAttribute("download", "");
+        var glyph = el("span", "proj-glyph", "⏱️");
+        glyph.setAttribute("aria-hidden", "true");
+        var main = el("span", "proj-main");
+        main.appendChild(el("span", "proj-name", t.name));
+        var meta = el("span", "proj-skills");
+        meta.appendChild(el("code", "", t.id));
+        meta.appendChild(el("span", "", String(t.description || "").split(". ")[0].replace(/\.$/, "") + "."));
+        main.appendChild(meta);
+        var go = el("span", "proj-go", "↓");
+        go.setAttribute("aria-hidden", "true");
+        a.appendChild(glyph);
+        a.appendChild(main);
+        a.appendChild(go);
+        var li = el("li");
+        li.appendChild(a);
+        registryList.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------------------------------------------------------
      6. Scroll reveal
      --------------------------------------------------------- */
   var revealables = document.querySelectorAll(".reveal");
