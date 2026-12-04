@@ -412,7 +412,7 @@
     {
       "name": "ghost-grant",
       "tier": "tool",
-      "group": "ghost-grant",
+      "group": "nhi-toolkit",
       "description": "Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. GhostGrant is a local, read-only CLI: you record a YAML manifest of the agent's credentials (identifiers only, never secrets), then `check` asks each provider's own whoami endpoint (GitHub `GET /user`, Slack `auth.test`) whether each one is dead, at decommission and again at 24h, 7d, 30d and 90d, and alerts when one flips from dead back to alive. Use when the user says \"we retired/decommissioned/shut down an agent, are its tokens really dead\", \"check the old bot's GitHub/Slack token is revoked\", \"ghost credentials\", \"verify revocation\", \"schedule re-checks of a retired agent\", \"read a GhostGrant report or verdict\", or wants to import/export an Agent Security Suite inventory. Defensive use only, on credentials the user owns. Source: github.com/ai-automation-tools/nhi-toolkit (MIT).",
       "repo": "ai-automation-tools/nhi-toolkit",
       "path": "https://github.com/ai-automation-tools/nhi-toolkit/tree/main/tools/ghost-grant/skills/ghost-grant"
