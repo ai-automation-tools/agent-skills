@@ -120,7 +120,7 @@ landing page now sends traffic to the site.
 
 ### 📏 Phase 3: make every skill measurable
 
-Nine Core skills have evals since 2026-11-26. The four `engineering` skills, Core since 2026-11-22, don't yet.
+Ten Core skills have evals (nine since 2026-11-26, `docs-site` since 2026-12-04). The four `engineering` skills, Core since 2026-11-22, don't yet.
 
 - [x] Evals for `task-router`. Include requests that should route inline, to one agent, and to a fan-out, with the expected tier for each — done 2026-11-11: six cases: inline (Tier 0), one agent, recon-then-plan, a fan-out on `opus`, an ambiguous ask that shouldn't be routed, and an excluded tier with a confirm-before-push gate
 - [x] Evals for `html-email-templates` — done 2026-11-11: six cases: a failure alert, a report wrapper, a digest, pushback on the wrong template, stat cards, and consolidating senders

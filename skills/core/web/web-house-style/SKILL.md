@@ -31,8 +31,8 @@ Everything concrete lives in two places:
   phone rules.
 - Two starter pages that already implement all of it. Copy one, rename, fill in:
   - [assets/page.html](assets/page.html) — a **document page**: source bar in
-    flow, sticky top bar with nav, hamburger sheet on phones. For landing,
-    project and docs pages.
+    flow, sticky top bar with nav, hamburger sheet on phones. For landing
+    and project pages.
   - [assets/app-shell.html](assets/app-shell.html) — an **app shell**: fixed
     source bar, fixed icon sidebar that collapses, top bar beside it. For
     dashboards and tools with several destinations.
@@ -44,6 +44,7 @@ Everything concrete lives in two places:
 | One scrolling page of sections (landing, project page, showcase) | `page.html` | Links in the top bar; a sheet under the bar on phones |
 | An app with 3+ destinations that a user moves between all session | `app-shell.html` | Icon sidebar (the rail); the top bar holds only a breadcrumb and actions |
 | An app whose sidebar is *content* (a file tree, a list) rather than destinations | `app-shell.html`, sidebar swapped for the content panel | On phones the panel becomes a drawer over the page with a scrim (see *Sidebar → Drawer variant*) |
+| A docs section: several guide pages with a sidebar, an outline and search | The `docs-site` skill, built on these tokens | Grouped sidebar; a sheet from the menu button on phones |
 
 Don't put a sidebar on a document page just to have one. A single page with
 five sections is a top-bar site.
