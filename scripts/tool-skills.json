@@ -6,6 +6,6 @@
     { "name": "cronsole-windows-jobs",    "repo": "ai-automation-tools/cronsole",    "path": "skills/cronsole-windows-jobs",    "ref": "main" },
     { "name": "cloakscan",                "repo": "ai-automation-tools/cloakscan",   "path": "skills/cloakscan",                "ref": "main" },
     { "name": "diff-carve",               "repo": "ai-automation-tools/diff-carve",  "path": "skills/diff-carve",               "ref": "main" },
-    { "name": "ghost-grant",              "repo": "ai-automation-tools/ghost-grant", "path": "skills/ghost-grant",              "ref": "main" }
+    { "name": "ghost-grant",              "repo": "ai-automation-tools/nhi-toolkit", "path": "tools/ghost-grant/skills/ghost-grant","ref": "main" }
   ]
 }
