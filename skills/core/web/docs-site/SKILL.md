@@ -71,8 +71,22 @@ already in the house style.
    every link to it points at the site. Two copies drift within a week.
 5. **Fonts are self-hosted** at the site's `fonts/`; the pages load `../fonts/`. The converter copies
    web-house-style's pair there when they're missing. Never Google Fonts.
-6. **Docs move with code.** The source repo's `AGENTS.md` says the user docs live on the site and
-   that a change making a page untrue opens a PR on the site repo too.
+6. **Docs move with code.** The source repo's `AGENTS.md` gets a *Docs site* section that says:
+   - where the docs live (the site URL and the site repo's clone path);
+   - **when a change needs a docs update:** a new feature or changed behaviour; a fix to a bug the
+     docs describe, work around or list as a limit; a setting, env variable, file location, command,
+     shortcut, menu item or API/MCP tool added, renamed or removed; a security-model change.
+     Refactors, tests and changes no user can notice need none;
+   - **a page map:** which area of the app each page covers;
+   - **how:** edit the HTML on a `docs/<topic>` branch in the site repo, link the two PRs both
+     ways, and merge the site PR when the app PR merges;
+   - **a `Docs site:` line in every PR body:** the site PR's link, or `no change` with the reason.
+     A scheduled run that can't reach the site clone lists the pages to change there and leaves its
+     item open;
+   - and its *Done means* counts the site pages among the docs that must be true.
+
+   The site repo's `AGENTS.md` says the reverse: the docs follow the app, pages are edited by hand,
+   and a docs PR links the app PR. Houston's two `AGENTS.md` files are the reference.
 
 ## Workflow: move a repo's docs onto its site
 
@@ -102,7 +116,8 @@ already in the house style.
 7. **Preview over http** (`python -m http.server` at the site root) and run the checks below.
 8. **Open the source-repo PR:** delete the migrated Markdown, rewrite every link to it (grep the
    whole repo for the old paths, error messages and comments included) to
-   `https://<site>/docs/<page>.html`, add rule 6 to its `AGENTS.md`, and a changelog line.
+   `https://<site>/docs/<page>.html`, add rule 6's *Docs site* section to its `AGENTS.md`, and a
+   changelog line.
 9. **Merge the site PR first.** Wait until the new pages answer 200 on the live domain (`curl -I`),
    then merge the source-repo PR. The other order leaves the repo's links pointing at nothing.
 
