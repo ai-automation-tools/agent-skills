@@ -28,7 +28,9 @@ const GH = `${REPO}/blob/${cfg.repo.branch ?? 'main'}/`;
 const ORIGIN = cfg.site.origin.replace(/\/?$/, '/') + 'docs/';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const strip = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+// marked's HTML minus its tags: still entity-escaped, so it goes into a page as is. decode() is for slugs only (&amp; last).
+const textOf = html => html.replace(/<[^>]*>/g, '').replace(/[<>]/g, '');
+const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const PICTO = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}][\u{FE0F}\u{200D}\p{Extended_Pictographic}]*\s?/gu;
 const ghSlug = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/ /g, '-');
 const mySlug = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
@@ -89,8 +91,8 @@ function render(page) {
   const toc = [];
   html = html.replace(/<h([234])>([\s\S]*?)<\/h\1>/g, (_, n, inner) => {
     inner = inner.replace(PICTO, '').trim();
-    const id = mySlug(strip(inner));
-    if (n !== '4') toc.push({ n, id, text: strip(inner) });
+    const id = mySlug(decode(textOf(inner)));
+    if (n !== '4') toc.push({ n, id, text: textOf(inner) });
     return `<h${n} id="${id}" tabindex="-1">${inner}</h${n}>`;
   });
   html = html.replace(PICTO, '');
@@ -116,7 +118,7 @@ function intro() {
   return {
     lede: marked.parseInline(cfg.intro?.lede ?? ''),
     html: [cfg.intro?.html ?? '', ...cards, cfg.intro?.after ?? ''].filter(Boolean).join('\n'),
-    toc: GROUPS.filter(g => g.items.some(p => p.file && !p.intro)).map(g => ({ n: '2', id: mySlug(g.label), text: g.label })),
+    toc: GROUPS.filter(g => g.items.some(p => p.file && !p.intro)).map(g => ({ n: '2', id: mySlug(g.label), text: esc(g.label) })),
   };
 }
 
@@ -152,10 +154,10 @@ for (const [i, p] of PAGES.entries()) {
   const prev = PAGES[i - 1], next = PAGES[i + 1];
   const group = GROUPS.find(g => g.items.includes(p)).label;
   const pager = `<nav class="pager" aria-label="Previous and next page">${prev ? `<a class="prev" href="${prev.href}"><span>Previous</span>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="next" href="${next.href}"><span>Next</span>${esc(next.title)}</a>` : ''}</nav>`;
-  const toc = r.toc.map(t => `<li${t.n === '3' ? ' class="sub"' : ''}><a href="#${t.id}">${esc(t.text)}</a></li>`).join('\n          ');
+  const toc = r.toc.map(t => `<li${t.n === '3' ? ' class="sub"' : ''}><a href="#${t.id}">${t.text}</a></li>`).join('\n          ');
   const out = tpl
     .replaceAll('{{TITLE}}', p.intro ? `${esc(cfg.site.name)} docs` : `${esc(p.title)} · ${esc(cfg.site.name)} docs`)
-    .replaceAll('{{DESC}}', esc(strip(r.lede)))
+    .replaceAll('{{DESC}}', textOf(r.lede))
     .replaceAll('{{URL}}', ORIGIN + (p.intro ? '' : p.file))
     .replace('{{NAV}}', nav(p)).replace('{{GROUP}}', esc(group)).replace('{{H1}}', esc(p.title))
     .replace('{{LEDE}}', r.lede).replace('{{BODY}}', r.html.trim()).replace('{{PAGER}}', pager).replace('{{TOC}}', toc);
