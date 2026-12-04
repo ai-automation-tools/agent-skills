@@ -55,6 +55,13 @@
       "skip": ["Explain the difference between CSS grid and flexbox.",
                "Design a bold, playful landing page for a neighborhood bakery. Pick whatever visual style you think fits it."]
     },
+    "docs-site": {
+      "load": [
+        "Build a docs section for our tool's project site with a sidebar, an on-this-page outline and search.",
+        "Move the user guides out of our repo and onto its website as proper documentation pages."
+      ],
+      "skip": ["Write a README for this repo with badges and a table of contents."]
+    },
     "automated-dev-pipeline": {
       "load": [
         "Set up a scheduled agent that works through each repo's roadmap and opens PRs, with a sweep that reviews and merges them.",

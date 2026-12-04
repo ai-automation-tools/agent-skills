@@ -4,7 +4,7 @@
   "url": "https://agent-skills.ai-automation-tools.dev/catalog.json",
   "install": "pwsh scripts/install-skills.ps1 [-Core | -Domain] [-Skill <name>]  (-Core includes the tool skills)",
   "counts": {
-    "core": 13,
+    "core": 14,
     "domain": 22,
     "tool": 6
   },
@@ -126,6 +126,16 @@
       "description": "Generate cartoon-editorial news imagery — daily, weekly, monthly, and yearly news collages (6-panel grids) and news montages (single unified scenes). Use when asked to make, create, or generate a news collage or news montage for any cadence, to build a daily/weekly/monthly/yearly news image, or for an editorial cartoon, cartoon recap or illustrated roundup of the day's, week's, month's or year's headlines. Handles story research, layout, and image generation.",
       "path": "skills/core/image-gen/news-images",
       "has_scripts": false,
+      "has_evals": true,
+      "has_references": false
+    },
+    {
+      "name": "docs-site",
+      "tier": "core",
+      "group": "web",
+      "description": "Build or extend a traditional docs section on a static org site: a three-pane reference layout (grouped sidebar, article, \"On this page\" outline) with search that needs no index file, copy buttons on code, an outline that tracks the scroll, a phone menu sheet and the Light | Dark theme, on web-house-style tokens with no build step. Includes a converter that turns a repo's Markdown guides into the pages and rewrites their links. Use when the user wants a docs page, docs site, user guide, documentation or reference section on a project site; wants docs moved out of a repo and onto its site; or wants a page added to, or the sidebar changed in, a docs section built this way. Not for a README (repo-docs-builder), a one-page landing site (web-house-style), or a site that already runs a docs generator.",
+      "path": "skills/core/web/docs-site",
+      "has_scripts": true,
       "has_evals": true,
       "has_references": false
     },
@@ -387,7 +397,7 @@
       "name": "cloakscan",
       "tier": "tool",
       "group": "cloakscan",
-      "description": "Check a web page for text a human can't see but an AI agent reading the page can: color-matched text, off-screen positioning, 1px fonts, aria-hidden or HTML-comment instructions addressed to a model, and zero-width characters. CloakScan is a Chrome extension (Manifest V3) whose detector also runs in headless Chromium through Playwright, so an agent can scan a page from a script and read the findings as JSON. Use when a user wants to know whether a page hides instructions for an AI, asks to \"scan this page for hidden text\", \"check for prompt injection on this site\", \"is this page safe to hand my agent\", \"find invisible text\", \"audit my site before an agent reads it\", or names CloakScan, or when you need to install, build, run or read the output of CloakScan. Defensive use only: pages you read or own. Source: github.com/ai-automation-tools/cloakscan (MIT).",
+      "description": "Check a web page for text a human can't see but an AI agent reading the page can: color-matched text, off-screen positioning, 1px fonts, aria-hidden, HTML-comment or attribute instructions addressed to a model, and zero-width characters. CloakScan is a Chrome extension (Manifest V3) whose detector also runs in headless Chromium through Playwright, so an agent can scan a page from a script and read the findings as JSON. Use when a user wants to know whether a page hides instructions for an AI, asks to \"scan this page for hidden text\", \"check for prompt injection on this site\", \"is this page safe to hand my agent\", \"find invisible text\", \"audit my site before an agent reads it\", or names CloakScan, or when you need to install, build, run or read the output of CloakScan. Defensive use only: pages you read or own. Source: github.com/ai-automation-tools/cloakscan (MIT).",
       "repo": "ai-automation-tools/cloakscan",
       "path": "https://github.com/ai-automation-tools/cloakscan/tree/main/skills/cloakscan"
     },

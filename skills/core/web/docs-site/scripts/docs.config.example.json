@@ -1,0 +1,53 @@
+{
+  "_comment": "The config Houston's docs were built from (houston.ai-automation-tools.dev/docs/). Save a copy in the folder that holds both clones, change every value, and keep it out of both repos. repo.clone and out are relative to this file. desc fills the intro page's cards and is the lede of a page whose Markdown has none. ext is a repo path (linked on GitHub) or a full URL. accent: [accent, accent-hover, accent-ink] per theme, from web-house-style's per-site list.",
+  "repo": { "url": "https://github.com/ai-automation-tools/houston", "branch": "main", "clone": "houston" },
+  "out": "houston-site/docs",
+  "site": {
+    "name": "Houston",
+    "ogSiteName": "ai-automation-tools",
+    "origin": "https://houston.ai-automation-tools.dev/",
+    "themeKey": "ai-command-center.theme",
+    "accent": { "dark": ["#a3e635", "#bef264", "#0f1a04"], "light": ["#4d7c0f", "#3f6212", "#fff"] },
+    "srcNote": "<strong>Open source</strong> &middot; GPL-3.0-or-later &middot; a Windows desktop app and agent harness built on Electron",
+    "topNav": [
+      { "title": "Overview", "href": "../" },
+      { "title": "Docs", "href": "./" },
+      { "title": "Demo", "href": "https://houston-demo.ai-automation-tools.dev/" },
+      { "title": "Changelog", "href": "https://github.com/ai-automation-tools/houston/blob/main/docs/CHANGELOG.md" }
+    ],
+    "footer": [
+      { "title": "More tools", "href": "https://ai-automation-tools.dev" },
+      { "title": "Cookies", "href": "https://ai-automation-tools.dev/cookies.html" },
+      { "title": "Cookie settings", "href": "#", "attr": "data-ail-consent=\"manage\"" }
+    ],
+    "scripts": ["https://ai-automation-tools.dev/consent.js"]
+  },
+  "intro": {
+    "title": "Introduction",
+    "lede": "How to set up Houston, use each part of the window, and connect an agent through the harness.",
+    "html": "<p>The <a href=\"../\">homepage</a> has the short version and the <a href=\"https://github.com/ai-automation-tools/houston#readme\">repository README</a> the commands. These pages have the detail.</p>",
+    "after": "<p>How the app is built and planned lives with the code: the <a href=\"https://github.com/ai-automation-tools/houston/blob/main/docs/ROADMAP.md\">roadmap</a>, the <a href=\"https://github.com/ai-automation-tools/houston/blob/main/docs/CHANGELOG.md\">changelog</a> and the <a href=\"https://github.com/ai-automation-tools/houston/blob/main/docs/decisions/README.md\">design decisions</a>.</p>"
+  },
+  "groups": [
+    { "label": "Get started", "pages": [
+      { "file": "setup.html", "title": "Setup", "src": "docs/guide/setup.md", "desc": "Prerequisites, install, the no-console launcher, `settings.json`, where the app keeps its files and logs." },
+      { "file": "claude-code.html", "title": "Connect Claude Code", "src": "docs/guide/claude-code.md", "desc": "Register the app's MCP server with Claude Code, and what each of its sixteen tools does." }
+    ]},
+    { "label": "Using Houston", "pages": [
+      { "file": "features.html", "title": "Features", "src": "docs/guide/features.md", "desc": "The browser, terminals, workspaces, the command palette, Files, Bookmarks, Recent and search, in full." },
+      { "file": "chat.html", "title": "Chat tab", "src": "docs/guide/chat.md", "desc": "The Chat tab: the key and model in `.env`, the context tray, Stop, saved conversations." },
+      { "file": "cronsole.html", "title": "Cron tab", "src": "docs/guide/cronsole.md", "desc": "Cronsole's scheduled tasks in the Cron tab, its run pages, and its UI in a pinned tab." }
+    ]},
+    { "label": "Agent harness", "pages": [
+      { "file": "security-model.html", "title": "Security model", "src": "docs/guide/security-model.md", "desc": "What a web page, an agent and the app's own processes can and can't do." },
+      { "file": "core-at-logon.html", "title": "Core at logon", "src": "docs/guide/core-at-logon.md", "desc": "Run the harness's Core at logon with no window: turn it on, check it, stop it, update it, and what `core.log` says when it won't start." },
+      { "file": "mcp-server.html", "title": "MCP server", "src": "docs/mcp-server.md", "desc": "The MCP server on one page: entry file, transport, install line, all sixteen tools and the variables they read." }
+    ]},
+    { "label": "Project", "pages": [
+      { "file": "contributing.html", "title": "Contributing", "src": "docs/guide/contributing.md", "desc": "Branches, checks, and how the roadmap routine opens PRs." },
+      { "title": "Roadmap", "ext": "docs/ROADMAP.md" },
+      { "title": "Changelog", "ext": "docs/CHANGELOG.md" },
+      { "title": "Design decisions", "ext": "docs/decisions/README.md" }
+    ]}
+  ]
+}
