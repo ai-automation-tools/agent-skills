@@ -1,10 +1,10 @@
 # Org skill catalog
 
-Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-11-29 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
+Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-04 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
 
 **Kinds:** `Core` / `Domain` are this repo's tiers. `portable` = a repo's `skills/` (travels; installable elsewhere). `wired` = `.claude/skills/` (loads only inside that repo; `+ .agents` = also mirrored for Codex and Antigravity). `bundled` = shipped inside app source. **Copies:** `=` the other repo's folder is byte-identical, `≠` it has drifted, `≈` a third-party skill each repo vendors on its own (not drift).
 
-**88 skills** (90 folders) in **14 of 22 repos**. Drifted copies: **0**.
+**91 skills** (93 folders) in **13 of 20 repos**. Drifted copies: **0**.
 
 ## agent-skills (public)
 
@@ -22,6 +22,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**performance-optimization**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/performance-optimization) | Core | — | Make a slow app faster without guessing where the time goes |
 | [**testing-strategy**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/testing-strategy) | Core | — | Decide what to test and at which level so the suite catches real regressions without becoming slow and brittle |
 | [**news-images**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/image-gen/news-images) | Core | — | Generate cartoon-editorial news imagery |
+| [**docs-site**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/web/docs-site) | Core | — | Build or extend a traditional docs section on a static org site |
 | [**web-house-style**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/web/web-house-style) | Core | — | For ai-automation-tools org pages, or pages meant to match them |
 | [**api-client-resilience**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/api/api-client-resilience) | Domain | — | Write HTTP clients for third-party APIs that fail predictably instead of hanging |
 | [**api-integration-testing**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/api/api-integration-testing) | Domain | — | Test code that calls third-party APIs without hammering live services or writing tests that pass against a fantasy |
@@ -40,8 +41,10 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**critical-appraisal**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/science/critical-appraisal) | Domain | — | Appraise a single scientific paper or claim, asking what question it answers, whether the design can answer it, how much bias could explain the… |
 | [**research-data-management**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/science/research-data-management) | Domain | — | Plan and run the life of research data so it stays findable, understandable and reusable, applying the FAIR principles, folder and file naming,… |
 | [**scientific-figures**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/science/scientific-figures) | Domain | — | Make scientific figures that show the data honestly and read clearly in print and on screen, by choosing the plot for the comparison, showing… |
+| [**grc-and-compliance**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/security/grc-and-compliance) | Domain | — | Use for governance, risk, and compliance work |
 | [**security-metrics-and-posture**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/security/security-metrics-and-posture) | Domain | — | Measure a security program over time instead of one point in it |
 | [**security-report-writing**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/security/security-report-writing) | Domain | — | Turn verified findings into a client-ready security report that gets read and acted on |
+| [**threat-intelligence**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/security/threat-intelligence) | Domain | — | Use when producing or consuming cyber threat intelligence |
 | [**vulnerability-disclosure**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/domain/security/vulnerability-disclosure) | Domain | — | Run a coordinated vulnerability disclosure the right way |
 
 ## ai-automation-recipes (public)
@@ -120,23 +123,18 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**edge-spectrum-hub-tool**](https://github.com/ai-automation-tools/edge-spectrum/tree/main/skills/edge-spectrum-hub-tool) | portable | — | Add, change, retire or debug a tool on the Edge Spectrum hub |
 | [**edge-spectrum-registry**](https://github.com/ai-automation-tools/edge-spectrum/tree/main/skills/edge-spectrum-registry) | portable | — | Add, change or debug Edge Spectrum's Cronsole templates and the line-archive scripts they run |
 
-## ghost-grant (public)
+## mcp-toolkit (public)
 
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
-| [**ghost-grant**](https://github.com/ai-automation-tools/ghost-grant/tree/main/skills/ghost-grant) | portable | — | Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. |
+| [**mcp-frisk**](https://github.com/ai-automation-tools/mcp-toolkit/tree/main/tools/mcp-frisk/skills/mcp-frisk) | portable | — | Install, run and read mcp-frisk (CLI `mcpfrisk`), an offline linter for MCP config files |
+| [**mcp-tool-rugpull-gate**](https://github.com/ai-automation-tools/mcp-toolkit/tree/main/tools/mcp-tool-rugpull-gate/skills/mcp-tool-rugpull-gate) | portable | — | Run mcp-tool-rugpull-gate (CLI `rugpull-gate`), an offline lock file for MCP tool definitions |
 
-## mcp-frisk (public)
-
-| Skill | Kind | Copies | What it does |
-|:---|:---|:---|:---|
-| [**mcp-frisk**](https://github.com/ai-automation-tools/mcp-frisk/tree/main/skills/mcp-frisk) | portable | — | Install, run and read mcp-frisk (CLI `mcpfrisk`), an offline linter for MCP config files |
-
-## mcp-tool-rugpull-gate (public)
+## nhi-toolkit (public)
 
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
-| [**mcp-tool-rugpull-gate**](https://github.com/ai-automation-tools/mcp-tool-rugpull-gate/tree/main/skills/mcp-tool-rugpull-gate) | portable | — | Run mcp-tool-rugpull-gate (CLI `rugpull-gate`), an offline lock file for MCP tool definitions |
+| [**ghost-grant**](https://github.com/ai-automation-tools/nhi-toolkit/tree/main/tools/ghost-grant/skills/ghost-grant) | portable | — | Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. |
 
 ## project-hub (public)
 

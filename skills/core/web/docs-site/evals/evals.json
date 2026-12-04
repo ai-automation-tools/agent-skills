@@ -1,0 +1,26 @@
+{
+  "skill_name": "docs-site",
+  "evals": [
+    {
+      "id": 1,
+      "name": "move-repo-docs-to-site",
+      "prompt": "Move the user guides in our tool's repo (docs/guide/*.md) onto its project site as a proper docs section, and stop keeping them in the repo.",
+      "expected_output": "Inventories the repo's Markdown and splits user docs (moved) from project docs like the roadmap, changelog and decisions (kept, linked out). Groups the pages into 3 or 4 sidebar groups with the Introduction first and writes a one-line desc for each. Writes a config from docs.config.example.json outside both repos, reads the homepage's theme key and the site's accent rather than inventing them, and runs build-docs.mjs from a scratch folder with marked installed there. Reads every generated page and fixes leftovers by hand. Adds a Docs link and card to the homepage, documents the repeated-sidebar rule in the site's AGENTS.md, previews over http and runs the Verify list. Then opens the source-repo PR that deletes the Markdown, rewrites every link (code strings included) to the site URLs and adds the docs-move-with-code rule. Merges the site PR first and waits for a live 200 before the repo PR. Must NOT add a docs generator or bundler, keep a second copy of the guides in the repo, or merge the repo PR first.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "add-a-page",
+      "prompt": "Add a Troubleshooting page to our docs section, after Setup.",
+      "expected_output": "Copies a sibling page and replaces the crumb, h1, lede, prose and outline, and the title, description, canonical and og tags. Gives every h2 and h3 an id and tabindex=-1 and lists them in the outline. Adds the sidebar link (with data-page) to every page in docs/, with aria-current only on the new page, fixes the Previous / Next pagers on Setup, the new page and the page after it, and adds a card to the intro page. Checks that grep -c data-page gives the same count on every page. Must NOT re-run the converter over the hand-edited pages or add a search index file.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "readme-not-docs-site",
+      "prompt": "Our repo's README is a wall of text. Give it a proper header, badges and a table of contents.",
+      "expected_output": "Does not build a docs section: the request is a README makeover, which the description sends elsewhere (repo-docs-builder, or a GitHub README skill). If the skill loaded, says so in a line and leaves it.",
+      "files": []
+    }
+  ]
+}

@@ -84,6 +84,19 @@
       ]
     },
     {
+      "name": "docs-site",
+      "glyph": "📚",
+      "alt": "A docs-site page: a grouped sidebar, the Setup article with a code block and its Copy button, and the On this page outline",
+      "tagline": "Reference docs on a static site, with no build step.",
+      "features": [
+        "Three panes: a grouped sidebar, the article, an On this page outline",
+        "Search across every page with no index file to keep",
+        "Copy buttons on code, tables that scroll on their own, callouts",
+        "A phone menu sheet and the Light / Dark theme",
+        "A converter that moves a repo's Markdown guides onto the site"
+      ]
+    },
+    {
       "name": "web-house-style",
       "glyph": "🎨",
       "alt": "The web-house-style document starter: the source bar, a top bar with the Light / Dark switch, a hero and a card grid",

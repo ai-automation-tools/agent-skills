@@ -27,6 +27,8 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 ## Unreleased
 
 **Fixed**
+- The `ghost-grant` tool skill is fetched from `ai-automation-tools/nhi-toolkit` at `tools/ghost-grant/skills/ghost-grant`, where GhostGrant moved on 2026-12-04; README, catalog and site links follow.
+- `docs/CATALOG.md` regenerated: mcp-frisk's and mcp-tool-rugpull-gate's skills are listed under `mcp-toolkit` (`tools/<tool>/skills/`), where both tools moved on 2026-12-04. `scan-org-skills.py` counts a suite's `tools/<tool>/skills/` as `portable`, not `bundled`, with a self-check for it.
 - `docs/UPSTREAMS.md`: the opencode release check points at `github.com/anomalyco/opencode/releases`; `sst/opencode` now redirects there. The Kimi row names both docs sites. Every upstream row re-read 2026-12-01 with no other drift.
 
 **Changed**
@@ -34,6 +36,8 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 
 **Added**
 - A Cronsole catalog on the showcase site *(Phase 3)*: `scripts/build-registry.py` writes `site/registry/` (Registry v1: `index.json`, the `agent-skills-update` template, an `agent-skills` pack), `--check` runs in `validate.yml`, and the new daily `registry-drift.yml` runs `scripts/check-registry-published.py` against the hosted copy. The template pulls a clone with `--ff-only`, then runs `install-skills.ps1 -AllAgents -Ref origin/main` with `-Core` or `-Domain`; its description says each run overwrites installed copies. A Schedule it section on the page lists the templates live from `registry/index.json`. `.gitattributes` keeps the catalog LF. Listing it in the Cronsole gallery needs a change in the cronsole repo, split off as its own roadmap item.
+- `docs-site` rule 6 spells out the *Docs site* section an app repo's `AGENTS.md` gets: when a change needs a docs update, a page map, how to ship the site PR, a `Docs site:` line in every PR body, and *Done means* counting the site's pages. Houston's two `AGENTS.md` files are the reference.
+- `docs-site` (Core · Web): a traditional docs section on a static site, from Houston's docs (houston.ai-automation-tools.dev/docs/). Three panes (grouped sidebar, article, "On this page" outline with scrollspy), search that fetches the sidebar's pages instead of keeping an index, copy buttons, sideways-scrolling tables, callouts and a phone menu sheet, on `web-house-style` tokens with no build step. `scripts/build-docs.mjs` turns a repo's Markdown guides into the pages and rewrites their links; rebuilt from Houston's config it reproduces the live pages. Ships evals, trigger cases, a showcase card and screenshot. `web-house-style` now points docs sections at it.
 - `automated-dev-pipeline`: the audit checklist asks whether missed runs come from a script that reads each trigger's real interval. A health report that judged last-run times from a scheduler's summary listing flagged two every-two-weeks tasks as missed and, on other weeks, read the same task three different ways.
 - Roadmap item *(Phase 3)*: install Core as a Claude Code plugin from a `.claude-plugin/marketplace.json` in this repo. Claude Code's marketplace docs cover a skills-only repo (an entry with `"strict": false` and its own `skills` list) and `claude plugin validate`, so Core can reach Mac and Linux users who can't run `install-skills.ps1` (monthly roadmap refresh, 2026-11-27)
 

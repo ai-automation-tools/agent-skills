@@ -40,7 +40,7 @@ agent-skills/
 │   ├── test-install-skills.ps1     # smoke test: installs into a temp dir, asserts the flat layout and that a name collision throws
 │   ├── test-skill-scripts.py       # stdlib-only tests for recipe-validator's scanner, on fixture recipes
 │   ├── check-triggers.py           # live auto-invocation test: does each Core skill load unprompted? (not CI: needs `claude`)
-│   ├── trigger-cases.json          # its cases: two requests that should load each Core skill, one near miss that shouldn't (all 13)
+│   ├── trigger-cases.json          # its cases: two requests that should load each Core skill, one near miss that shouldn't (all 14)
 │   ├── validate-skills.py          # stdlib-only check of every SKILL.md + the indexes (run before a PR)
 │   ├── build-showcase.py           # stdlib-only: regenerates the showcase and site/catalog.json from skills/, tool-skills.json + site/showcase.json; --check in CI (offline)
 │   ├── build-registry.py           # stdlib-only: writes site/registry/ (the Cronsole catalog) from the templates it defines; --check in CI
@@ -178,6 +178,9 @@ Before finishing an edit to any skill, check whether another skill *references* 
 > **Keep synced — `web-house-style`.** Added 2026-10-13. Its tokens, components and phone rules were extracted from the org's live front ends: `index.html` and `docs/MAINTAINING.md` in `ai-automation-tools.github.io` (the reference, and the source-bar rule in its README), `src/web/assets.py` in `roundtable` (the icon sidebar), `hub/index.html` in `project-hub` (the drawer variant), and the 2026-10-13 mobile-polish commits in Agent-Chat, Cronsole, Edge-Radar, Edge Spectrum and Project Hub. No automatic sync: when the landing page's tokens, the accent list or the source-bar convention change, fold the change into `references/design-system.md` and both `assets/` starters by hand.
 
 > [!NOTE]
+> **Keep synced — `docs-site`.** Added 2026-12-04. Its `assets/` (`template.html`, `docs.css`, `docs.js`) and `scripts/build-docs.mjs` were extracted from Houston's docs in `houston-site` (`docs/`), the first site built with it; `scripts/docs.config.example.json` is the config that rebuilds them. Its tokens are `web-house-style`'s, so a token or theme-switch change there lands in `assets/docs.css` and `assets/template.html` in the same change. No automatic sync: an improvement made to a live docs section is folded back here by hand.
+
+> [!NOTE]
 > **Keep synced — `automated-dev-pipeline`.** Added 2026-09-23. A general skill for building, publishing and keeping repos current with scheduled agents, for a personal account or an organization. Its design rules, stage contracts, keep-current guidance and audit checklist were written from the live `ai-automation-tools` pipeline (stage prompts and runner in `~/.claude/routines/jobs/_org-pipeline/`, publish and security scripts in `GitHub-Org-Security/`). That pipeline's paths and parameter values are deliberately **not** in this repo: they're in `~/.claude/routines/jobs/_org-pipeline/reference-implementation.md`, which the skill points to. **This repo's copy is canonical.** Edit it here and reinstall with `install-skills.ps1 -AllAgents -Skill automated-dev-pipeline` (Claude Code, Codex + Kimi, agy, the Antigravity IDE and opencode; Kilo when installed), never in an installed copy, because the install wipes those folders. When the pipeline learns a new rule, fold it into the skill by hand. There is no automatic sync.
 
 > [!NOTE]
@@ -228,7 +231,7 @@ When asked to validate / review / audit skills, check:
 
 **If you changed a Core skill's `description`, reinstall it and run `python scripts/check-triggers.py --skill <name>`.** It sends each request in `scripts/trigger-cases.json` to a fresh headless `claude -p` session in an empty folder and checks which skill loads. It tests the installed copy and spends tokens, so it's a local check, not CI. A new Core skill gets its cases added to the JSON.
 
-Beyond that there is no test runner. Skill-specific `evals/` (e.g. `recipe-validator/evals/evals.json`) define that skill's test cases — use them when validating that skill. Nine Core skills ship them: `recipe-validator`, `task-router`, `html-email-templates`, `repo-docs-builder`, `business-plan-builder`, `news-images`, `agent-workspace-builder`, `automated-dev-pipeline` and `web-house-style` (`project-hub-scaffold`'s went to project-hub with it).
+Beyond that there is no test runner. Skill-specific `evals/` (e.g. `recipe-validator/evals/evals.json`) define that skill's test cases — use them when validating that skill. Ten Core skills ship them: `recipe-validator`, `task-router`, `html-email-templates`, `repo-docs-builder`, `business-plan-builder`, `news-images`, `agent-workspace-builder`, `automated-dev-pipeline`, `web-house-style` and `docs-site` (`project-hub-scaffold`'s went to project-hub with it).
 
 ---
 
