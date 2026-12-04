@@ -124,7 +124,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
-| [**ghost-grant**](https://github.com/ai-automation-tools/ghost-grant/tree/main/skills/ghost-grant) | portable | — | Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. |
+| [**ghost-grant**](https://github.com/ai-automation-tools/nhi-toolkit/tree/main/tools/ghost-grant/skills/ghost-grant) | portable | — | Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. |
 
 ## mcp-frisk (public)
 

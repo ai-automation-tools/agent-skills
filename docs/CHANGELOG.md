@@ -27,6 +27,7 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 ## Unreleased
 
 **Fixed**
+- The `ghost-grant` tool skill is fetched from `ai-automation-tools/nhi-toolkit` at `tools/ghost-grant/skills/ghost-grant`, where GhostGrant moved on 2026-12-04; README, catalog and site links follow.
 - `docs/UPSTREAMS.md`: the opencode release check points at `github.com/anomalyco/opencode/releases`; `sst/opencode` now redirects there. The Kimi row names both docs sites. Every upstream row re-read 2026-12-01 with no other drift.
 
 **Changed**

@@ -74,7 +74,7 @@ belongs here too; `npx skills` already installs it from its repo.
 | [**☁️ cronsole-claude-routines**](https://github.com/ai-automation-tools/cronsole/tree/main/skills/cronsole-claude-routines) | `cronsole` | Designs, creates and tracks a Claude Code scheduled task. |
 | [**🕵️ cloakscan**](https://github.com/ai-automation-tools/cloakscan/tree/main/skills/cloakscan) | `cloakscan` | Checks a web page for text a person can't see but an AI agent reading the page can. |
 | [**🔪 diff-carve**](https://github.com/ai-automation-tools/diff-carve/tree/main/skills/diff-carve) | `diff-carve` | Runs DiffCarve to cut an oversized pull request into reviewable slices. |
-| [**👻 ghost-grant**](https://github.com/ai-automation-tools/ghost-grant/tree/main/skills/ghost-grant) | `ghost-grant` | Checks that the credentials a retired AI agent held have actually stopped working. |
+| [**👻 ghost-grant**](https://github.com/ai-automation-tools/nhi-toolkit/tree/main/tools/ghost-grant/skills/ghost-grant) | `ghost-grant` | Checks that the credentials a retired AI agent held have actually stopped working. |
 
 ## 🧭 Domain skills
 
