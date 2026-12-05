@@ -139,7 +139,9 @@ Each rule is here because the reference implementation paid for learning it.
     stages and sweeps that have no worktree). Cover every tool that acts on hardware, on a
     live user session, or on anything else a person has to confirm, plus the GitHub writes
     that skip the merge gate or change a repo's exposure (merge, repo create/delete/edit
-    visibility, closing issues, force-push). Deny the whole server when no job needs it. A
+    visibility, closing issues, force-push). Also deny kill-by-name (`taskkill /IM`,
+    `killall`, `Stop-Process -Name`, in the Bash and PowerShell forms): a session cleaning up
+    a stray process by image name can take out the runner that launched it. Deny the whole server when no job needs it. A
     job that needs one rule lifted names that exact rule in its config, and the runner
     passes a filtered copy. If the file is missing, the runner fails rather than start an
     unprotected session. A job's own worktree settings can add more denies on top.

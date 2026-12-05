@@ -51,7 +51,7 @@ warns you that you just left your billing plan. If a task seems to want the excl
 tier, it wants the highest permitted one instead.
 
 > **Worked example — the setup this skill was written against.** A Claude Max
-> subscription where `fable` (Fable 5.1, `claude-fable-5-1`) bills as direct API tokens
+> subscription where `fable` (Fable 5.2, `claude-fable-5-2`) bills as direct API tokens
 > rather than against the subscription, so it is excluded outright. Substitute your own
 > excluded tier; the routing logic below doesn't change.
 
