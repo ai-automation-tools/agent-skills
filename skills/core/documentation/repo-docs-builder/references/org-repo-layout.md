@@ -55,7 +55,7 @@ output (`dist/`, `_site/`, `.next/`), virtualenvs (`.venv/`, `venv/`), old copie
 check. It reads what git tracks, so Windows can't hide a `Docs/`, and prints one `ISSUE:` line per drift:
 
 ```bash
-python scripts/check-org-layout.py --root <Repos/AI-Automation-Tools>   # every clone (Archive skipped)
+python scripts/check-org-layout.py --root <folder> [<folder> ...]   # every org clone under them (Archive skipped)
 python scripts/check-org-layout.py --repo <one repo>
 ```
 
