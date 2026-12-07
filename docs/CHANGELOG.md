@@ -27,6 +27,7 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 ## Unreleased
 
 **Fixed**
+- `repo-docs-builder`: `check-org-layout.py --root` takes several folders and checks only `ai-automation-tools` remotes under them. Since 2026-12-06 the lab's clones are filed by purpose, not owner, so the old single `Repos/AI-Automation-Tools` root no longer exists and Org Upkeep's run found 0 repos. First run on the new roots: 43 repos, 3 drifting, 3 issues.
 - The `ghost-grant` tool skill is fetched from `ai-automation-tools/nhi-toolkit` at `tools/ghost-grant/skills/ghost-grant`, where GhostGrant moved on 2026-12-04; README, catalog and site links follow.
 - `docs/CATALOG.md` regenerated: mcp-frisk's and mcp-tool-rugpull-gate's skills are listed under `mcp-toolkit` (`tools/<tool>/skills/`), where both tools moved on 2026-12-04. `scan-org-skills.py` counts a suite's `tools/<tool>/skills/` as `portable`, not `bundled`, with a self-check for it.
 - `docs/UPSTREAMS.md`: the opencode release check points at `github.com/anomalyco/opencode/releases`; `sst/opencode` now redirects there. The Kimi row names both docs sites. Every upstream row re-read 2026-12-01 with no other drift.

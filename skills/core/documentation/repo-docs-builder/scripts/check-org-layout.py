@@ -5,7 +5,7 @@ The standard is references/org-repo-layout.md. This reads what git tracks (not t
 working tree, so Windows' case-insensitivity can't hide a `Docs/`), and prints one
 `ISSUE:` line per drift. Org Upkeep runs it every Saturday; nothing else enforces it.
 
-    python check-org-layout.py --root D:/.../Repos/AI-Automation-Tools   # every clone under it
+    python check-org-layout.py --root D:/.../Mikes_AI_Lab/Repos D:/.../Mike_IAM/Repos   # every org clone under them
     python check-org-layout.py --repo D:/.../Tools/agent-skills           # one repo
     python check-org-layout.py --root ... --json                          # for a report
     python check-org-layout.py --self-check
@@ -115,14 +115,20 @@ def check_repo(repo: Path) -> list[str]:
     return check_files(slug(repo), files, read)
 
 
-def find_repos(root: Path) -> list[Path]:
-    """Clones up to three levels down (bucket/repo, Org_Agents/workspace), skipping Archive."""
+def is_org(repo: Path) -> bool:
+    out = subprocess.run(["git", "-C", str(repo), "remote", "get-url", "origin"], capture_output=True, text=True)
+    return re.search(r"github\.com[:/]ai-automation-tools/", out.stdout) is not None
+
+
+def find_repos(root: Path, org_only: bool = False) -> list[Path]:
+    """Clones up to three levels down (group/repo, Tools/Org_Agents/workspace), skipping Archive.
+    org_only keeps ai-automation-tools remotes: a root can hold other owners' clones too."""
     repos: list[Path] = []
     for git in sorted(root.glob("*/.git")) + sorted(root.glob("*/*/.git")) + sorted(root.glob("*/*/*/.git")):
         repo = git.parent
         if "Archive" not in repo.relative_to(root).parts and not any(r in repo.parents for r in repos):
             repos.append(repo)
-    return repos
+    return [r for r in repos if is_org(r)] if org_only else repos
 
 
 def self_check() -> int:
@@ -161,7 +167,8 @@ def self_check() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--root", type=Path, help="folder holding the org's clones")
+    g.add_argument("--root", type=Path, nargs="+",
+                   help="folder(s) holding clones; only ai-automation-tools remotes are checked")
     g.add_argument("--repo", type=Path, help="one repo")
     g.add_argument("--self-check", action="store_true")
     ap.add_argument("--json", action="store_true", help="print {repo: [issues]} instead of ISSUE lines")
@@ -169,7 +176,7 @@ def main() -> int:
     if args.self_check:
         return self_check()
 
-    repos = [args.repo] if args.repo else find_repos(args.root)
+    repos = [args.repo] if args.repo else [r for root in args.root for r in find_repos(root, org_only=True)]
     results: dict[str, list[str]] = {}
     for repo in repos:
         try:
