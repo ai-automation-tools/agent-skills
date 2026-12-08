@@ -2,7 +2,7 @@
 
 Where every shared kind of content lives in an `ai-automation-tools` repo, and how folders are spelled.
 Adopted 2026-10-22. Existing repos are migrated one PR at a time; new repos start here. The analysis
-and the per-repo migration list: `Custom-Domains/Public-ai-automation-tools.dev/Docs/Reports/2026-10-22-org-standardization.md`.
+and the per-repo migration list: `org-docs/Docs/Reports/2026-10-22-org-standardization.md`.
 
 ## Spelling
 
