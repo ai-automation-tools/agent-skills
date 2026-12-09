@@ -33,6 +33,7 @@ REQUIRED = ("README.md", "AGENTS.md", "docs/README.md", "docs/ROADMAP.md", "docs
 NEVER_AT_ROOT = {"artifacts", "logs", "temp", "output", "dist", "_site", ".next", "versions", "zip", ".archive"}
 NEVER_ANYWHERE = {".venv", "venv"}
 MCP_HINT = re.compile(r"(^|/)mcp-server/|(^|/)mcp/server\.[jt]s$|_mcp\.py$|(^|/)main/mcp\.js$")
+SITE_MCP = re.compile(r"\.ai-automation-tools\.dev/docs/mcp[\w-]*\.html")
 ASSIGN_RE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=", re.MULTILINE)
 
 
@@ -89,8 +90,10 @@ def check_files(name: str, files: list[str], read=lambda rel: "") -> list[str]:
         leaf = f.rsplit("/", 1)[-1]
         if leaf.startswith(".env") and not leaf.endswith(".example") and not public_only(read(f)):
             issues.append(f"tracked env file: {f}")
-    if any(MCP_HINT.search(f) for f in files) and "docs/mcp-server.md" not in present:
-        issues.append("has an MCP server but no docs/mcp-server.md")
+    # Since 2026-12-08 an org app's MCP guide may live on its docs site instead (docs-site playbook).
+    site_mcp = "README.md" in present and SITE_MCP.search(read("README.md"))
+    if any(MCP_HINT.search(f) for f in files) and "docs/mcp-server.md" not in present and not site_mcp:
+        issues.append("has an MCP server but no docs/mcp-server.md (or a README link to its docs-site MCP page)")
     if "docs/mcp-server.md" in present and "README.md" in present and "docs/mcp-server.md" not in read("README.md"):
         issues.append("root README.md does not link docs/mcp-server.md")
     return issues
@@ -151,6 +154,8 @@ def self_check() -> int:
     mcp = good + ["docs/mcp-server.md"]
     assert check_files("app", mcp, lambda r: "@AGENTS.md\n")[-1] == "root README.md does not link docs/mcp-server.md"
     assert check_files("app", mcp, lambda r: "@AGENTS.md\n[MCP setup](docs/mcp-server.md)") == []
+    site = good + ["mcp-server/index.ts"]
+    assert check_files("app", site, lambda r: "@AGENTS.md\n[MCP](https://app.ai-automation-tools.dev/docs/mcp-server.html)") == []
     assert check_files("houston-site", ["index.html", "README.md", "Images/x.png"]) == []
     assert check_files("x.github.io", ["index.html"]) == ["missing README.md"]
     assert check_files("roundtable-personas", ["README.md", "covers/a.webp", "add_cover.py"]) == []

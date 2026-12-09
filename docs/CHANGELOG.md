@@ -37,6 +37,8 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 - `AGENTS.md` names Roundtable (not Agent-Chat) in the note on the `web-house-style` sources, following the 2026-10-22 rename.
 
 **Changed**
+- `task-router`: the worked example names Fable 5.2 (`claude-fable-5-2`), the current Fable model; it said 5.1. Source: platform.claude.com/docs/en/about-claude/models/overview.
+- `automated-dev-pipeline`: rule 11 also denies kill-by-name (`taskkill /IM`, `killall`, `Stop-Process -Name`), after a fleet session killed its own runner that way (claude-routines `391ee12`).
 - `agent-workspace-builder` and `repo-docs-builder`: the standard drops `CLAUDE.md`. Claude Code reads `AGENTS.md` directly, so a workspace keeps one agent doc and puts Claude-only notes in a closing *Claude Code only* section. `check-structure.py` now fails on a `CLAUDE.md` (it used to require one), `check-org-layout.py` flags one, `assets/CLAUDE.md` is gone, and the SKILL, standard reference, AGENTS.md template, upkeep prompt and showcase say so. The six org agent workspaces carry the new script in the same change.
 
 **Added**
