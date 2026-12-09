@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Agent CLIs · Agent Skills docs</title>
+  <meta name="description" content="Where Claude Code, Codex, Kimi, agy, Antigravity, opencode and Kilo read skills, and how each calls one by name." />
+  <link rel="canonical" href="https://agent-skills.ai-automation-tools.dev/docs/agent-clis.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Agent CLIs · Agent Skills docs" />
+  <meta property="og:description" content="Where Claude Code, Codex, Kimi, agy, Antigravity, opencode and Kilo read skills, and how each calls one by name." />
+  <meta property="og:url" content="https://agent-skills.ai-automation-tools.dev/docs/agent-clis.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-skills.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; Apache-2.0 &middot; portable <code>SKILL.md</code> skills for Claude Code and compatible agents</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/agent-skills" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Agent Skills homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Agent Skills
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="../#catalog">Catalog</a><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="../#catalog">Catalog</a><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="skills-and-tiers.html" data-page>Skills and tiers</a></li>
+          <li><a href="install.html" data-page>Install</a></li>
+          <li><a href="agent-clis.html" data-page aria-current="page">Agent CLIs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Write skills</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="authoring.html" data-page>Write a skill</a></li>
+          <li><a href="testing.html" data-page>Test a skill</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Project</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/SKILL-IDEAS.md" class="ext">Skill ideas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/SECURITY.md" class="ext">Security policy<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Get started</p>
+    <h1>Agent CLIs</h1>
+    <p class="lede">Where Claude Code, Codex, Kimi, agy, Antigravity, opencode and Kilo read skills, and how each calls one by name.</p>
+    <div class="prose">
+<h2 id="where-each-agent-cli-looks" tabindex="-1">Where each agent CLI looks</h2>
+<p>Every CLI below reads the same <code>&lt;skill-name&gt;/SKILL.md</code> folder. They differ in where they look,
+which other CLIs&#39; folders they also read, and how you call a skill by name. <strong>Reads the
+<code>-AllAgents</code> copy from</strong> is where the installer&#39;s copy reaches it; <strong>also reads</strong> is the CLI&#39;s
+other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked against each CLI&#39;s docs on
+2026-11-11.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">CLI</th>
+<th align="left">Reads the <code>-AllAgents</code> copy from</th>
+<th align="left">Also reads (user scope)</th>
+<th align="left">Project folder</th>
+<th align="left">Call it by name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Claude Code</strong></td>
+<td align="left"><code>~/.claude/skills</code></td>
+<td align="left">—</td>
+<td align="left"><code>.claude/skills</code></td>
+<td align="left"><code>/&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Codex</strong></td>
+<td align="left"><code>~/.agents/skills</code> (shared)</td>
+<td align="left">— (<code>~/.codex/skills</code> is legacy; a copy there shows up twice)</td>
+<td align="left"><code>.agents/skills</code>, from the cwd up to the repo root</td>
+<td align="left"><code>{{BODY}}lt;name&gt;</code>, or pick from <code>/skills</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Kimi Code</strong></td>
+<td align="left"><code>~/.agents/skills</code> (shared)</td>
+<td align="left"><code>~/.kimi-code/skills</code></td>
+<td align="left"><code>.kimi-code/skills</code>, <code>.agents/skills</code> at the git root</td>
+<td align="left"><code>/skill:&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><strong>agy</strong> (Antigravity CLI)</td>
+<td align="left"><code>~/.gemini/config/skills</code> (shared with the IDE)</td>
+<td align="left"><code>~/.gemini/antigravity-cli/skills</code>, <code>~/.gemini/skills</code></td>
+<td align="left"><code>.agents/skills</code> (<code>.agent/skills</code> still works)</td>
+<td align="left"><code>/&lt;name&gt;</code>; <code>/skills reload</code> after adding one</td>
+</tr>
+<tr>
+<td align="left"><strong>Antigravity IDE / App</strong></td>
+<td align="left"><code>~/.gemini/config/skills</code></td>
+<td align="left"><code>~/.gemini/antigravity/skills</code> (IDE, legacy)</td>
+<td align="left"><code>.agents/skills</code></td>
+<td align="left"><code>/&lt;name&gt;</code> in the App; name it in the prompt in the IDE</td>
+</tr>
+<tr>
+<td align="left"><strong>opencode</strong></td>
+<td align="left"><code>~/.claude/skills</code> and <code>~/.agents/skills</code></td>
+<td align="left"><code>~/.config/opencode/skills</code></td>
+<td align="left"><code>.opencode/skills</code>, <code>.claude/skills</code>, <code>.agents/skills</code></td>
+<td align="left">loaded through its <code>skill</code> tool</td>
+</tr>
+<tr>
+<td align="left"><strong>Kilo</strong></td>
+<td align="left"><code>~/.agents/skills</code>; also <code>~/.claude/skills</code> with Claude Code compatibility on</td>
+<td align="left"><code>~/.kilo/skills</code></td>
+<td align="left"><code>.kilo/skills</code>, <code>.agents/skills</code></td>
+<td align="left"><code>/&lt;name&gt;</code>; <code>/reload</code> mid-session</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-follows-from-the-table" tabindex="-1">What follows from the table</h2>
+<ul>
+<li><strong>All of them load a skill on their own</strong> when a request matches its <code>description</code>, so the
+same trigger wording has to work everywhere. Codex can turn that off per skill
+(<code>allow_implicit_invocation</code>), Kimi with <code>disableModelInvocation</code>.</li>
+<li><strong>Three folders reach all seven.</strong> <code>~/.agents/skills</code> is the shared one: Codex, Kimi,
+opencode and Kilo all read it. agy and the Antigravity IDE share <code>~/.gemini/config/skills</code>.
+So <code>-AllAgents</code> writes <code>~/.claude/skills</code>, <code>~/.agents/skills</code> and <code>~/.gemini/config/skills</code>,
+each only when a CLI that reads it is installed.</li>
+<li><strong>Kimi reads only the first generic folder that exists.</strong> It checks <code>~/.config/agents/skills</code>,
+then <code>~/.agents/skills</code>, and stops at the first one present. If you create
+<code>~/.config/agents/skills</code>, the <code>-AllAgents</code> copy in <code>~/.agents/skills</code> no longer reaches Kimi.
+It also reads <code>~/.claude/skills</code>, so the skills still arrive from there. Source: the
+<a href="https://moonshotai.github.io/kimi-cli/en/customization/skills.html">Kimi CLI skills docs</a>,
+checked 2026-11-22.</li>
+<li><strong>opencode still sees two copies</strong>, from <code>~/.claude/skills</code> and <code>~/.agents/skills</code> (Kilo too,
+with Claude Code compatibility on). Claude Code reads only its own folder, so dropping either
+would cost a CLI its skills. The copies are byte-identical, so nothing conflicts.</li>
+<li><strong>Copies from before 2026-11-12 are cleaned up.</strong> Older <code>-AllAgents</code> runs also wrote
+<code>~/.gemini/antigravity-cli/skills</code>, <code>~/.config/opencode/skills</code> and <code>~/.kilo/skills</code>. The
+next <code>-AllAgents</code> run removes the folders there that are named like a skill it installs, and
+leaves anything else in them alone. <code>-WhatIf</code> shows what it would remove.</li>
+<li><strong>Restart or reload after installing.</strong> Claude Code and Kilo re-scan at session start, agy
+on <code>/skills reload</code>, and Codex picks up changes on its own (restart it if one doesn&#39;t appear).</li>
+<li><strong>The folder name must match <code>name:</code>.</strong> Kilo enforces it; the rest just expect it.</li>
+</ul>
+<h2 id="invoking-a-skill" tabindex="-1">Invoking a skill</h2>
+<ul>
+<li><strong>Explicitly</strong>: type <code>/&lt;skill-name&gt;</code> in Claude Code (e.g. <code>/repo-docs-builder</code>). Other CLIs use
+their own syntax; see the last column of the table above.</li>
+<li><strong>Automatically</strong>: the agent may load a skill on its own when your request matches the skill&#39;s <code>description</code>. This is why a precise, trigger-rich description matters.</li>
+</ul>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="install.html"><span>Previous</span>Install</a><a class="next" href="authoring.html"><span>Next</span>Write a skill</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/agent-skills/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#where-each-agent-cli-looks">Where each agent CLI looks</a></li>
+          <li><a href="#what-follows-from-the-table">What follows from the table</a></li>
+          <li><a href="#invoking-a-skill">Invoking a skill</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">agent-skills.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://github.com/ai-automation-tools/agent-skills">GitHub</a>
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" data-analytics="none" defer></script>
+</body>
+</html>

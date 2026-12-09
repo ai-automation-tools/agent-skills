@@ -34,6 +34,7 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 - `docs/UPSTREAMS.md`: the opencode release check points at `github.com/anomalyco/opencode/releases`; `sst/opencode` now redirects there. The Kimi row names both docs sites. Every upstream row re-read 2026-12-01 with no other drift.
 
 **Docs**
+- The user docs moved onto the showcase site *(Phase 2)*: `docs/USING-SKILLS.md` became five pages at `agent-skills.ai-automation-tools.dev/docs/` (`site/docs/`, the `docs-site` layout: Skills and tiers, Install, Agent CLIs, Write a skill, Test a skill) and was deleted. The homepage has a Docs link and card, every link to the guide points at its page, `AGENTS.md` has a *Docs site* section with the page map, and `check-links.py` checks the pages' links too.
 - `AGENTS.md` names Roundtable (not Agent-Chat) in the note on the `web-house-style` sources, following the 2026-10-22 rename.
 
 **Changed**
@@ -676,6 +677,6 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 <p align="center">
   <a href="../README.md">← Repository home</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="USING-SKILLS.md">Using skills</a> ·
+  <a href="https://agent-skills.ai-automation-tools.dev/docs/">Using skills</a> ·
   <a href="#changelog-top">↑ Back to top</a>
 </p>

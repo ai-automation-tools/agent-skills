@@ -6,8 +6,8 @@ Standard library only, so it runs the same on Windows and in CI:
     python scripts/check-links.py
 
 Scans every README.md in the repo, every Markdown file in docs/ except the generated
-CATALOG.md, and
-site/index.html. For each link it checks that the target file or folder exists:
+CATALOG.md,
+site/index.html and every page in site/docs/. For each link it checks that the target file or folder exists:
   - Markdown links and images: [text](path), ![alt](path)
   - HTML attributes: href="path", src="path"
   - links back into this repo on GitHub
@@ -50,6 +50,7 @@ def files_to_check():
     # would fail here until the next scan.
     yield from sorted(f for f in (ROOT / "docs").glob("*.md") if f.name != "CATALOG.md")
     yield ROOT / "site" / "index.html"
+    yield from sorted((ROOT / "site" / "docs").glob("*.html"))
 
 
 def exists_exact(path):
