@@ -74,5 +74,5 @@ share it; until then use the closest existing one.
   ·
   <a href="../../docs/CATALOG.md">Org catalog</a>
   ·
-  <a href="../../docs/USING-SKILLS.md">Authoring guide</a>
+  <a href="https://agent-skills.ai-automation-tools.dev/docs/authoring.html">Authoring guide</a>
 </p>

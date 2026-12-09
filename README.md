@@ -14,7 +14,7 @@
   <a href="https://agent-skills.ai-automation-tools.dev">Showcase site</a> ·
   <a href="#-skill-catalog">Catalog</a> ·
   <a href="#-using-a-skill">Install</a> ·
-  <a href="./docs/USING-SKILLS.md">Authoring guide</a> ·
+  <a href="https://agent-skills.ai-automation-tools.dev/docs/">Docs</a> ·
   <a href="./docs/ROADMAP.md">Roadmap</a> ·
   <a href="./docs/CHANGELOG.md">Changelog</a>
 </p>
@@ -101,7 +101,7 @@ public org repo, with where it lives and whether any copy has drifted.
 
 <a id="-using-a-skill"></a>
 
-See the [Using Skills guide](./docs/USING-SKILLS.md) for installation and authoring instructions, or browse [Resources](./resources/README.md) for examples and supporting material. What's planned next is in the [roadmap](./docs/ROADMAP.md), and what has already changed is in the [changelog](./docs/CHANGELOG.md).
+See the [docs](https://agent-skills.ai-automation-tools.dev/docs/) for installation and authoring instructions, or browse [Resources](./resources/README.md) for examples and supporting material. What's planned next is in the [roadmap](./docs/ROADMAP.md), and what has already changed is in the [changelog](./docs/CHANGELOG.md).
 
 ## 📄 License
 
@@ -110,5 +110,5 @@ See the [Using Skills guide](./docs/USING-SKILLS.md) for installation and author
 ---
 
 <p align="center">
-  <a href="./docs/USING-SKILLS.md">Using Skills</a> · <a href="./docs/README.md">Docs</a> · <a href="./LICENSE">License</a>
+  <a href="https://agent-skills.ai-automation-tools.dev/docs/">Using Skills</a> · <a href="./docs/README.md">Docs</a> · <a href="./LICENSE">License</a>
 </p>
