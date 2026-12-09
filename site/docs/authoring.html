@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Write a skill · Agent Skills docs</title>
+  <meta name="description" content="From the invoke-it-anywhere test to the README rows, overview page and showcase card a new Core skill needs." />
+  <link rel="canonical" href="https://agent-skills.ai-automation-tools.dev/docs/authoring.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ai-automation-tools" />
+  <meta property="og:title" content="Write a skill · Agent Skills docs" />
+  <meta property="og:description" content="From the invoke-it-anywhere test to the README rows, overview page and showcase card a new Core skill needs." />
+  <meta property="og:url" content="https://agent-skills.ai-automation-tools.dev/docs/authoring.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    // Pre-paint theme, shared with the homepage. Default must equal THEME_DEFAULT in docs.js.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('agent-skills.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; Apache-2.0 &middot; portable <code>SKILL.md</code> skills for Claude Code and compatible agents</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/agent-skills" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Agent Skills homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Agent Skills
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Overview</a><a href="./" aria-current="true">Docs</a><a href="../#catalog">Catalog</a><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/CHANGELOG.md">Changelog</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Overview</a><a href="../#catalog">Catalog</a><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/CHANGELOG.md">Changelog</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Get started</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="skills-and-tiers.html" data-page>Skills and tiers</a></li>
+          <li><a href="install.html" data-page>Install</a></li>
+          <li><a href="agent-clis.html" data-page>Agent CLIs</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Write skills</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="authoring.html" data-page aria-current="page">Write a skill</a></li>
+          <li><a href="testing.html" data-page>Test a skill</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Project</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/CHANGELOG.md" class="ext">Changelog<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/SKILL-IDEAS.md" class="ext">Skill ideas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/agent-skills/blob/main/SECURITY.md" class="ext">Security policy<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Write skills</p>
+    <h1>Write a skill</h1>
+    <p class="lede">From the invoke-it-anywhere test to the README rows, overview page and showcase card a new Core skill needs.</p>
+    <div class="prose">
+<h2 id="steps" tabindex="-1">Steps</h2>
+<ol>
+<li>Apply the invoke-it-anywhere test (a skill for one repo goes in that repo; see <a href="skills-and-tiers.html#the-two-tiers">the two tiers</a>), then create <code>skills/core/&lt;category&gt;/&lt;skill-name&gt;/SKILL.md</code> (in the category that fits, or a new one).</li>
+<li>Write the frontmatter — a unique <code>name</code> and a description that leads with the capability and names the trigger conditions.</li>
+<li>Write the body: purpose, when-to-use, principles, a concrete execution checklist, and explicit anti-patterns. Concrete examples beat abstract advice.</li>
+<li>Keep it self-contained — the agent won&#39;t have your surrounding conversation when the skill loads.</li>
+<li>Add a row to the matching table — the repo <a href="https://github.com/ai-automation-tools/agent-skills/blob/main/README.md"><code>README.md</code></a> and <a href="https://github.com/ai-automation-tools/agent-skills/blob/main/skills/core/README.md"><code>skills/core/README.md</code></a> for a Core skill.
+A Core skill also needs its overview page at <code>resources/skill-data/core/&lt;category&gt;/&lt;skill-name&gt;/README.md</code> (the README rows link to it), a card entry in <code>site/showcase.json</code>, and a fresh <code>python scripts/build-showcase.py</code> run. If it came from the <a href="https://github.com/ai-automation-tools/agent-skills/blob/main/docs/SKILL-IDEAS.md">skill ideas backlog</a>, strike its row there.</li>
+<li>If it&#39;s worth documenting further (design rationale, longer usage notes), add a doc to the repo&#39;s <code>docs/</code> folder.</li>
+</ol>
+<p>The repo&#39;s <a href="https://github.com/ai-automation-tools/agent-skills/blob/main/AGENTS.md"><code>AGENTS.md</code></a> has the full rules a pull request is checked against: the standing sync list, the &quot;keep synced&quot; notes and every validator.</p>
+<div class="callout callout-tip" role="note"><p><strong>Tip.</strong> The <a href="https://github.com/ai-automation-tools/agent-skills/blob/main/skills/core/documentation/repo-docs-builder/SKILL.md"><code>repo-docs-builder</code></a> skill is a good reference implementation — it shows the frontmatter + when-to-use + principles + workflow + anti-patterns structure.</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="agent-clis.html"><span>Previous</span>Agent CLIs</a><a class="next" href="testing.html"><span>Next</span>Test a skill</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/agent-skills/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#steps">Steps</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <span class="mono">agent-skills.ai-automation-tools.dev</span>
+    <div class="right">
+      <a href="https://github.com/ai-automation-tools/agent-skills">GitHub</a>
+      <a href="https://ai-automation-tools.dev">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a>
+      <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" data-analytics="none" defer></script>
+</body>
+</html>

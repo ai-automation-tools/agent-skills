@@ -14,7 +14,7 @@
 
 | Doc | What it holds |
 |:---|:---|
-| [**USING-SKILLS.md**](USING-SKILLS.md) | Install, invoke and author a skill: the three tiers, the installer's flags, where each agent CLI reads skills, and how to test one, including the auto-load check. |
+| [**Docs site**](https://agent-skills.ai-automation-tools.dev/docs/) | The user docs, on the showcase site (source: [`site/docs/`](../site/docs/)): the two tiers, the installer's flags, where each agent CLI reads skills, and how to write and test one, including the auto-load check. |
 | [**SKILL-IDEAS.md**](SKILL-IDEAS.md) | The backlog of candidate skills; an idea moves to the Skills table once it ships. |
 | [**CATALOG.md**](CATALOG.md) | Generated: every skill in every public org repo, its kind (tier, portable, wired, bundled) and whether its copies in other repos match. Rebuilt by `scripts/scan-org-skills.py`. |
 | [**HARVEST.md**](HARVEST.md) | The ledger of field skills the weekly harvest mirrors from the org's agent workspaces into `skills/domain/`. |

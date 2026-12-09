@@ -27,6 +27,7 @@ Three files, an icon and an image folder. No framework, no `package.json`, nothi
 | [**assets/img/**](./assets/img/README.md) | The screenshots, plus the naming rules the page follows. |
 | [**assets/diagrams/**](./assets/diagrams/task-router.html) | Sources for any diagram that ships as an image. `task-router.html` is a 1600 × 1000 page that renders to `assets/img/task-router.webp`; edit it and screenshot it again if the tiers change. Also published pages that a skill's overview links to: `automated-dev-pipeline-workflow.html` is the interactive Archify diagram, generated from its JSON source in `resources/skill-data/` (don't hand-edit). |
 | [**registry/**](./registry/index.json) | The **generated** Cronsole catalog (Registry v1): `index.json`, one file per template, one pack, each with a sha256 over its exact bytes. `scripts/build-registry.py` writes it (`--check` in CI); never edit it by hand. The page's Schedule it section reads `registry/index.json` live, with a static item for no-JavaScript visitors. `registry-drift.yml` checks the hosted copy daily. |
+| [**docs/**](./docs/index.html) | The user docs at `/docs/`, in the [`docs-site`](../skills/core/web/docs-site/SKILL.md) layout: six hand-written HTML pages, `docs.css` (this site's tokens and amber accent) and `docs.js` (the shared theme key, search, copy buttons, outline). The pages are the source; edit them by hand. **The sidebar is repeated in every page**, so adding or renaming a page edits all of them. `AGENTS.md` (*Docs site*) has the page map and when a change needs a page update. |
 | [**CNAME**](./CNAME) | `agent-skills.ai-automation-tools.dev`. Shipped inside the published folder so the custom domain re-asserts itself on every deploy. |
 
 ## 🚀 Run it
@@ -133,5 +134,5 @@ Since 2026-10-05 the cards, chips, group lists and counts are generated from the
 <p align="center">
   <a href="../README.md">← Repository home</a> ·
   <a href="../skills/core/README.md">Core skills</a> ·
-  <a href="../docs/USING-SKILLS.md">Using skills</a>
+  <a href="https://agent-skills.ai-automation-tools.dev/docs/">Using skills</a>
 </p>

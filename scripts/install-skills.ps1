@@ -423,7 +423,7 @@ try {
     # The CLIs overlap: opencode also reads ~/.claude/skills and ~/.agents/skills, Kilo
     # reads ~/.agents/skills, agy reads ~/.gemini/config/skills. So three folders reach
     # all of them, and writing each CLI's own folder too only listed skills twice.
-    # Paths re-checked 2026-11-11 against each CLI's own docs (table in docs/USING-SKILLS.md).
+    # Paths re-checked 2026-11-11 against each CLI's own docs (table on the docs site, site/docs/agent-clis.html).
     # One list, in install-targets.json, so a scheduled sync can read the same targets.
     $targets = Get-Content -Raw (Join-Path $PSScriptRoot 'install-targets.json') | ConvertFrom-Json
 

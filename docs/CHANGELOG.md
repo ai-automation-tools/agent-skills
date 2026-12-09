@@ -27,15 +27,19 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 ## Unreleased
 
 **Fixed**
+- `recipe-validator`: the Dietary Guidelines 2025–2030 source link in `references/nutrition-and-quality.md` points at `https://www.realfood.gov/documents/DGA.pdf`, where realfood.gov serves the PDF now; `cdn.realfood.gov` no longer resolves. The `ai-automation-recipes` copy follows in that repo's next release (its runtime bundle hashes `.claude/skills/`), so `copies.yml` reports it as drifted until then.
 - `repo-docs-builder`: `check-org-layout.py --root` takes several folders and checks only `ai-automation-tools` remotes under them. Since 2026-12-06 the lab's clones are filed by purpose, not owner, so the old single `Repos/AI-Automation-Tools` root no longer exists and Org Upkeep's run found 0 repos. First run on the new roots: 43 repos, 3 drifting, 3 issues.
 - The `ghost-grant` tool skill is fetched from `ai-automation-tools/nhi-toolkit` at `tools/ghost-grant/skills/ghost-grant`, where GhostGrant moved on 2026-12-04; README, catalog and site links follow.
 - `docs/CATALOG.md` regenerated: mcp-frisk's and mcp-tool-rugpull-gate's skills are listed under `mcp-toolkit` (`tools/<tool>/skills/`), where both tools moved on 2026-12-04. `scan-org-skills.py` counts a suite's `tools/<tool>/skills/` as `portable`, not `bundled`, with a self-check for it.
 - `docs/UPSTREAMS.md`: the opencode release check points at `github.com/anomalyco/opencode/releases`; `sst/opencode` now redirects there. The Kimi row names both docs sites. Every upstream row re-read 2026-12-01 with no other drift.
 
 **Docs**
+- The user docs moved onto the showcase site *(Phase 2)*: `docs/USING-SKILLS.md` became five pages at `agent-skills.ai-automation-tools.dev/docs/` (`site/docs/`, the `docs-site` layout: Skills and tiers, Install, Agent CLIs, Write a skill, Test a skill) and was deleted. The homepage has a Docs link and card, every link to the guide points at its page, `AGENTS.md` has a *Docs site* section with the page map, and `check-links.py` checks the pages' links too.
 - `AGENTS.md` names Roundtable (not Agent-Chat) in the note on the `web-house-style` sources, following the 2026-10-22 rename.
 
 **Changed**
+- `task-router`: the worked example names Fable 5.2 (`claude-fable-5-2`), the current Fable model; it said 5.1. Source: platform.claude.com/docs/en/about-claude/models/overview.
+- `automated-dev-pipeline`: rule 11 also denies kill-by-name (`taskkill /IM`, `killall`, `Stop-Process -Name`), after a fleet session killed its own runner that way (claude-routines `391ee12`).
 - `agent-workspace-builder` and `repo-docs-builder`: the standard drops `CLAUDE.md`. Claude Code reads `AGENTS.md` directly, so a workspace keeps one agent doc and puts Claude-only notes in a closing *Claude Code only* section. `check-structure.py` now fails on a `CLAUDE.md` (it used to require one), `check-org-layout.py` flags one, `assets/CLAUDE.md` is gone, and the SKILL, standard reference, AGENTS.md template, upkeep prompt and showcase say so. The six org agent workspaces carry the new script in the same change.
 
 **Added**
@@ -673,6 +677,6 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 <p align="center">
   <a href="../README.md">← Repository home</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="USING-SKILLS.md">Using skills</a> ·
+  <a href="https://agent-skills.ai-automation-tools.dev/docs/">Using skills</a> ·
   <a href="#changelog-top">↑ Back to top</a>
 </p>
