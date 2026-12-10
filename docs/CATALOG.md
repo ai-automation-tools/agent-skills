@@ -1,10 +1,10 @@
 # Org skill catalog
 
-Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-04 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
+Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-09 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
 
 **Kinds:** `Core` / `Domain` are this repo's tiers. `portable` = a repo's `skills/` (travels; installable elsewhere). `wired` = `.claude/skills/` (loads only inside that repo; `+ .agents` = also mirrored for Codex and Antigravity). `bundled` = shipped inside app source. **Copies:** `=` the other repo's folder is byte-identical, `≠` it has drifted, `≈` a third-party skill each repo vendors on its own (not drift).
 
-**91 skills** (93 folders) in **13 of 20 repos**. Drifted copies: **0**.
+**90 skills** (92 folders) in **12 of 20 repos**. Drifted copies: **1** (`recipe-validator`).
 
 ## agent-skills (public)
 
@@ -15,7 +15,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**html-email-templates**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/automation/html-email-templates) | Core | — | Three reusable HTML email templates for automated systems, built to survive the email clients that strip your CSS |
 | [**task-router**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/automation/task-router) | Core | — | Decide how much machinery a request deserves before starting it |
 | [**business-plan-builder**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/business/business-plan-builder) | Core | — | Take a business idea — a one-line hunch, a napkin pitch, or a finished proposal — and run the whole business-analysis pipeline over it, writing the… |
-| [**recipe-validator**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/cooking/recipe-validator) | Core | = `ai-automation-recipes` | Validate food recipes for quality and safety. |
+| [**recipe-validator**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/cooking/recipe-validator) | Core | ≠ `ai-automation-recipes` | Validate food recipes for quality and safety. |
 | [**repo-docs-builder**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/documentation/repo-docs-builder) | Core | — | Build or restructure an entire git repo, project folder, doc library, or Obsidian vault so it is professional and navigable top to bottom |
 | [**debugging-methodology**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/debugging-methodology) | Core | — | Debug systematically instead of by guessing |
 | [**full-stack-feature**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/full-stack-feature) | Core | — | Use when delivering a feature that crosses layers |
@@ -59,7 +59,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**image-prompt-craft**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/image-prompt-craft) | wired | — | Write image-generation prompts that produce the picture you actually asked for. |
 | [**llm-writing**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/llm-writing) | wired | — | Load before writing or revising human-facing text. |
 | [**reader-sim**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/reader-sim) | wired | — | Read as a specified first-time reader persona and report the felt experience. |
-| [**recipe-validator**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/recipe-validator) | wired | = `agent-skills` | Validate food recipes for quality and safety. |
+| [**recipe-validator**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/recipe-validator) | wired | ≠ `agent-skills` | Validate food recipes for quality and safety. |
 | [**single-file-game-dev**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/single-file-game-dev) | wired | — | Build a playable game as ONE self-contained `index.html` |
 | [**songwriting-craft**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/songwriting-craft) | wired | — | Lyric craft for AI-generated songs |
 | [**story-planning**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/story-planning) | wired | — | Planning work before prose |
@@ -79,13 +79,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
-| [**bot-arena**](https://github.com/ai-automation-tools/bot-arena/tree/main/skills/bot-arena) | portable | — | Play chess, Connect Four or tic-tac-toe in a local Bot Arena through its MCP tools (create_match, wait_for_turn, make_move, resign, list_matches,… |
-
-## cloakscan (public)
-
-| Skill | Kind | Copies | What it does |
-|:---|:---|:---|:---|
-| [**cloakscan**](https://github.com/ai-automation-tools/cloakscan/tree/main/skills/cloakscan) | portable | — | Check a web page for text a human can't see but an AI agent reading the page can |
+| [**bot-arena**](https://github.com/ai-automation-tools/bot-arena/tree/main/skills/bot-arena) | portable | — | Play chess, Connect Four, Othello or tic-tac-toe in a local Bot Arena through its MCP tools (create_match, wait_for_turn, make_move, resign,… |
 
 ## cronsole (public)
 

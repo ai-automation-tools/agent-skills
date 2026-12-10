@@ -6,7 +6,7 @@
   "counts": {
     "core": 14,
     "domain": 22,
-    "tool": 6
+    "tool": 5
   },
   "skills": [
     {
@@ -392,14 +392,6 @@
       "description": "Design, register and verify a Windows Task Scheduler job by picking one of four proven archetypes — an unattended AI-agent CLI run, a wrapped maintenance script, a service watchdog or lifecycle task, or a plain command — then tracking it in Cronsole. Ships a runnable wrapper and registrar. Use whenever the user wants a new scheduled job, cron job, recurring task, nightly or weekly automation, watchdog, healthcheck, drive cleanup, doc refresh, or \"run Claude Code on a schedule\" on Windows; whenever an existing scheduled task needs re-scheduling, parking or debugging; and whenever a scheduled task reports success while doing nothing, stops notifying, or \"ran\" with no effect.",
       "repo": "ai-automation-tools/cronsole",
       "path": "https://github.com/ai-automation-tools/cronsole/tree/main/skills/cronsole-windows-jobs"
-    },
-    {
-      "name": "cloakscan",
-      "tier": "tool",
-      "group": "cloakscan",
-      "description": "Check a web page for text a human can't see but an AI agent reading the page can: color-matched text, off-screen positioning, 1px fonts, aria-hidden, HTML-comment or attribute instructions addressed to a model, and zero-width characters. CloakScan is a Chrome extension (Manifest V3) whose detector also runs in headless Chromium through Playwright, so an agent can scan a page from a script and read the findings as JSON. Use when a user wants to know whether a page hides instructions for an AI, asks to \"scan this page for hidden text\", \"check for prompt injection on this site\", \"is this page safe to hand my agent\", \"find invisible text\", \"audit my site before an agent reads it\", or names CloakScan, or when you need to install, build, run or read the output of CloakScan. Defensive use only: pages you read or own. Source: github.com/ai-automation-tools/cloakscan (MIT).",
-      "repo": "ai-automation-tools/cloakscan",
-      "path": "https://github.com/ai-automation-tools/cloakscan/tree/main/skills/cloakscan"
     },
     {
       "name": "diff-carve",

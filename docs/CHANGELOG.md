@@ -26,6 +26,9 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 
 ## Unreleased
 
+**Removed**
+- The `cloakscan` tool skill: CloakScan was archived on 2026-12-09, so Core no longer installs it. It is gone from `scripts/tool-skills.json`, the README's Tool skills table, the showcase and `site/catalog.json`. `docs/CATALOG.md` was regenerated, and since the scanner skips archived repos the CloakScan section dropped out.
+
 **Fixed**
 - `recipe-validator`: the Dietary Guidelines 2025–2030 source link in `references/nutrition-and-quality.md` points at `https://www.realfood.gov/documents/DGA.pdf`, where realfood.gov serves the PDF now; `cdn.realfood.gov` no longer resolves. The `ai-automation-recipes` copy follows in that repo's next release (its runtime bundle hashes `.claude/skills/`), so `copies.yml` reports it as drifted until then.
 - `repo-docs-builder`: `check-org-layout.py --root` takes several folders and checks only `ai-automation-tools` remotes under them. Since 2026-12-06 the lab's clones are filed by purpose, not owner, so the old single `Repos/AI-Automation-Tools` root no longer exists and Org Upkeep's run found 0 repos. First run on the new roots: 43 repos, 3 drifting, 3 issues.
