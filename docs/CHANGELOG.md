@@ -26,6 +26,9 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 
 ## Unreleased
 
+**Changed**
+- `diff-carve` moved from a tool skill (sourced from the now-archived `ai-automation-tools/diff-carve` repo) to a self-contained **Core · Engineering** skill (`skills/core/engineering/diff-carve/`). It ships a zero-dependency Python helper (`scripts/carve.py`) supporting TypeScript/JavaScript (including `tsconfig`/`jsconfig` `paths` and `package.json` `imports`), Python (`ast`), Go and PowerShell, connected-subgraph detection, 0–100 reviewability scoring, and git-plumbing local stacked branch creation for `gh stack init`. Removed from `scripts/tool-skills.json`; showcase, catalog, trigger cases and skill-script tests updated. Core is 15 skills.
+
 **Removed**
 - The `cloakscan` tool skill: CloakScan was archived on 2026-12-09, so Core no longer installs it. It is gone from `scripts/tool-skills.json`, the README's Tool skills table, the showcase and `site/catalog.json`. `docs/CATALOG.md` was regenerated, and since the scanner skips archived repos the CloakScan section dropped out.
 

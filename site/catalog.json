@@ -4,9 +4,9 @@
   "url": "https://agent-skills.ai-automation-tools.dev/catalog.json",
   "install": "pwsh scripts/install-skills.ps1 [-Core | -Domain] [-Skill <name>]  (-Core includes the tool skills)",
   "counts": {
-    "core": 14,
+    "core": 15,
     "domain": 22,
-    "tool": 5
+    "tool": 4
   },
   "skills": [
     {
@@ -87,6 +87,16 @@
       "path": "skills/core/engineering/debugging-methodology",
       "has_scripts": false,
       "has_evals": false,
+      "has_references": false
+    },
+    {
+      "name": "diff-carve",
+      "tier": "core",
+      "group": "engineering",
+      "description": "Carve an oversized git branch or pull request into a dependency-ordered stack of small, reviewable PRs and score each layer 0 to 100 for reviewability. Use when a branch or PR is too big to review, before opening a PR an agent wrote that runs past a few hundred lines, or when the user says \"carve this PR\", \"split this PR into a stack\", \"this diff is too big\", \"which order should these files be reviewed in\", \"score this branch\", \"break up this branch\", or \"stack these changes for gh stack\". Not for small cohesive diffs under ~300 lines or single-file changes.",
+      "path": "skills/core/engineering/diff-carve",
+      "has_scripts": true,
+      "has_evals": true,
       "has_references": false
     },
     {
@@ -392,14 +402,6 @@
       "description": "Design, register and verify a Windows Task Scheduler job by picking one of four proven archetypes — an unattended AI-agent CLI run, a wrapped maintenance script, a service watchdog or lifecycle task, or a plain command — then tracking it in Cronsole. Ships a runnable wrapper and registrar. Use whenever the user wants a new scheduled job, cron job, recurring task, nightly or weekly automation, watchdog, healthcheck, drive cleanup, doc refresh, or \"run Claude Code on a schedule\" on Windows; whenever an existing scheduled task needs re-scheduling, parking or debugging; and whenever a scheduled task reports success while doing nothing, stops notifying, or \"ran\" with no effect.",
       "repo": "ai-automation-tools/cronsole",
       "path": "https://github.com/ai-automation-tools/cronsole/tree/main/skills/cronsole-windows-jobs"
-    },
-    {
-      "name": "diff-carve",
-      "tier": "tool",
-      "group": "diff-carve",
-      "description": "Run DiffCarve, a CLI and GitHub Action that cuts an oversized pull request into a dependency-ordered stack of smaller layers using a static TypeScript/JavaScript import graph, and scores each layer 0 to 100 for reviewability. Use when a branch or PR is too big to review, before opening a PR an agent wrote that runs past a few hundred lines, or when the user says \"carve this PR\", \"split this PR into a stack\", \"this diff is too big\", \"which order should these files be reviewed in\", \"run diffcarve\", \"score this branch\", \"add DiffCarve to CI\" or \"set up diffcarve.yml\". Covers install from source, `diffcarve analyze`, reading the text and `--dry-run` output, exit codes, the score, `diffcarve.yml`, the Action and its traps. Source: github.com/ai-automation-tools/diff-carve (MIT).",
-      "repo": "ai-automation-tools/diff-carve",
-      "path": "https://github.com/ai-automation-tools/diff-carve/tree/main/skills/diff-carve"
     },
     {
       "name": "ghost-grant",

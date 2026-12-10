@@ -154,6 +154,12 @@ with tempfile.TemporaryDirectory() as tmp:
     proc = subprocess.run([sys.executable, str(SCANNER), str(empty)], capture_output=True, text=True)
     check(proc.returncode == 1, "cli: an empty folder exits 1")
 
+# --- diff-carve helper script -----------------------------------------------
+CARVER = REPO / "skills/core/engineering/diff-carve/scripts/carve.py"
+proc = subprocess.run([sys.executable, str(CARVER), "--self-check"], capture_output=True, text=True, encoding="utf-8")
+check(proc.returncode == 0 and "self-check ok" in proc.stdout,
+      f"diff-carve: carve.py --self-check passes ({(proc.stderr or proc.stdout).strip()[:120]})")
+
 # --- Frontmatter: every script that reads SKILL.md agrees (audit AS-15) -------------
 def load(path, name):
     s = importlib.util.spec_from_file_location(name, REPO / path)

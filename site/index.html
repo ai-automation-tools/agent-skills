@@ -94,7 +94,7 @@
       <h1>Capabilities the agent loads <em>only</em> when it needs them.</h1>
       <p class="lede">
         A skill is one <code>SKILL.md</code>, YAML frontmatter and a set of instructions, that
-        stays out of the model's context until it's invoked. This is the Core catalog: <!-- gen:core-count-word -->fourteen<!-- /gen:core-count-word -->
+        stays out of the model's context until it's invoked. This is the Core catalog: <!-- gen:core-count-word -->fifteen<!-- /gen:core-count-word -->
         portable skills that assume nothing about the repository you're standing in.
       </p>
       <div class="cta">
@@ -133,7 +133,7 @@
   </div>
 
   <dl class="strip">
-    <div><dt>Core skills</dt><dd><!-- gen:core-count -->14<!-- /gen:core-count --></dd></div>
+    <div><dt>Core skills</dt><dd><!-- gen:core-count -->15<!-- /gen:core-count --></dd></div>
     <div><dt>Categories</dt><dd><!-- gen:category-count -->07<!-- /gen:category-count --></dd></div>
     <div><dt>Files per skill</dt><dd>01</dd></div>
     <div><dt>Dependencies</dt><dd>00</dd></div>
@@ -145,19 +145,19 @@
       <p class="eyebrow"><b>01</b> · Catalog</p>
       <h2>Core skills</h2>
       <p class="sub">
-        <!-- gen:core-count-Word -->Fourteen<!-- /gen:core-count-Word --> skills across <!-- gen:category-count-word -->seven<!-- /gen:category-count-word --> categories. Every one installs <em>flat</em> into
+        <!-- gen:core-count-Word -->Fifteen<!-- /gen:core-count-Word --> skills across <!-- gen:category-count-word -->seven<!-- /gen:category-count-word --> categories. Every one installs <em>flat</em> into
         <code>~/.claude/skills</code>, so a name must be unique across the whole repo.
       </p>
     </div>
 
     <div class="filters reveal" role="group" aria-label="Filter skills by category">
       <!-- gen:chips -->
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>14</span></button>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>15</span></button>
         <button class="chip" type="button" data-filter="automation" aria-pressed="false">Automation <span>4</span></button>
         <button class="chip" type="button" data-filter="business" aria-pressed="false">Business <span>1</span></button>
         <button class="chip" type="button" data-filter="cooking" aria-pressed="false">Cooking <span>1</span></button>
         <button class="chip" type="button" data-filter="documentation" aria-pressed="false">Documentation <span>1</span></button>
-        <button class="chip" type="button" data-filter="engineering" aria-pressed="false">Engineering <span>4</span></button>
+        <button class="chip" type="button" data-filter="engineering" aria-pressed="false">Engineering <span>5</span></button>
         <button class="chip" type="button" data-filter="image-gen" aria-pressed="false">Image-Gen <span>1</span></button>
         <button class="chip" type="button" data-filter="web" aria-pressed="false">Web <span>2</span></button>
       <!-- /gen:chips -->
@@ -481,6 +481,38 @@
         </article>
 
         <!-- 12 -->
+        <article class="card reveal" data-category="engineering" data-skill="diff-carve">
+          <div class="card-media">
+            <div class="shot-fallback" aria-hidden="true">
+              <span class="glyph">🔪</span>
+              <b>diff-carve</b>
+              <small>screenshot to come</small>
+            </div>
+            <span class="idx">12</span>
+          </div>
+          <div class="card-body">
+            <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
+            <h3 class="card-title"><span class="glyph" aria-hidden="true">🔪</span><code>diff-carve</code></h3>
+            <p class="tagline">Cut an oversized branch into a stack of small PRs ordered by what imports what.</p>
+            <ul class="caps" aria-label="Ships with"><li class="tag" title="Ships runnable scripts">scripts</li><li class="tag" title="Ships eval cases">evals</li></ul>
+            <ul class="feat">
+              <li>Zero-dependency Python helper: TS/JS (with path aliases), Python, Go and PowerShell</li>
+              <li>Dependency-ordered layers via Tarjan's SCC plus disconnected-subgraph detection</li>
+              <li>0–100 reviewability score per layer (lines, files, complexity Δ, reverse deps)</li>
+              <li>Judgment pass separates backend/frontend stacks and places tests and migrations</li>
+              <li>Git plumbing cuts local stacked branches for <code>gh stack init</code> without touching HEAD</li>
+            </ul>
+            <div class="card-foot">
+              <button class="cmd" type="button" data-copy="pwsh scripts/install-skills.ps1 -Core -Skill diff-carve" title="Copy install command">
+                <span class="cmd-text">-Skill diff-carve</span>
+                <span class="cmd-icon" aria-hidden="true">copy</span>
+              </button>
+              <a class="link" href="https://github.com/ai-automation-tools/agent-skills/blob/main/skills/core/engineering/diff-carve/SKILL.md" target="_blank" rel="noopener">SKILL.md <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 -->
         <article class="card reveal" data-category="engineering" data-skill="full-stack-feature">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -488,7 +520,7 @@
               <b>full-stack-feature</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">12</span>
+            <span class="idx">13</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -512,7 +544,7 @@
           </div>
         </article>
 
-        <!-- 13 -->
+        <!-- 14 -->
         <article class="card reveal" data-category="engineering" data-skill="performance-optimization">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -520,7 +552,7 @@
               <b>performance-optimization</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">13</span>
+            <span class="idx">14</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -543,7 +575,7 @@
           </div>
         </article>
 
-        <!-- 14 -->
+        <!-- 15 -->
         <article class="card reveal" data-category="engineering" data-skill="testing-strategy">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -551,7 +583,7 @@
               <b>testing-strategy</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">14</span>
+            <span class="idx">15</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -661,7 +693,7 @@
       <h2>Skills in other repos</h2>
       <p class="sub">
         A skill for <em>using</em> an org tool lives in that tool's repository, and the
-        <!-- gen:tool-count-word -->five<!-- /gen:tool-count-word --> below install with Core, straight from each tool's
+        <!-- gen:tool-count-word -->four<!-- /gen:tool-count-word --> below install with Core, straight from each tool's
         <code>main</code>. A skill for working on one repository lives in that repository, so it
         loads only there and has one copy to edit. The org catalog lists every one, with where
         it lives and whether any copy has drifted.
@@ -695,16 +727,6 @@
             <span class="proj-main">
               <span class="proj-name">cronsole-windows-jobs</span>
               <span class="proj-skills"><code>cronsole</code><span>Designs, registers and verifies a Windows Task Scheduler job from one of four proven archetypes.</span></span>
-            </span>
-            <span class="proj-go" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="proj" href="https://github.com/ai-automation-tools/diff-carve/tree/main/skills/diff-carve" target="_blank" rel="noopener">
-            <span class="proj-glyph" aria-hidden="true">🔪</span>
-            <span class="proj-main">
-              <span class="proj-name">diff-carve</span>
-              <span class="proj-skills"><code>diff-carve</code><span>Cuts an oversized pull request into a stack of smaller layers and scores each for reviewability.</span></span>
             </span>
             <span class="proj-go" aria-hidden="true">↗</span>
           </a>
@@ -750,7 +772,7 @@
       </div>
       <div class="install-cmds reveal">
         <div class="codeblock">
-          <div class="codeblock-head"><span>Core: all <!-- gen:core-count-word -->fourteen<!-- /gen:core-count-word --></span><button class="copy" type="button" data-copy="pwsh scripts/install-skills.ps1 -Core" aria-label="Copy command">copy</button></div>
+          <div class="codeblock-head"><span>Core: all <!-- gen:core-count-word -->fifteen<!-- /gen:core-count-word --></span><button class="copy" type="button" data-copy="pwsh scripts/install-skills.ps1 -Core" aria-label="Copy command">copy</button></div>
           <pre><code><span class="p">pwsh</span> scripts/install-skills.ps1 <span class="f">-Core</span></code></pre>
         </div>
         <div class="codeblock">

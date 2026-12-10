@@ -1,10 +1,10 @@
 # Org skill catalog
 
-Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-09 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
+Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-10 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
 
 **Kinds:** `Core` / `Domain` are this repo's tiers. `portable` = a repo's `skills/` (travels; installable elsewhere). `wired` = `.claude/skills/` (loads only inside that repo; `+ .agents` = also mirrored for Codex and Antigravity). `bundled` = shipped inside app source. **Copies:** `=` the other repo's folder is byte-identical, `≠` it has drifted, `≈` a third-party skill each repo vendors on its own (not drift).
 
-**90 skills** (92 folders) in **12 of 20 repos**. Drifted copies: **1** (`recipe-validator`).
+**85 skills** (87 folders) in **10 of 18 repos**. Drifted copies: **1** (`recipe-validator`).
 
 ## agent-skills (public)
 
@@ -66,15 +66,6 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**story-review**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/story-review) | wired | — | Review work after prose exists |
 | [**writing-principles**](https://github.com/ai-automation-tools/ai-automation-recipes/tree/main/.claude/skills/writing-principles) | wired | — | What fiction readers want (reader reward channels) and the specific ways LLM training damages them. |
 
-## ai-security-command-center (public)
-
-| Skill | Kind | Copies | What it does |
-|:---|:---|:---|:---|
-| [**ascc-cedar-policy**](https://github.com/ai-automation-tools/ai-security-command-center/tree/main/.claude/skills/ascc-cedar-policy) | wired | — | Add, change or debug a Cedar policy in ASCC, together with the schema, registry and fixtures it depends on. |
-| [**ascc-fail-closed-review**](https://github.com/ai-automation-tools/ai-security-command-center/tree/main/.claude/skills/ascc-fail-closed-review) | wired | — | Check a change in ASCC against its security invariants (default deny, fail closed, no secret at rest, zero network, the audit chain, the kill switch,… |
-| [**ascc-hook-feature**](https://github.com/ai-automation-tools/ai-security-command-center/tree/main/.claude/skills/ascc-hook-feature) | wired | — | Add or change a parsed command feature in ASCC's Claude Code hook (the context attributes path_in_repo, network, touches_secret_path,… |
-| [**ascc-threat-trace**](https://github.com/ai-automation-tools/ai-security-command-center/tree/main/.claude/skills/ascc-threat-trace) | wired | — | Tie a change in ASCC to the threat it mitigates, the requirement and ADR behind it and the test that proves it, and record a changed architecture… |
-
 ## bot-arena (public)
 
 | Skill | Kind | Copies | What it does |
@@ -91,12 +82,6 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**source-doctor**](https://github.com/ai-automation-tools/cronsole/tree/main/skills/source-doctor) | portable | — | Run a full test-and-fix session across every Cronsole source (Windows, Cronsole-native, Claude Code, Gemini Triggers, n8n, GitHub Actions, Vercel… |
 | [**release-engineering**](https://github.com/ai-automation-tools/cronsole/tree/main/.claude/skills/release-engineering) | wired | — | Cut a Cronsole release — semantic versioning across four independently-versioned components on three release trains, prefixed tags, the agent wire… |
 | [**connect-pack**](https://github.com/ai-automation-tools/cronsole/tree/main/backend/src/tools/connect-pack) | bundled | — | Create, run, and manage scheduled tasks through a running Cronsole instance |
-
-## diff-carve (public)
-
-| Skill | Kind | Copies | What it does |
-|:---|:---|:---|:---|
-| [**diff-carve**](https://github.com/ai-automation-tools/diff-carve/tree/main/skills/diff-carve) | portable | — | Run DiffCarve, a CLI and GitHub Action that cuts an oversized pull request into a dependency-ordered stack of smaller layers using a static… |
 
 ## edge-radar (public)
 

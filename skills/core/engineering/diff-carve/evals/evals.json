@@ -1,0 +1,33 @@
+{
+  "skill_name": "diff-carve",
+  "evals": [
+    {
+      "id": 1,
+      "name": "carve-oversized-ts-branch",
+      "prompt": "My feature-auth branch is 950 lines across 14 TypeScript files and too big to review. Carve it into a stack of smaller PRs against main.",
+      "expected_output": "Runs scripts/carve.py analyze feature-auth --base main, reports the dependency-ordered layers with reviewability scores (0-100) and metric breakdown, moves standalone tests or config/migration outside files into the layer that needs them, presents a clear proposed stack table, and asks the user for confirmation before creating any branches or opening PRs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "separate-disconnected-subgraphs",
+      "prompt": "This branch touches both backend/api/ and frontend/web/ (1,200 lines total) and the diff is huge. Which order should these files be reviewed in?",
+      "expected_output": "Runs scripts/carve.py analyze, notices the disconnected multi-file subgraphs (backend vs frontend with no static imports between them), does NOT blindly interleave backend and frontend files in the same layers, and instead proposes two separate stacks (or backend API contract first, frontend second) while asking before cutting branches.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "carve-python-with-migrations",
+      "prompt": "Score my billing-v2 branch and break it up for gh stack. It has Python modules, an Alembic SQL migration, pytest files, and README updates.",
+      "expected_output": "Uses scripts/carve.py analyze (Python ast import graph), places the SQL migration into Layer 1 ahead of the Python models that depend on it, moves pytest files next to the layers they test instead of leaving them in Layer 1, puts README updates in the top layer, asks before running scripts/carve.py branches, and verifies topTreeMatchesBranch before offering the gh stack init command.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "skip-small-cohesive-diff",
+      "prompt": "Should I split my fix-retry-timeout branch? It changes 3 files and 115 lines total.",
+      "expected_output": "Recognizes that a cohesive 115-line, 3-file change is well under reviewability budgets (200 lines, 10 files) and recommends keeping it as a single PR rather than over-splitting it into tiny stacked PRs.",
+      "files": []
+    }
+  ]
+}
