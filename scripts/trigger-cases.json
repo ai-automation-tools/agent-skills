@@ -90,6 +90,13 @@
       ],
       "skip": ["What does a NullPointerException mean in Java?"]
     },
+    "diff-carve": {
+      "load": [
+        "This feature branch is 1,100 lines across 18 files and way too big to review. Split it into a stack of smaller PRs in dependency order.",
+        "Score my branch for reviewability and tell me which order these files should be reviewed in before I open a PR."
+      ],
+      "skip": ["Review my 40-line bugfix in src/utils.ts for edge cases."]
+    },
     "performance-optimization": {
       "load": [
         "Our /orders endpoint went from 200 ms to 3 seconds after the last release and the database CPU is pegged. Find out why.",

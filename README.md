@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://agent-skills.ai-automation-tools.dev"><img src="https://img.shields.io/badge/live-agent--skills.ai--automation--tools.dev-F2B34B?style=for-the-badge" alt="Live at agent-skills.ai-automation-tools.dev"></a>
-  <img src="https://img.shields.io/badge/skills-14-2ea44f?style=for-the-badge" alt="14 skills">
+  <img src="https://img.shields.io/badge/skills-15-2ea44f?style=for-the-badge" alt="15 skills">
   <img src="https://img.shields.io/badge/format-SKILL.md-8B5CF6?style=for-the-badge" alt="SKILL.md format">
   <img src="https://img.shields.io/badge/agent-Claude%20Code-D97757?style=for-the-badge" alt="Built for Claude Code">
   <a href="https://github.com/ai-automation-tools"><img src="https://img.shields.io/badge/org-ai--automation--tools-0078D4?style=for-the-badge&logo=github&logoColor=white" alt="ai-automation-tools"></a>
@@ -54,6 +54,7 @@ A collection of reusable skills for Claude Code and compatible AI agents. Each s
 | [**🍳 recipe-validator**](./resources/skill-data/core/cooking/recipe-validator/README.md) | Cooking | Checks recipes for food safety, nutrition, quantities, and allergens. |
 | [**🏗️ repo-docs-builder**](./resources/skill-data/core/documentation/repo-docs-builder/README.md) | Documentation | Organizes repositories and creates linked READMEs, a docs tree, and the roadmap + changelog that go with it. |
 | [**🐞 debugging-methodology**](./skills/core/engineering/debugging-methodology/SKILL.md) | Engineering | Finds the root cause of a bug by reproducing it and testing one hypothesis at a time. |
+| [**🔪 diff-carve**](./resources/skill-data/core/engineering/diff-carve/README.md) | Engineering | Carves an oversized git branch or PR into a dependency-ordered stack of small, scored PR layers. |
 | [**🧱 full-stack-feature**](./skills/core/engineering/full-stack-feature/SKILL.md) | Engineering | Delivers a feature across database, API and UI as one verified slice. |
 | [**⚡ performance-optimization**](./skills/core/engineering/performance-optimization/SKILL.md) | Engineering | Profiles first, then fixes the biggest bottleneck. |
 | [**🧪 testing-strategy**](./skills/core/engineering/testing-strategy/SKILL.md) | Engineering | Decides what to test and at which level. |
@@ -72,7 +73,6 @@ belongs here too; `npx skills` already installs it from its repo.
 | [**🌐 project-hub-scaffold**](https://github.com/ai-automation-tools/project-hub/tree/main/skills/project-hub-scaffold) | `project-hub` | Builds a local web interface for browsing project documents. |
 | [**🗓️ cronsole-windows-jobs**](https://github.com/ai-automation-tools/cronsole/tree/main/skills/cronsole-windows-jobs) | `cronsole` | Designs, registers and verifies a Windows Task Scheduler job from one of four proven archetypes. |
 | [**☁️ cronsole-claude-routines**](https://github.com/ai-automation-tools/cronsole/tree/main/skills/cronsole-claude-routines) | `cronsole` | Designs, creates and tracks a Claude Code scheduled task. |
-| [**🔪 diff-carve**](https://github.com/ai-automation-tools/diff-carve/tree/main/skills/diff-carve) | `diff-carve` | Runs DiffCarve to cut an oversized pull request into reviewable slices. |
 | [**👻 ghost-grant**](https://github.com/ai-automation-tools/nhi-toolkit/tree/main/tools/ghost-grant/skills/ghost-grant) | `ghost-grant` | Checks that the credentials a retired AI agent held have actually stopped working. |
 
 ## 🧭 Domain skills

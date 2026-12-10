@@ -4,7 +4,6 @@
     { "name": "project-hub-scaffold",     "repo": "ai-automation-tools/project-hub", "path": "skills/project-hub-scaffold",     "ref": "main" },
     { "name": "cronsole-claude-routines", "repo": "ai-automation-tools/cronsole",    "path": "skills/cronsole-claude-routines", "ref": "main" },
     { "name": "cronsole-windows-jobs",    "repo": "ai-automation-tools/cronsole",    "path": "skills/cronsole-windows-jobs",    "ref": "main" },
-    { "name": "diff-carve",               "repo": "ai-automation-tools/diff-carve",  "path": "skills/diff-carve",               "ref": "main" },
     { "name": "ghost-grant",              "repo": "ai-automation-tools/nhi-toolkit", "path": "tools/ghost-grant/skills/ghost-grant","ref": "main" }
   ]
 }

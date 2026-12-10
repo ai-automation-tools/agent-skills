@@ -150,6 +150,18 @@
       ]
     },
     {
+      "name": "diff-carve",
+      "glyph": "🔪",
+      "tagline": "Cut an oversized branch into a stack of small PRs ordered by what imports what.",
+      "features": [
+        "Zero-dependency Python helper: TS/JS (with path aliases), Python, Go and PowerShell",
+        "Dependency-ordered layers via Tarjan's SCC plus disconnected-subgraph detection",
+        "0–100 reviewability score per layer (lines, files, complexity Δ, reverse deps)",
+        "Judgment pass separates backend/frontend stacks and places tests and migrations",
+        "Git plumbing cuts local stacked branches for <code>gh stack init</code> without touching HEAD"
+      ]
+    },
+    {
       "name": "full-stack-feature",
       "glyph": "🧱",
       "tagline": "One feature, every layer, proven end to end before anyone calls it done.",
@@ -212,7 +224,6 @@
     { "name": "project-hub-scaffold", "glyph": "🌐", "line": "Stands up a browsable HTML console over a folder of project documents." },
     { "name": "cronsole-windows-jobs", "glyph": "🗓️", "line": "Designs, registers and verifies a Windows Task Scheduler job from one of four proven archetypes." },
     { "name": "cronsole-claude-routines", "glyph": "☁️", "line": "Designs, creates and tracks a Claude Code scheduled task." },
-    { "name": "diff-carve", "glyph": "🔪", "line": "Cuts an oversized pull request into a stack of smaller layers and scores each for reviewability." },
     { "name": "ghost-grant", "glyph": "👻", "line": "Checks that the credentials a retired AI agent held have actually stopped working." }
   ]
 }

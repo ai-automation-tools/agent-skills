@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/tier-core-2ea44f?style=for-the-badge" alt="Core tier">
-  <img src="https://img.shields.io/badge/skills-14-0078D4?style=for-the-badge" alt="14 skills">
+  <img src="https://img.shields.io/badge/skills-15-0078D4?style=for-the-badge" alt="15 skills">
   <img src="https://img.shields.io/badge/scope-user-8B5CF6?style=for-the-badge" alt="User scope">
   <a href="../../docs/CATALOG.md"><img src="https://img.shields.io/badge/↔-Org_catalog-6B7280?style=for-the-badge" alt="Org catalog"></a>
 </p>
@@ -41,6 +41,7 @@ workspaces and installed only on request, so this catalog stays short.
 | **Cooking** | [`recipe-validator`](../../resources/skill-data/core/cooking/recipe-validator/README.md) | Food safety, nutrition thresholds, quantity sanity and allergen labelling, ranked by severity. |
 | **Documentation** | [`repo-docs-builder`](../../resources/skill-data/core/documentation/repo-docs-builder/README.md) | Repo layout, a house-style README at every level, a navigable docs tree, and a humanizer pass over the prose. |
 | **Engineering** | [`debugging-methodology`](./engineering/debugging-methodology/SKILL.md) | Reproduce reliably, test one hypothesis at a time, bisect to localize, and fix the root cause instead of the symptom. |
+| **Engineering** | [`diff-carve`](../../resources/skill-data/core/engineering/diff-carve/README.md) | Carve an oversized branch or PR into a dependency-ordered stack of small, reviewable layers with a zero-dependency git/import analyzer and branch-plumbing helper. |
 | **Engineering** | [`full-stack-feature`](./engineering/full-stack-feature/SKILL.md) | Deliver a feature that crosses layers as one verified vertical slice: plan every layer, build through the existing patterns, prove the real flow, review, then a go/no-go with a rollback path. |
 | **Engineering** | [`performance-optimization`](./engineering/performance-optimization/SKILL.md) | Measure and profile before changing anything, then fix the biggest bottleneck first. |
 | **Engineering** | [`testing-strategy`](./engineering/testing-strategy/SKILL.md) | Decide what to test and at which level, test behavior rather than implementation, and know where coverage numbers mislead. |
