@@ -842,6 +842,8 @@ def self_check() -> int:
             GIT_COMMITTER_EMAIL="test@example.com",
         )
         run_git(repo, ["init", "-b", "main"], env=env)
+        run_git(repo, ["config", "user.name", "Test"], env=env)
+        run_git(repo, ["config", "user.email", "test@example.com"], env=env)
         (repo / "README.md").write_text("# Fixture\n", encoding="utf-8")
         (repo / "tsconfig.json").write_text(
             '{\n  // path alias\n  "compilerOptions": { "paths": { "@/*": ["src/*"] } }\n}\n',
