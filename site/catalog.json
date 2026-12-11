@@ -4,7 +4,7 @@
   "url": "https://agent-skills.ai-automation-tools.dev/catalog.json",
   "install": "pwsh scripts/install-skills.ps1 [-Core | -Domain] [-Skill <name>]  (-Core includes the tool skills)",
   "counts": {
-    "core": 15,
+    "core": 16,
     "domain": 22,
     "tool": 4
   },
@@ -67,6 +67,16 @@
       "path": "skills/core/cooking/recipe-validator",
       "has_scripts": true,
       "has_evals": true,
+      "has_references": true
+    },
+    {
+      "name": "docs-html-library",
+      "tier": "core",
+      "group": "documentation",
+      "description": "Turn a folder of Markdown docs (a notes folder, an Obsidian vault, a docs tree) into a static HTML library that opens straight from disk: one page per doc, a page per folder, a sidebar folder tree with search, an \"On this page\" outline, callouts, wikilinks, code highlighting, Mermaid, browser bookmark exports rendered as pages, and the dark-first Light | Dark house look. Keeps the Markdown as the source of truth and schedules a nightly rebuild so the HTML follows every edit. Use when the user wants their docs, notes or vault as HTML, a browsable or offline HTML copy of a Markdown folder, an HTML mirror kept in sync with the source, a scheduled or automatic rebuild of one, or a library built this way restyled, fixed or extended. Not for a docs section on a project website (docs-site), a single page or README, or a site that already runs a static site generator.",
+      "path": "skills/core/documentation/docs-html-library",
+      "has_scripts": true,
+      "has_evals": false,
       "has_references": true
     },
     {

@@ -41,7 +41,7 @@ agent-skills/
 │   ├── test-install-skills.ps1     # smoke test: installs into a temp dir, asserts the flat layout and that a name collision throws
 │   ├── test-skill-scripts.py       # stdlib-only tests for recipe-validator's scanner, on fixture recipes
 │   ├── check-triggers.py           # live auto-invocation test: does each Core skill load unprompted? (not CI: needs `claude`)
-│   ├── trigger-cases.json          # its cases: two requests that should load each Core skill, one near miss that shouldn't (all 14)
+│   ├── trigger-cases.json          # its cases: two requests that should load each Core skill, one near miss that shouldn't (all 16)
 │   ├── validate-skills.py          # stdlib-only check of every SKILL.md + the indexes (run before a PR)
 │   ├── build-showcase.py           # stdlib-only: regenerates the showcase and site/catalog.json from skills/, tool-skills.json + site/showcase.json; --check in CI (offline)
 │   ├── build-registry.py           # stdlib-only: writes site/registry/ (the Cronsole catalog) from the templates it defines; --check in CI
@@ -179,6 +179,9 @@ Before finishing an edit to any skill, check whether another skill *references* 
 
 > [!NOTE]
 > **Keep synced — `docs-site`.** Added 2026-12-04. Its `assets/` (`template.html`, `docs.css`, `docs.js`) and `scripts/build-docs.mjs` were extracted from Houston's docs in `houston-site` (`docs/`), the first site built with it; `scripts/docs.config.example.json` is the config that rebuilds them. Its tokens are `web-house-style`'s, so a token or theme-switch change there lands in `assets/docs.css` and `assets/template.html` in the same change. No automatic sync: an improvement made to a live docs section is folded back here by hand.
+
+> [!NOTE]
+> **Keep synced — `docs-html-library`.** Added 2026-12-10. Its `assets/library.css` and `library.js` and the page template in `scripts/build_library.py` use `web-house-style`'s tokens, theme switch, pre-paint script and content-sidebar drawer, and its fonts are copies of that skill's `assets/fonts/`. A token, accent or theme-switch change there lands here in the same change. No automatic sync.
 
 > [!NOTE]
 > **Keep synced — `automated-dev-pipeline`.** Added 2026-09-23. A general skill for building, publishing and keeping repos current with scheduled agents, for a personal account or an organization. Its design rules, stage contracts, keep-current guidance and audit checklist were written from the live `ai-automation-tools` pipeline (stage prompts and runner in `~/.claude/routines/jobs/_org-pipeline/`, publish and security scripts in `GitHub-Org-Security/`). That pipeline's paths and parameter values are deliberately **not** in this repo: they're in `~/.claude/routines/jobs/_org-pipeline/reference-implementation.md`, which the skill points to. **This repo's copy is canonical.** Edit it here and reinstall with `install-skills.ps1 -AllAgents -Skill automated-dev-pipeline` (Claude Code, Codex + Kimi, agy, the Antigravity IDE and opencode; Kilo when installed), never in an installed copy, because the install wipes those folders. When the pipeline learns a new rule, fold it into the skill by hand. There is no automatic sync.
