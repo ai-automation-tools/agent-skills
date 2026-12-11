@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Install · Agent Skills docs</title>
-  <meta name="description" content="The installer's flags, -AllAgents, -Ref and -Status, what it never overwrites, and the Cronsole template that keeps it current." />
+  <meta name="description" content="The installer's flags, -AllAgents, -Ref and -Status, what it never overwrites, the Claude Code plugin that needs no PowerShell, and the Cronsole template that keeps it current." />
   <link rel="canonical" href="https://agent-skills.ai-automation-tools.dev/docs/install.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="ai-automation-tools" />
   <meta property="og:title" content="Install · Agent Skills docs" />
-  <meta property="og:description" content="The installer's flags, -AllAgents, -Ref and -Status, what it never overwrites, and the Cronsole template that keeps it current." />
+  <meta property="og:description" content="The installer's flags, -AllAgents, -Ref and -Status, what it never overwrites, the Claude Code plugin that needs no PowerShell, and the Cronsole template that keeps it current." />
   <meta property="og:url" content="https://agent-skills.ai-automation-tools.dev/docs/install.html" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#060606" />
@@ -104,23 +104,42 @@
   <main class="article" id="main">
     <p class="crumb">Get started</p>
     <h1>Install</h1>
-    <p class="lede">The installer&#39;s flags, <code>-AllAgents</code>, <code>-Ref</code> and <code>-Status</code>, what it never overwrites, and the Cronsole template that keeps it current.</p>
+    <p class="lede">The installer&#39;s flags, <code>-AllAgents</code>, <code>-Ref</code> and <code>-Status</code>, what it never overwrites, the Claude Code plugin that needs no PowerShell, and the Cronsole template that keeps it current.</p>
     <div class="prose">
 <h2 id="before-you-start" tabindex="-1">Before you start</h2>
 <p>The installer is a PowerShell 7 script (<code>pwsh</code>), and it runs from a clone of the repo. The tool skills are fetched from their own repos, so git and a network connection are needed too.</p>
 <div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>git clone https://github.com/ai-automation-tools/agent-skills
 cd agent-skills
 </code></pre></div>
-<h2 id="three-ways-to-install" tabindex="-1">Three ways to install</h2>
-<p>Skills are picked up from an agent&#39;s skills directory. Three options:</p>
+<h2 id="three-ways-to-install" tabindex="-1">Four ways to install</h2>
+<p>Skills are picked up from an agent&#39;s skills directory. Four options:</p>
 <ol>
 <li><strong>Run the install script (recommended for Claude Code)</strong> — from the repo root, run the bundled installer. It mirrors every Core leaf skill folder into <code>~/.claude/skills/&lt;name&gt;/</code> (whole folder, so <code>scripts/</code>/<code>references/</code>/<code>prompts/</code>/<code>evals/</code> come along; local <code>reports/</code> output never does).</li>
+<li><strong>Install the Claude Code plugin</strong> — no clone and no PowerShell, so it suits a Mac or Linux user on Claude Code alone. See <a href="#claude-code-plugin">Install as a Claude Code plugin</a>.</li>
 <li><strong>Point at this repo</strong> — configure your agent&#39;s skills path to include this repo&#39;s <code>skills/core/</code> folder.</li>
 <li><strong>Copy an individual skill</strong> — copy a single <code>&lt;skill-name&gt;/</code> folder (the leaf folder, not its tier or category) into your agent&#39;s skills directory.</li>
 </ol>
 <div class="callout callout-note" role="note"><p><strong>Note.</strong> Tier and category folders are a repo-organization convention. Agents discover skills by the leaf <code>&lt;skill-name&gt;/</code> folder containing the <code>SKILL.md</code>, so when copying one out, copy that leaf — the levels above it don&#39;t need preserving.</p>
 <p>That flattening is also why <strong>skill names must be unique across the whole repo</strong>, both tiers included: two skills named the same would overwrite each other in the skills directory. The install script throws on a collision rather than letting it happen quietly.</p>
 </div>
+<h2 id="claude-code-plugin" tabindex="-1">Install as a Claude Code plugin</h2>
+<p>The repo is also a Claude Code plugin marketplace, <code>ai-automation-tools</code>, with one plugin, <code>core</code>
+(<code>.claude-plugin/marketplace.json</code>). From any shell:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" aria-label="Copy bash code">Copy</button></div><pre tabindex="0"><code>claude plugin marketplace add ai-automation-tools/agent-skills
+claude plugin install core@ai-automation-tools
+
+# or both in one step (Claude Code 2.1.292 or later)
+claude plugin install core --marketplace ai-automation-tools/agent-skills
+</code></pre></div>
+<p>Inside a session, the same commands work as <code>/plugin marketplace add …</code> and <code>/plugin install …</code>.
+How it differs from the install script:</p>
+<ul>
+<li><strong>Names are namespaced.</strong> Each skill loads as <code>/core:&lt;name&gt;</code>, such as <code>/core:recipe-validator</code>. Claude still loads a skill on its own when a request matches its description.</li>
+<li><strong>Core only, from this repo.</strong> No Domain skills, and none of the tool skills in <code>scripts/tool-skills.json</code>, which live in their tools&#39; repos: those still need the script.</li>
+<li><strong>Claude Code only.</strong> The other agent CLIs don&#39;t read Claude Code plugins; use <code>-AllAgents</code> for them.</li>
+<li><strong>Updates go through the plugin system.</strong> Run <code>claude plugin marketplace update ai-automation-tools</code>, then <code>claude plugin update core@ai-automation-tools</code> (or use <code>/plugin</code>). The version is the commit it came from.</li>
+</ul>
+<p>Pick one route. With both, every Core skill shows up twice, as <code>/&lt;name&gt;</code> and <code>/core:&lt;name&gt;</code>.</p>
 <h2 id="the-install-script" tabindex="-1">The install script</h2>
 <div class="code"><div class="code-bar"><span>powershell</span><button type="button" class="copy" aria-label="Copy powershell code">Copy</button></div><pre tabindex="0"><code>pwsh scripts/install-skills.ps1                          # Core tier -&gt; ~/.claude/skills
 pwsh scripts/install-skills.ps1 -Core -Skill recipe-validator   # just one
@@ -170,7 +189,8 @@ copies earlier installs left, so edit skills in the clone.</p>
     <p class="nav-label" id="tocLabel">On this page</p>
     <ul>
           <li><a href="#before-you-start">Before you start</a></li>
-          <li><a href="#three-ways-to-install">Three ways to install</a></li>
+          <li><a href="#three-ways-to-install">Four ways to install</a></li>
+          <li><a href="#claude-code-plugin">Install as a Claude Code plugin</a></li>
           <li><a href="#the-install-script">The install script</a></li>
           <li><a href="#what-the-installer-protects">What the installer protects</a></li>
           <li><a href="#keep-it-current-with-cronsole">Keep it current with Cronsole</a></li>

@@ -16,9 +16,11 @@ And once for the repo:
   - every folder under resources/skill-data/ mirrors a real skills/ path
   - every Domain skill has exactly one mirrored row in docs/HARVEST.md
   - the skills-N badge on skills/core/README.md and skills/domain/README.md matches the tier
+  - the `core` plugin in .claude-plugin/marketplace.json lists exactly the Core skill folders
 
 Prints every failure, then exits 1 if there were any, 0 otherwise.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -215,6 +217,25 @@ def main():
         count = sum(1 for p in leaves if p.relative_to(SKILLS).parts[0] == tier)
         if m and int(m.group(1)) != count:
             fail(readme.relative_to(ROOT).as_posix(), f"badge says {m.group(1)} skills; the tier has {count}")
+
+    # The Claude Code plugin installs Core from an explicit list, so a Core skill added, moved or
+    # removed without editing it would silently go missing from (or break) `claude plugin install`.
+    market = ROOT / ".claude-plugin" / "marketplace.json"
+    where = market.relative_to(ROOT).as_posix()
+    try:
+        plugins = json.loads(market.read_text(encoding="utf-8"))["plugins"]
+        listed = next(p for p in plugins if p.get("name") == "core").get("skills", [])
+    except (OSError, ValueError, KeyError, TypeError, StopIteration) as e:
+        fail(where, f"has no readable `core` plugin entry ({type(e).__name__}: {e})")
+    else:
+        want = {"./" + p.relative_to(ROOT).as_posix() for p in leaves if p.relative_to(SKILLS).parts[0] == "core"}
+        got = set(listed)
+        for s in sorted(want - got):
+            fail(where, f"the core plugin's `skills` list is missing {s}")
+        for s in sorted(got - want):
+            fail(where, f"the core plugin's `skills` list names {s}, which is not a Core skill folder")
+        if len(listed) != len(got):
+            fail(where, "the core plugin's `skills` list repeats a folder")
 
     for n in notes:
         print(f"note  {n}")

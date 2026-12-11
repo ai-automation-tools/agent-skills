@@ -26,6 +26,9 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 
 ## Unreleased
 
+**Added**
+- Core installs as a Claude Code plugin *(Phase 3)*: `.claude-plugin/marketplace.json` makes the repo a marketplace, `ai-automation-tools`, with one plugin, `core`, whose `skills` list names every Core skill folder, so `claude plugin marketplace add ai-automation-tools/agent-skills` then `claude plugin install core@ai-automation-tools` installs Core with no clone or PowerShell (skills load as `/core:<name>`). `validate-skills.py` fails when the list and `skills/core/` differ. The docs site's Install page explains the route and how it differs from `install-skills.ps1`.
+
 **Changed**
 - `diff-carve` moved from a tool skill (sourced from the now-archived `ai-automation-tools/diff-carve` repo) to a self-contained **Core · Engineering** skill (`skills/core/engineering/diff-carve/`). It ships a zero-dependency Python helper (`scripts/carve.py`) supporting TypeScript/JavaScript (including `tsconfig`/`jsconfig` `paths` and `package.json` `imports`), Python (`ast`), Go and PowerShell, connected-subgraph detection, 0–100 reviewability scoring, and git-plumbing local stacked branch creation for `gh stack init`. Removed from `scripts/tool-skills.json`; showcase, catalog, trigger cases and skill-script tests updated. Core is 15 skills.
 
