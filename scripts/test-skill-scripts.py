@@ -160,6 +160,12 @@ proc = subprocess.run([sys.executable, str(CARVER), "--self-check"], capture_out
 check(proc.returncode == 0 and "self-check ok" in proc.stdout,
       f"diff-carve: carve.py --self-check passes ({(proc.stderr or proc.stdout).strip()[:120]})")
 
+# --- docs-html-library bookmark renderer (stdlib; the builder itself needs markdown-it) ---
+BOOKMARKS = REPO / "skills/core/documentation/docs-html-library/scripts/bookmarks.py"
+proc = subprocess.run([sys.executable, str(BOOKMARKS), "--self-check"], capture_output=True, text=True, encoding="utf-8")
+check(proc.returncode == 0 and "self-check ok" in proc.stdout,
+      f"docs-html-library: bookmarks.py --self-check passes ({(proc.stderr or proc.stdout).strip()[-120:]})")
+
 # --- Frontmatter: every script that reads SKILL.md agrees (audit AS-15) -------------
 def load(path, name):
     s = importlib.util.spec_from_file_location(name, REPO / path)

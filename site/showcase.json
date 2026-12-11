@@ -84,6 +84,19 @@
       ]
     },
     {
+      "name": "docs-html-library",
+      "glyph": "🗂️",
+      "alt": "A docs-html-library page: the folder tree and search in the sidebar, a centred doc with its On this page outline, and the Light / Dark switch",
+      "tagline": "Your Markdown folder as an HTML library that keeps itself current.",
+      "features": [
+        "One page per doc and per folder, opening straight from disk",
+        "Sidebar folder tree, search, breadcrumbs and an On this page outline",
+        "Callouts, wikilinks, embeds, code highlighting, Mermaid and bookmark exports",
+        "The dark-first Light / Dark look with a phone drawer",
+        "A scheduled rebuild that only speaks up when something breaks"
+      ]
+    },
+    {
       "name": "docs-site",
       "glyph": "📚",
       "alt": "A docs-site page: a grouped sidebar, the Setup article with a code block and its Copy button, and the On this page outline",
