@@ -64,7 +64,10 @@ INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 WIKILINK = re.compile(r"(!?)\[\[([^\[\]|#^]*)(#[^\[\]|]*)?(?:\|([^\[\]]*))?\]\]")
 CALLOUT = re.compile(r"<blockquote>\s*<p>\[!([A-Za-z-]+)\]([+-]?)[ \t]*([^\n<]*)(?:\n|(?=</p>))")
 HEADING = re.compile(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.DOTALL)
-SCRIPT_TAG = re.compile(r"<script\b.*?</script\s*>", re.IGNORECASE | re.DOTALL)
+# Raw HTML in docs is rendered (READMEs use <p align>, <details>, <img>), but a <script> opener is
+# escaped so it shows as text: escaping the opener needs no end-tag matching, which regexes get wrong.
+# Not a sanitizer: the library is for docs you trust as much as the Markdown itself.
+SCRIPT_OPEN = re.compile(r"<(?=/?script\b)", re.IGNORECASE)
 TAG = re.compile(r"<[^>]+>")
 BAD_PROTOCOL = re.compile(r"^(vbscript|javascript|data):")
 GOOD_DATA_IMAGE = re.compile(r"^data:image/(gif|png|jpeg|webp);")
@@ -365,7 +368,7 @@ class Library:
         body = self.expand_wikilinks(body, doc)
         env: dict = {}
         rendered = self.md.render(body, env)
-        rendered = SCRIPT_TAG.sub("", rendered)
+        rendered = SCRIPT_OPEN.sub("&lt;", rendered)
         rendered = CALLOUT.sub(callout_open, rendered)
         doc.title = clip(str(meta.get("title") or first_heading(rendered) or Path(doc.rel_md).stem))
         doc.summary = clip(str(meta.get("summary") or meta.get("description") or ""))

@@ -46,6 +46,7 @@ sidebar variant). If that skill is installed, its `references/design-system.md` 
 | Doc meta above the article: "Updated <date>" and up to 8 `#tags` from front matter; omitted when empty | `article()` |
 | **No "Edit source" link.** Pages are for reading; the source is edited in the user's own editor | Not present by design |
 | Title: front matter `title`, else the first `h1`, else the file name | `render_markdown()` |
+| Raw HTML in a doc renders (READMEs rely on it), except `<script>`, whose opener is escaped so it shows as text. This is not a sanitizer: the library assumes docs you trust as much as the Markdown | `SCRIPT_OPEN` |
 | Footer: the library name and "Rendered from Markdown <time>" | `PAGE` |
 | Library name (`--title`): sidebar brand, tab titles, footer. Default: the source folder's name | `main()`, `Library.name` |
 
