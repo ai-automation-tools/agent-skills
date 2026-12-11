@@ -100,7 +100,7 @@ public org repo, with where it lives and whether any copy has drifted.
 
 <a id="-using-a-skill"></a>
 
-See the [docs](https://agent-skills.ai-automation-tools.dev/docs/) for installation and authoring instructions, or browse [Resources](./resources/README.md) for examples and supporting material. What's planned next is in the [roadmap](./docs/ROADMAP.md), and what has already changed is in the [changelog](./docs/CHANGELOG.md).
+See the [docs](https://agent-skills.ai-automation-tools.dev/docs/) for installation and authoring instructions (on Claude Code alone, Core also installs [as a plugin](https://agent-skills.ai-automation-tools.dev/docs/install.html#claude-code-plugin), no PowerShell needed), or browse [Resources](./resources/README.md) for examples and supporting material. What's planned next is in the [roadmap](./docs/ROADMAP.md), and what has already changed is in the [changelog](./docs/CHANGELOG.md).
 
 ## 📄 License
 

@@ -21,6 +21,7 @@ agent-skills/
 ├── SECURITY.md                     # how to report a vulnerability, what's in scope, the secret-scan command
 ├── .gitignore
 ├── .gitattributes                  # keeps site/registry/ LF on every checkout (Cronsole hashes its bytes)
+├── .claude-plugin/marketplace.json # Claude Code marketplace `ai-automation-tools`: plugin `core` lists every Core skill folder
 ├── .github/workflows/
 │   ├── pages.yml                   # publishes site/ to agent-skills.ai-automation-tools.dev
 │   ├── copies.yml                  # weekly: scripts/check-copies.py and scan-org-skills.py --check, fail when a copy in another repo drifted
@@ -154,6 +155,7 @@ Whenever you **add, rename, remove, or recategorize a skill**, update *all* of:
 4. **`docs/SKILL-IDEAS.md`** → if the skill came from the backlog, remove/strike its idea row.
 5. **The leaf folder name, the `name:` frontmatter, and the `resources/skill-data/` mirror path** must all agree.
 6. **The showcase** → run `python scripts/build-showcase.py`. It rebuilds the cards, filter chips, Domain list and every count in `site/index.html` from the tree; CI fails if you forget. For a **Core** skill, also add its copy to `site/showcase.json` (glyph, tagline, features, alt) — without it the card falls back to the first sentence of `description`. A renamed or removed Core skill must leave `showcase.json` too, or the check fails.
+7. **The Claude Code plugin** → a Core skill added, moved, renamed or removed changes the `core` plugin's `skills` list in `.claude-plugin/marketplace.json` (one `./skills/core/<category>/<name>` path per Core skill). `validate-skills.py` fails when the list and `skills/core/` differ.
 
 For a **new category**, also mention it in `README.md`'s "Structure" prose and (if relevant) the docs site's pages (`site/docs/`, see *Docs site*).
 
@@ -215,7 +217,7 @@ When asked to validate / review / audit skills, check:
 - **Sync** — the skill appears in `README.md`'s category table; no stale row points at a moved/removed skill.
 - **Live test** — invoke `/<skill-name>` on a real task and confirm the output follows the skill's own rules. Then test **auto-invocation**: phrase a request that should match the `description` and see whether the agent loads it unprompted; if not, tighten the description's trigger wording.
 
-**Run `python scripts/validate-skills.py` first.** It's stdlib-only and checks every skill in both tiers: the frontmatter parses; `name` is kebab-case, matches its folder and is unique; `description` is 40–1,024 characters; every `references/…` and `prompts/…` path the body names exists (plus `scripts/…` and `evals/…` when the skill ships that folder, since a skill may name another repo's `scripts/`); the skill has a row in `README.md` (Domain: its domain folder's row) and in its tier README; and every `resources/skill-data/` folder mirrors a real `skills/` path. It prints every failure and exits 1 if there are any. `.github/workflows/validate.yml` runs it on every push to `main` and every pull request, so a failing PR shows a red check. Fix the repo, never the rule. A path in another skill should be written with that skill's name in front (`cronsole/references/task-authoring.md`) so it isn't read as this skill's own.
+**Run `python scripts/validate-skills.py` first.** It's stdlib-only and checks every skill in both tiers: the frontmatter parses; `name` is kebab-case, matches its folder and is unique; `description` is 40–1,024 characters; every `references/…` and `prompts/…` path the body names exists (plus `scripts/…` and `evals/…` when the skill ships that folder, since a skill may name another repo's `scripts/`); the skill has a row in `README.md` (Domain: its domain folder's row) and in its tier README; every `resources/skill-data/` folder mirrors a real `skills/` path; and the `core` plugin in `.claude-plugin/marketplace.json` lists exactly the Core skill folders. It prints every failure and exits 1 if there are any. `.github/workflows/validate.yml` runs it on every push to `main` and every pull request, so a failing PR shows a red check. Fix the repo, never the rule. A path in another skill should be written with that skill's name in front (`cronsole/references/task-authoring.md`) so it isn't read as this skill's own.
 
 **Then run `python scripts/check-links.py`.** Also stdlib-only, and also in `validate.yml`. It checks every relative link in every `README.md`, every `docs/*.md`, `site/index.html` and every `site/docs/*.html` page — Markdown links, `href`/`src` attributes, and the showcase's `github.com/ai-automation-tools/agent-skills/blob|tree/main/…` links back into this repo — and fails on any that don't resolve. It matches case exactly, as git and Linux CI do, so a `Docs/` link to `docs/` fails on Windows too. Web links and `#anchors` are skipped.
 
@@ -267,7 +269,7 @@ or schedule. Skill text, showcase copy, refactors and fixes no reader would noti
 |:---|:---|
 | `index.html` | Introduction: the guide cards, links out to the roadmap, changelog and these rules |
 | `skills-and-tiers.html` | What a skill is, Core and Domain, tool skills, the invoke-it-anywhere test, `SKILL.md` anatomy |
-| `install.html` | Getting a clone, the three ways to install, every `install-skills.ps1` flag, what the installer protects, the Cronsole template |
+| `install.html` | Getting a clone, the four ways to install, the Claude Code plugin, every `install-skills.ps1` flag, what the installer protects, the Cronsole template |
 | `agent-clis.html` | Where each agent CLI reads skills (`-AllAgents` targets), what follows from that, invoking a skill |
 | `authoring.html` | Writing a new Core skill and every record it needs |
 | `testing.html` | `validate-skills.py`, `check-links.py`, the installer and script tests, `check-triggers.py`, evals |

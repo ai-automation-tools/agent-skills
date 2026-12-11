@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ai-automation-tools",
+  "description": "Agent Skills from the ai-automation-tools org: the Core skill library as one Claude Code plugin.",
+  "owner": {
+    "name": "ai-automation-tools",
+    "url": "https://github.com/ai-automation-tools"
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "source": "./",
+      "strict": false,
+      "description": "Every Core skill in agent-skills: portable SKILL.md skills for automation, business, cooking, documentation, engineering, image generation and the web. Domain skills are not included.",
+      "homepage": "https://agent-skills.ai-automation-tools.dev",
+      "repository": "https://github.com/ai-automation-tools/agent-skills",
+      "license": "Apache-2.0",
+      "skills": [
+        "./skills/core/automation/agent-workspace-builder",
+        "./skills/core/automation/automated-dev-pipeline",
+        "./skills/core/automation/html-email-templates",
+        "./skills/core/automation/task-router",
+        "./skills/core/business/business-plan-builder",
+        "./skills/core/cooking/recipe-validator",
+        "./skills/core/documentation/repo-docs-builder",
+        "./skills/core/engineering/debugging-methodology",
+        "./skills/core/engineering/diff-carve",
+        "./skills/core/engineering/full-stack-feature",
+        "./skills/core/engineering/performance-optimization",
+        "./skills/core/engineering/testing-strategy",
+        "./skills/core/image-gen/news-images",
+        "./skills/core/web/docs-site",
+        "./skills/core/web/web-house-style"
+      ]
+    }
+  ]
+}
