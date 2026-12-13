@@ -51,7 +51,10 @@ remediation measurable at all.
   one with a public proof of concept, gets a window of days whatever its CVSS score.
   Recent exploitation has followed fixes within hours or days (a vCenter flaw within five
   days of the patch, an Atlassian file-access flaw within hours of a public write-up), so a
-  severity-only SLA of weeks leaves the exposure open while the exploit circulates.
+  severity-only SLA of weeks leaves the exposure open while the exploit circulates. CISA
+  reported in November 2026 that attackers now use LLM-driven frameworks to scan and exploit
+  faster and at larger scale, so measure time from KEV listing to verified fix, not only from
+  disclosure.
 - **Measure mean-time-to-remediate against it**, and track the breach rate. The breach
   rate is the honest signal: a rising one means capacity is short, not that people are
   lazy, and the fix is usually resourcing, not exhortation.
