@@ -86,9 +86,14 @@ content, and it is testable, but only if the test is fair.
   platform's built-in test tool that rotates variants on the same traffic. Comparing a
   thumbnail on Monday to a different one on Saturday is not a test — the day is a
   second variable.
-- **A/B results are packaging lessons, not content lessons.** A winning thumbnail
-  tells you what earns the click, not what earns the watch. Retention tells you the
-  second thing.
+- **Know what the platform's tool optimizes.** YouTube's A/B test takes up to three
+  titles and/or thumbnails, is not available for Shorts, and picks the winner by
+  watch time, not click-through rate. It can end as "Performed Same" or
+  "Inconclusive", and changing the title or thumbnail mid-test stops it. Testing title
+  and thumbnail together tests the pair, not either part.
+- **A/B results are packaging lessons, not content lessons.** A winning variant earned
+  the most watch time from the people it was shown to; it says little about whether
+  the piece itself held them. Retention tells you that.
 
 ## From numbers to the next decision
 

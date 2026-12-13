@@ -50,7 +50,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 OKABE_ITO = ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#000000"]
-plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
+plt.rcParams.update({"svg.hashsalt": "fig-01", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.prop_cycle": plt.cycler(color=OKABE_ITO), "savefig.dpi": 300})
 
 rng = np.random.default_rng(1)
@@ -64,7 +64,7 @@ for i, (name, y) in enumerate(groups.items()):
 ax.set_xticks(range(len(groups)), groups)
 ax.set_ylabel("Outcome (units)")
 fig.tight_layout()
-fig.savefig("fig-01-outcome.svg")                       # vector for print; PNG for slides
+fig.savefig("fig-01-outcome.svg", metadata={"Date": None})   # vector for print; PNG for slides
 ```
 
 ## Reproducibility
@@ -72,6 +72,15 @@ fig.savefig("fig-01-outcome.svg")                       # vector for print; PNG 
 Every figure comes from a script that reads saved data and writes the file, named after
 the script. Never edit a plot by hand in an image editor; change the script. Export SVG or
 PDF for publication, PNG at 300 dpi or more for slides and the web.
+
+Two settings make an SVG rerun byte-identical, so `git diff` shows only real changes: a
+fixed `svg.hashsalt` (otherwise element ids are random) and `metadata={"Date": None}` (the
+default embeds the creation date). Tested with matplotlib 3.10.3: without them, two runs of the
+example above gave different files. Record the matplotlib version with the figure; a
+new minor release can shift raster output by up to a pixel (matplotlib 3.11 states this), so
+compare figures by their data and script, not pixel for pixel. In 3.11, `vert=` on
+`boxplot`/`violinplot` is deprecated for `orientation=`, `boxplot(labels=)` is replaced by
+`tick_labels=`, and `cm.get_cmap` is removed (use `matplotlib.colormaps[name]`).
 
 ## Caption
 
