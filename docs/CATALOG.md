@@ -1,10 +1,10 @@
 # Org skill catalog
 
-Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-10 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
+Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-13 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
 
 **Kinds:** `Core` / `Domain` are this repo's tiers. `portable` = a repo's `skills/` (travels; installable elsewhere). `wired` = `.claude/skills/` (loads only inside that repo; `+ .agents` = also mirrored for Codex and Antigravity). `bundled` = shipped inside app source. **Copies:** `=` the other repo's folder is byte-identical, `≠` it has drifted, `≈` a third-party skill each repo vendors on its own (not drift).
 
-**85 skills** (87 folders) in **10 of 18 repos**. Drifted copies: **1** (`recipe-validator`).
+**87 skills** (89 folders) in **10 of 16 repos**. Drifted copies: **1** (`recipe-validator`).
 
 ## agent-skills (public)
 
@@ -16,8 +16,10 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | [**task-router**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/automation/task-router) | Core | — | Decide how much machinery a request deserves before starting it |
 | [**business-plan-builder**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/business/business-plan-builder) | Core | — | Take a business idea — a one-line hunch, a napkin pitch, or a finished proposal — and run the whole business-analysis pipeline over it, writing the… |
 | [**recipe-validator**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/cooking/recipe-validator) | Core | ≠ `ai-automation-recipes` | Validate food recipes for quality and safety. |
+| [**docs-html-library**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/documentation/docs-html-library) | Core | — | Turn a folder of Markdown docs (a notes folder, an Obsidian vault, a docs tree) into a static HTML library that opens straight from disk |
 | [**repo-docs-builder**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/documentation/repo-docs-builder) | Core | — | Build or restructure an entire git repo, project folder, doc library, or Obsidian vault so it is professional and navigable top to bottom |
 | [**debugging-methodology**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/debugging-methodology) | Core | — | Debug systematically instead of by guessing |
+| [**diff-carve**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/diff-carve) | Core | — | Carve an oversized git branch or pull request into a dependency-ordered stack of small, reviewable PRs and score each layer 0 to 100 for… |
 | [**full-stack-feature**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/full-stack-feature) | Core | — | Use when delivering a feature that crosses layers |
 | [**performance-optimization**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/performance-optimization) | Core | — | Make a slow app faster without guessing where the time goes |
 | [**testing-strategy**](https://github.com/ai-automation-tools/agent-skills/tree/main/skills/core/engineering/testing-strategy) | Core | — | Decide what to test and at which level so the suite catches real regressions without becoming slow and brittle |
