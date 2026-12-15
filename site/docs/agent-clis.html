@@ -181,12 +181,7 @@ same trigger wording has to work everywhere. Codex can turn that off per skill
 opencode and Kilo all read it. agy and the Antigravity IDE share <code>~/.gemini/config/skills</code>.
 So <code>-AllAgents</code> writes <code>~/.claude/skills</code>, <code>~/.agents/skills</code> and <code>~/.gemini/config/skills</code>,
 each only when a CLI that reads it is installed.</li>
-<li><strong>Kimi reads only the first generic folder that exists.</strong> It checks <code>~/.config/agents/skills</code>,
-then <code>~/.agents/skills</code>, and stops at the first one present. If you create
-<code>~/.config/agents/skills</code>, the <code>-AllAgents</code> copy in <code>~/.agents/skills</code> no longer reaches Kimi.
-It also reads <code>~/.claude/skills</code>, so the skills still arrive from there. Source: the
-<a href="https://moonshotai.github.io/kimi-cli/en/customization/skills.html">Kimi CLI skills docs</a>,
-checked 2026-11-22.</li>
+<li><strong>Kimi Code reads both of its folders.</strong> It scans <code>~/.kimi-code/skills</code> and <code>~/.agents/skills</code>, so the <code>-AllAgents</code> copy in <code>~/.agents/skills</code> always reaches it. (The older Kimi CLI read only the first of <code>~/.config/agents/skills</code> and <code>~/.agents/skills</code>; Kimi Code's docs name no such rule.) Source: the <a href="https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/customization/skills.md">Kimi Code skills docs</a>, checked 2026-12-15.</li>
 <li><strong>opencode still sees two copies</strong>, from <code>~/.claude/skills</code> and <code>~/.agents/skills</code> (Kilo too,
 with Claude Code compatibility on). Claude Code reads only its own folder, so dropping either
 would cost a CLI its skills. The copies are byte-identical, so nothing conflicts.</li>
