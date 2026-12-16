@@ -1,0 +1,4 @@
+markdown-it-py>=4,<5
+mdit-py-plugins>=0.7,<1
+Pygments>=2.18,<3
+PyYAML>=6,<7

@@ -18,30 +18,35 @@ review. A rule nobody checks is a suggestion, so the checked ones are the ones t
 
 ### AGENTS.md sections, in order
 
-1. **Title and one paragraph**: what the workspace is for and what it delivers.
-2. **Branch workflow**: the working branch, the deploy branch, "ship by PR, never merge
-   locally, never force-push".
-3. **The one rule that matters**: the field's characteristic LLM failure (inventing a
-   market size, acting outside scope, claiming a test it never ran) and what is demanded
-   instead. This is the reason the workspace exists; put it near the top.
-4. **Working style**: how answers are shaped in this field.
-5. **Layout**: a table of the work folders and what each holds.
-6. **Guardrails**: what never happens without confirmation.
-7. **Capabilities**: a pointer to `docs/reference/CAPABILITIES.md` and one line per
-   wired skill group. Don't restate the generated table.
-8. **Resources and intel**: check `docs/intel/` before version, pricing, threat or
-   platform advice; `docs/reference/RESOURCES.md` is the curated starting list.
-9. **Automations**: which scheduled jobs write to this repo, their branch prefixes, and
-   which paths each may touch (see `automations.md`). No schedules or local paths: those
-   belong to the scheduler's own docs.
-10. **Standing defaults**: the decisions a job may take without asking, written once so
-    nobody asks again (visibility, what a job may pick as a real target, how third-party
-    tools get adopted), plus the five things that always wait for the owner. See
-    `automations.md`, *Autonomy*.
-11. **Claude Code only** (optional, last): what applies to Claude Code alone, such as the
-    hooks `.claude/settings.json` registers and what they need (`pwsh` on PATH, say), and a
-    pointer to `.claude/settings.md`. Other CLIs skip it by its heading. Nothing here may
-    restate the doctrine.
+1. **Title**: two sentences on what the workspace delivers and what it never does, the repo,
+   and "a target repo's own agent docs win on anything repo-specific".
+2. **Branch and ship**: the working branch, the deploy branch, "ship by PR, never merge
+   locally, never force-push". Two lines, no step table.
+3. **The one rule**: the field's characteristic LLM failure (inventing a market size, acting
+   outside scope, claiming a test it never ran) and the check demanded instead, naming the
+   script that makes the claim. This is the reason the workspace exists; put it near the top.
+4. **Work folders**: only the rules the tree doesn't show (immutable, append-only,
+   gitignored). No rows for `docs/`, `skills/` or `.claude/`.
+5. **Field conventions** (optional): what a strong model would get wrong untold (house tags,
+   citation format, reporting guidelines). No generic working-style advice.
+6. **Guardrails**: secrets, field never-dos that the one rule and the rule files don't already
+   say, and one link per `.claude/rules/` file (Codex sees the rules only through these links).
+7. **Pointers**: `docs/reference/CAPABILITIES.md` (never restate it), `docs/intel/`,
+   `docs/reference/RESOURCES.md`, and two lines on the generated `.codex/` and `.agents/`
+   pointing at `docs/reference/OTHER-CLIS.md`.
+8. **Automations and standing defaults**: one line on the jobs' branch prefixes and that
+   they never merge, with the per-job scope table in `docs/operations/README.md` (see
+   `automations.md`); the held paths; then the decisions a job may take without asking
+   (visibility, what a job may pick as a real target, how third-party tools get adopted),
+   plus the five things that always wait for the owner. See `automations.md`, *Autonomy*.
+   No schedules or local paths: those belong to the scheduler's own docs.
+9. **Claude Code only** (optional, last): what applies to Claude Code alone, such as the
+   hooks `.claude/settings.json` registers and what they need (`pwsh` on PATH, say), and a
+   pointer to `.claude/settings.md`. Other CLIs skip it by its heading. Nothing here may
+   restate the doctrine.
+
+State each boundary once. If a rule file holds the mechanics, AGENTS.md gets one line and the
+link, not a section of its own and a guardrail besides.
 
 ## `.claude/` (wired config)
 
@@ -52,7 +57,7 @@ review. A rule nobody checks is a suggestion, so the checked ones are the ones t
 | `skills/<name>/SKILL.md` | The field's core methods. Validated by `validate-skills.py` |
 | `agents/<name>.md` | At least one **read-only** reviewer whose job is to refute the workspace's own output |
 | `commands/<name>.md` | One per repeatable deliverable, with `description` and `argument-hint` frontmatter |
-| `rules/<name>.md` | Non-negotiables loaded as context (scope, confidentiality, immutability of originals) |
+| `rules/<name>.md` | Non-negotiables loaded as context (scope, confidentiality, immutability of originals). A rule about certain files gets `paths:` frontmatter (a YAML list of globs) so it loads only when those files are in play; leave it unscoped only when it applies to any chat. Don't open it with "AGENTS.md wins" boilerplate or restate the AGENTS.md line that links it |
 | `hooks/` | Scripts the settings register. Fail open with a warning, or fail closed for guards; say which in `settings.md` |
 
 ## `skills/` (portable)
@@ -116,11 +121,11 @@ derives the rest, and CI fails when it's stale:
 | Generated | For | From |
 |:---|:---|:---|
 | `.agents/skills/` | Codex and Antigravity (one shared copy) | `.claude/skills/` |
-| `.agents/rules/` (with `trigger: always_on`) and `.agents/mcp_config.json` | Antigravity | `.claude/rules/`, `.mcp.json` |
+| `.agents/rules/` (`trigger: glob` with `globs` for a rule with `paths:`, else `trigger: always_on`) and `.agents/mcp_config.json` | Antigravity | `.claude/rules/`, `.mcp.json` |
 | `.codex/rules/workspace.rules`, `.codex/hooks.json`, `.codex/config.toml`, `.codex/agents/` | Codex | Bash allow/ask/deny, `PreToolUse` Bash hooks, `.mcp.json`, `.claude/agents/` |
 | `docs/reference/OTHER-CLIS.md` | People and agents | Everything that didn't map |
 
-AGENTS.md carries a short *Other agent CLIs* section pointing at `OTHER-CLIS.md` (from
+AGENTS.md's *Pointers* section has two lines pointing at `OTHER-CLIS.md` (from
 `assets/AGENTS.md`). The generated permission files are held paths: they change what another
 CLI may do. Codex loads a project's `.codex/` only after the user trusts it, which is
 a per-user setting, never something the repo does. opencode needs nothing generated: it

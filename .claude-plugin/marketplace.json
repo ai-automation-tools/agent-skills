@@ -22,6 +22,7 @@
         "./skills/core/automation/task-router",
         "./skills/core/business/business-plan-builder",
         "./skills/core/cooking/recipe-validator",
+        "./skills/core/documentation/docs-html-library",
         "./skills/core/documentation/repo-docs-builder",
         "./skills/core/engineering/debugging-methodology",
         "./skills/core/engineering/diff-carve",

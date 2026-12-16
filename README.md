@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://agent-skills.ai-automation-tools.dev"><img src="https://img.shields.io/badge/live-agent--skills.ai--automation--tools.dev-F2B34B?style=for-the-badge" alt="Live at agent-skills.ai-automation-tools.dev"></a>
-  <img src="https://img.shields.io/badge/skills-15-2ea44f?style=for-the-badge" alt="15 skills">
+  <img src="https://img.shields.io/badge/skills-16-2ea44f?style=for-the-badge" alt="16 skills">
   <img src="https://img.shields.io/badge/format-SKILL.md-8B5CF6?style=for-the-badge" alt="SKILL.md format">
   <img src="https://img.shields.io/badge/agent-Claude%20Code-D97757?style=for-the-badge" alt="Built for Claude Code">
   <a href="https://github.com/ai-automation-tools"><img src="https://img.shields.io/badge/org-ai--automation--tools-0078D4?style=for-the-badge&logo=github&logoColor=white" alt="ai-automation-tools"></a>
@@ -53,6 +53,7 @@ A collection of reusable skills for Claude Code and compatible AI agents. Each s
 | [**📈 business-plan-builder**](./resources/skill-data/core/business/business-plan-builder/README.md) | Business | Evaluates business ideas and writes a decision memo and build plan. |
 | [**🍳 recipe-validator**](./resources/skill-data/core/cooking/recipe-validator/README.md) | Cooking | Checks recipes for food safety, nutrition, quantities, and allergens. |
 | [**🏗️ repo-docs-builder**](./resources/skill-data/core/documentation/repo-docs-builder/README.md) | Documentation | Organizes repositories and creates linked READMEs, a docs tree, and the roadmap + changelog that go with it. |
+| [**🗂️ docs-html-library**](./resources/skill-data/core/documentation/docs-html-library/README.md) | Documentation | Turns a folder of Markdown docs into a themed static HTML library that opens from disk, and schedules a rebuild so it follows every edit. |
 | [**🐞 debugging-methodology**](./skills/core/engineering/debugging-methodology/SKILL.md) | Engineering | Finds the root cause of a bug by reproducing it and testing one hypothesis at a time. |
 | [**🔪 diff-carve**](./resources/skill-data/core/engineering/diff-carve/README.md) | Engineering | Carves an oversized git branch or PR into a dependency-ordered stack of small, scored PR layers. |
 | [**🧱 full-stack-feature**](./skills/core/engineering/full-stack-feature/SKILL.md) | Engineering | Delivers a feature across database, API and UI as one verified slice. |

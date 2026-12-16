@@ -43,13 +43,13 @@ It never pushes to `main`. Each run's changes arrive as one `harvest/auto-<date>
 | shipping-discipline | business-agent | declined | n/a | `183eef5` | 2026-11-29 | wired: names AGENTS.md; drop it and move to `skills/` |
 | technical-architecture | business-agent | declined | n/a | `183eef5` | 2026-11-29 | wired: names AGENTS.md and decisions/; drop both and move to `skills/` |
 | asset-management | media-agent | declined | n/a | `9743780` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
-| audio-production | media-agent | declined | n/a | `0b2b782` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
+| audio-production | media-agent | declined | n/a | `2dd6189` | 2026-12-13 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/`; re-judged 2026-12-13 after source change, still declined. |
 | brand-creative | media-agent | declined | n/a | `9743780` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
 | captions-and-accessibility | media-agent | mirrored | `skills/domain/media/captions-and-accessibility` | `7f2448d` | 2026-11-27 | first harvest promotion, new Domain; SHA moved from `5698b35` (media-agent's pre-rewrite history), content unchanged |
-| image-generation | media-agent | declined | n/a | `ec22ef8` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
+| image-generation | media-agent | declined | n/a | `2dd6189` | 2026-12-13 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/`; re-judged 2026-12-13 after source change, still declined. |
 | media-rights-and-licensing | media-agent | mirrored | `skills/domain/media/media-rights-and-licensing` | `db9349e` | 2026-11-27 | passes tier test — no workspace layout assumed; re-synced by hand 2026-11-27 (source +4 lines on watermarks vs licences; mirror matched the old source, not hand-edited) |
 | podcast-production | media-agent | declined | n/a | `9743780` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
-| post-publish-analytics | media-agent | mirrored | `skills/domain/media/post-publish-analytics` | `7f2448d` | 2026-11-27 | passes tier test — no workspace layout assumed; SHA moved from `5698b35` (pre-rewrite history), content unchanged |
+| post-publish-analytics | media-agent | mirrored | `skills/domain/media/post-publish-analytics` | `2dd6189` | 2026-12-13 | passes tier test — no workspace layout assumed; SHA moved from `5698b35` (pre-rewrite history), content unchanged; re-synced 2026-12-13 from source upkeep commit, mirror unedited. |
 | publishing-workflow | media-agent | declined | n/a | `9743780` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
 | scriptwriting-storyboarding | media-agent | declined | n/a | `9743780` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
 | social-media-content | media-agent | declined | n/a | `3351355` | 2026-11-29 | wired: writes to workspace briefs/ (and names .claude/ or AGENTS.md); drop them and move to `skills/` |
@@ -69,7 +69,7 @@ It never pushes to `main`. Each run's changes arrive as one `harvest/auto-<date>
 | reproducible-analysis | science-agent | declined | n/a | `ef47944` | 2026-11-29 | wired: hits a Windows absolute path (C:\); drop it and move to `skills/` |
 | research-data-management | science-agent | mirrored | `skills/domain/science/research-data-management` | `c03aec5` | 2026-11-08 | passes tier test — no workspace layout assumed |
 | scientific-databases | science-agent | declined | n/a | `3172bfc` | 2026-11-29 | wired: loads workspace scripts/envfile.py; drop it and move to `skills/` |
-| scientific-figures | science-agent | mirrored | `skills/domain/science/scientific-figures` | `ef47944` | 2026-10-25 | passes tier test — no workspace layout assumed |
+| scientific-figures | science-agent | mirrored | `skills/domain/science/scientific-figures` | `4b3c40d` | 2026-12-13 | passes tier test — no workspace layout assumed; re-synced 2026-12-13 from source upkeep commit, mirror unedited. |
 | scientific-writing | science-agent | declined | n/a | `ef47944` | 2026-11-29 | wired: runs workspace scripts/verify-citations.py on projects/<slug>/; drop it and move to `skills/` |
 | statistical-analysis | science-agent | declined | n/a | `ef47944` | 2026-11-29 | wired: reads projects/<slug>/plan.md and writes analysis/ in the project; drop them and move to `skills/` |
 | ai-llm-security | security-agent | declined | n/a | `25ce3d7` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |
@@ -90,7 +90,7 @@ It never pushes to `main`. Each run's changes arrive as one `harvest/auto-<date>
 | reverse-engineering | security-agent | declined | n/a | `2bfa00d` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |
 | sailpoint-iiq-security-review | security-agent | declined | n/a | `25ce3d7` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |
 | secure-architecture-and-remediation | security-agent | declined | n/a | `2bfa00d` | 2026-11-29 | wired: depends on the workspace's vulnerability-triage lifecycle (`remediated`); make it self-contained and move to `skills/` |
-| security-metrics-and-posture | security-agent | mirrored | `skills/domain/security/security-metrics-and-posture` | `2bfa00d` | 2026-11-08 | passes tier test — no workspace layout assumed |
+| security-metrics-and-posture | security-agent | mirrored | `skills/domain/security/security-metrics-and-posture` | `4e3948d` | 2026-12-13 | passes tier test — no workspace layout assumed; re-synced 2026-12-13 from source upkeep commit, mirror unedited. |
 | security-report-writing | security-agent | mirrored | `skills/domain/security/security-report-writing` | `2bfa00d` | 2026-11-08 | passes tier test, new Domain |
 | soc-operations | security-agent | declined | n/a | `25ce3d7` | 2026-11-29 | wired: writes to the workspace's detections/ folder; drop it and move to `skills/` |
 | supply-chain-security | security-agent | declined | n/a | `25ce3d7` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |
