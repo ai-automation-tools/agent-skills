@@ -48,6 +48,8 @@ Update all of these in the same change:
 5. `python scripts/build-showcase.py` (CI fails if you forget). A Core skill also needs its card copy in
    `site/showcase.json`; a renamed or removed one leaves it.
 6. A new category: `README.md`'s "Structure" prose and, if relevant, the docs site.
+7. A Core skill added, moved, renamed or removed: the `core` plugin's `skills` list in
+   `.claude-plugin/marketplace.json` (`validate-skills.py` fails when it and `skills/core/` differ).
 
 Before finishing an edit to any skill, grep `skills/` for its `name` and update dependents in the same
 commit, and refresh its `resources/skill-data/` folder when its examples or output change.
@@ -99,7 +101,7 @@ or schedule. Skill text, showcase copy, refactors and fixes no reader would noti
 |:---|:---|
 | `index.html` | Introduction: the guide cards, links out to the roadmap, changelog and these rules |
 | `skills-and-tiers.html` | What a skill is, Core and Domain, tool skills, the invoke-it-anywhere test, `SKILL.md` anatomy |
-| `install.html` | Getting a clone, the three ways to install, every `install-skills.ps1` flag, what the installer protects, the Cronsole template |
+| `install.html` | Getting a clone, the four ways to install, the Claude Code plugin, every `install-skills.ps1` flag, what the installer protects, the Cronsole template |
 | `agent-clis.html` | Where each agent CLI reads skills (`-AllAgents` targets), what follows from that, invoking a skill |
 | `authoring.html` | Writing a new Core skill and every record it needs |
 | `testing.html` | Every check, `check-triggers.py`, evals |
