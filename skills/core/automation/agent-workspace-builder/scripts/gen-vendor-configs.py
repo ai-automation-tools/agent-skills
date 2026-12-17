@@ -107,6 +107,30 @@ def bash_prefix(rule: str) -> list[str] | None:
     return spec.split() or None
 
 
+def expand_braces(glob: str) -> list[str]:
+    m = re.search(r"\{([^{}]*)\}", glob)
+    if not m:
+        return [glob]
+    return [g for alt in m.group(1).split(",") for g in expand_braces(glob[:m.start()] + alt + glob[m.end():])]
+
+
+def antigravity_globs(paths: str) -> str:
+    """A Claude rule's `paths:` (YAML list, inline list or comma string) -> Antigravity's `globs`: one
+    comma-separated string, braces expanded, each pattern prefixed `**/` because Antigravity matches
+    absolute paths. Empty for an unscoped rule. ponytail: a glob containing a space or comma outside
+    braces isn't supported; none of the rules need one."""
+    tokens = re.findall(r"(?:[^,\s{]|\{[^}]*\})+", paths.strip().strip("[]"))
+    out: list[str] = []
+    for token in tokens:
+        if token == "-":  # a YAML list item marker, joined in by split_frontmatter
+            continue
+        for g in expand_braces(unquote(token)):
+            g = g if g.startswith("**/") else "**/" + g.removeprefix("./").lstrip("/")
+            if g not in out:
+                out.append(g)
+    return ", ".join(out)
+
+
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
@@ -154,11 +178,14 @@ def build(root: Path) -> tuple[dict[str, bytes], dict[str, list[str]]]:
             if f.is_file() and "__pycache__" not in f.parts:
                 files[f".agents/skills/{f.relative_to(claude / 'skills').as_posix()}"] = f.read_bytes()
 
-    # Rules: Antigravity drops a rule file without a trigger.
+    # Rules: Antigravity drops a rule file without a trigger. A Claude rule scoped with `paths:`
+    # becomes a glob rule, so it loads only near its files there too; the rest stay always_on.
     for rule in sorted((claude / "rules").glob("*.md")):
-        body = rule.read_text(encoding="utf-8")
+        fm, body = split_frontmatter(rule.read_text(encoding="utf-8"))
         title = next((ln.lstrip("# ").strip() for ln in body.splitlines() if ln.startswith("#")), rule.stem)
-        put(f".agents/rules/{rule.name}", f"---\ntrigger: always_on\ndescription: {toml_str(title)}\n---\n<!-- {NOTE} -->\n\n{body}")
+        globs = antigravity_globs(fm.get("paths", ""))
+        trigger = f"trigger: glob\nglobs: {toml_str(globs)}" if globs else "trigger: always_on"
+        put(f".agents/rules/{rule.name}", f"---\n{trigger}\ndescription: {toml_str(title)}\n---\n<!-- {NOTE} -->\n\n{body}")
 
     # Commands: Codex and Antigravity turned commands into skills; we don't duplicate them.
     commands = sorted((claude / "commands").glob("*.md"))
@@ -378,6 +405,10 @@ def self_check() -> int:
     assert fm == {"name": "x", "description": 'a "b"'} and body == "Body $ARGUMENTS\n", (fm, body)
     assert toml_multiline("it's\n") == "'''\nit's\n'''"
     assert toml_multiline("ends'") == '"ends\'"'
+    fm, _ = split_frontmatter('---\npaths:\n  - "research/**"\n  - "**/*.{bib,ris}"\n---\n# R\n')
+    assert antigravity_globs(fm["paths"]) == "**/research/**, **/*.bib, **/*.ris", fm
+    assert antigravity_globs("src/**/*.ts, /docs/*.md") == "**/src/**/*.ts, **/docs/*.md"
+    assert antigravity_globs('["a/**", "b/**"]') == "**/a/**, **/b/**" and antigravity_globs("") == ""
 
     with tempfile.TemporaryDirectory() as d:
         root = Path(d).resolve()
@@ -391,6 +422,7 @@ def self_check() -> int:
         (root / ".claude/agents/rev.md").write_text('---\nname: rev\ndescription: "Reviews. Specifically: <example>"\ntools: Read, Grep\n---\nReview it.\n', encoding="utf-8")
         (root / ".claude/rules").mkdir()
         (root / ".claude/rules/r.md").write_text("# Rule: be careful\n\nText.\n", encoding="utf-8")
+        (root / ".claude/rules/s.md").write_text('---\npaths:\n  - "data/**"\n---\n# Scoped\n\nText.\n', encoding="utf-8")
         (root / ".claude/settings.json").write_text(json.dumps({
             "permissions": {"allow": ["Bash(python:*)"], "ask": ["Bash(git push:*)", "Write(data/raw/**)"],
                             "deny": ["Read(./.env)", "Bash(rm -rf:*)"]},
@@ -431,6 +463,9 @@ def self_check() -> int:
         agent = (root / ".codex/agents/rev.toml").read_text(encoding="utf-8")
         assert 'description = "Reviews."' in agent and "may only use: Read, Grep" in agent
         assert (root / ".agents/rules/r.md").read_text(encoding="utf-8").startswith("---\ntrigger: always_on\n")
+        scoped = (root / ".agents/rules/s.md").read_text(encoding="utf-8")
+        assert scoped.startswith('---\ntrigger: glob\nglobs: "**/data/**"\ndescription: "Scoped"\n---\n'), scoped
+        assert "paths:" not in scoped  # Claude's frontmatter is replaced, not stacked under Antigravity's
         assert (root / ".agents/skills/demo/SKILL.md").exists()
         doc = (root / DOC).read_text(encoding="utf-8")
         assert "`Write(data/raw/**)` (ask) has no equivalent" in doc and "UserPromptSubmit" in doc
