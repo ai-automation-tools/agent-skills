@@ -33,6 +33,7 @@ source. `—` means never checked.
 | **Antigravity CLI (agy) and IDE** | Both read `~/.gemini/config/skills`, the `-AllAgents` target; the CLI also reads `~/.gemini/antigravity-cli/skills`, a retired target `-AllAgents` cleans up | `scripts/install-skills.ps1`, `site/docs/agent-clis.html` | antigravity.google/docs; github.com/google-gemini/gemini-cli/releases | 2026-12-15 |
 | **opencode** | Reads `~/.claude/skills` and `~/.agents/skills` besides its own `~/.config/opencode/skills` (a retired target `-AllAgents` cleans up) | `scripts/install-skills.ps1`, `site/docs/agent-clis.html` | opencode.ai/docs; github.com/anomalyco/opencode/releases (moved from sst/opencode, which redirects) | 2026-12-15 |
 | **Kilo** | Reads `~/.agents/skills` besides its own `~/.kilo/skills` (a retired target `-AllAgents` cleans up); `~/.kilo` counts as a CLI that reads `~/.agents/skills` | `scripts/install-skills.ps1` | kilo.ai/docs; github.com/Kilo-Org/kilocode/releases | 2026-12-15 |
+| **GitHub CLI `gh skill`** | `gh skill install <repo>` discovers only `skills/<name>/SKILL.md`-style layouts, so this repo installs one skill at a time by its exact `SKILL.md` path (`--all` and `gh skill search` find nothing); it writes `metadata.github-*` keys into the installed frontmatter, which `gh skill update` reads, and with no tagged release it installs from `main` (checked on gh 2.106.1) | `site/docs/install.html` | cli.github.com/manual/gh_skill_install; github.com/cli/cli/releases | 2026-12-17 |
 
 ## Tooling and CI
 
