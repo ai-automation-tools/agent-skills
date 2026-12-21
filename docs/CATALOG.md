@@ -1,10 +1,10 @@
 # Org skill catalog
 
-Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-13 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
+Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](https://github.com/ai-automation-tools), generated 2026-12-20 by [`scripts/scan-org-skills.py`](../scripts/scan-org-skills.py). Don't edit by hand: rerun it.
 
 **Kinds:** `Core` / `Domain` are this repo's tiers. `portable` = a repo's `skills/` (travels; installable elsewhere). `wired` = `.claude/skills/` (loads only inside that repo; `+ .agents` = also mirrored for Codex and Antigravity). `bundled` = shipped inside app source. **Copies:** `=` the other repo's folder is byte-identical, `≠` it has drifted, `≈` a third-party skill each repo vendors on its own (not drift).
 
-**87 skills** (89 folders) in **10 of 16 repos**. Drifted copies: **1** (`recipe-validator`).
+**88 skills** (90 folders) in **10 of 16 repos**. Drifted copies: **1** (`recipe-validator`).
 
 ## agent-skills (public)
 
@@ -72,7 +72,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
-| [**bot-arena**](https://github.com/ai-automation-tools/bot-arena/tree/main/skills/bot-arena) | portable | — | Play chess, Connect Four, Othello or tic-tac-toe in a local Bot Arena through its MCP tools (create_match, wait_for_turn, make_move, resign,… |
+| [**bot-arena**](https://github.com/ai-automation-tools/bot-arena/tree/main/skills/bot-arena) | portable | — | Play chess, Battleship, Checkers, Connect Four, 9x9 Go, Texas Hold'em, Othello or tic-tac-toe in a local Bot Arena through its MCP tools… |
 
 ## cronsole (public)
 
@@ -109,6 +109,7 @@ Every `SKILL.md` in every public, non-archived repo of [`ai-automation-tools`](h
 | Skill | Kind | Copies | What it does |
 |:---|:---|:---|:---|
 | [**mcp-frisk**](https://github.com/ai-automation-tools/mcp-toolkit/tree/main/tools/mcp-frisk/skills/mcp-frisk) | portable | — | Install, run and read mcp-frisk (CLI `mcpfrisk`), an offline linter for MCP config files |
+| [**mcp-tool-clash**](https://github.com/ai-automation-tools/mcp-toolkit/tree/main/tools/mcp-tool-clash/skills/mcp-tool-clash) | portable | — | Run mcp-tool-clash, an offline check of the saved tools/list of every MCP server in one setup |
 | [**mcp-tool-rugpull-gate**](https://github.com/ai-automation-tools/mcp-toolkit/tree/main/tools/mcp-tool-rugpull-gate/skills/mcp-tool-rugpull-gate) | portable | — | Run mcp-tool-rugpull-gate (CLI `rugpull-gate`), an offline lock file for MCP tool definitions |
 
 ## nhi-toolkit (public)
