@@ -52,7 +52,7 @@
     reach all of them. -AllAgents installs to each one whose CLIs exist here:
 
       ~/.claude/skills         Claude Code (opencode, and Kilo in Claude Code mode)
-      ~/.agents/skills         Codex, Kimi, opencode, Kilo (shared; ~/.codex/skills is legacy)
+      ~/.agents/skills         Codex, Kimi, opencode, Kilo, Copilot CLI (shared; ~/.codex/skills is legacy)
       ~/.gemini/config/skills  Antigravity IDE and agy (the Antigravity CLI)
 
     The list lives in scripts/install-targets.json, so anything else that installs
@@ -73,7 +73,7 @@
 .PARAMETER AllAgents
     Install to the three global skills directories that cover every agent CLI
     present on this machine (Claude Code, Codex, Kimi, agy, Antigravity IDE,
-    opencode, Kilo) instead of a single -Destination, and remove the copies older
+    opencode, Kilo, Copilot CLI) instead of a single -Destination, and remove the copies older
     runs left in the folders it no longer writes.
     -All is rejected here: it exists for tests and -List.
 
@@ -421,7 +421,7 @@ try {
 
     # Where this lands: one -Destination, or the shared folders every installed CLI reads.
     # The CLIs overlap: opencode also reads ~/.claude/skills and ~/.agents/skills, Kilo
-    # reads ~/.agents/skills, agy reads ~/.gemini/config/skills. So three folders reach
+    # and Copilot CLI read ~/.agents/skills, agy reads ~/.gemini/config/skills. So three folders reach
     # all of them, and writing each CLI's own folder too only listed skills twice.
     # Paths re-checked 2026-11-11 against each CLI's own docs (table on the docs site, site/docs/agent-clis.html).
     # One list, in install-targets.json, so a scheduled sync can read the same targets.
