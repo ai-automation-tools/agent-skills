@@ -30,7 +30,7 @@ It never pushes to `main`. Each run's changes arrive as one `harvest/auto-<date>
 | api-integration-testing | api-agent | mirrored | `skills/domain/api/api-integration-testing` | `26ef9e2` | 2026-11-01 | first harvest promotion, new Domain |
 | api-response-normalization | api-agent | mirrored | `skills/domain/api/api-response-normalization` | `3e60863` | 2026-10-04 | passes tier test — no workspace layout assumed |
 | public-api-evaluation | api-agent | mirrored | `skills/domain/api/public-api-evaluation` | `67058e0` | 2026-11-08 | first harvest promotion, new Domain |
-| rate-limit-and-quota-management | api-agent | mirrored | `skills/domain/api/rate-limit-and-quota-management` | `3e60863` | 2026-09-27 | passes tier test — no workspace layout assumed |
+| rate-limit-and-quota-management | api-agent | mirrored | `skills/domain/api/rate-limit-and-quota-management` | `8cfcebc` | 2026-12-28 | passes tier test — no workspace layout assumed; re-synced 2026-12-28 from source upkeep commit, mirror unedited |
 | build-estimation | business-agent | declined | n/a | `b671856` | 2026-11-29 | wired: names the workspace's /dev-day command; drop it and move to `skills/` |
 | business-analysis | business-agent | declined | n/a | `183eef5` | 2026-11-29 | wired: names AGENTS.md; drop it and move to `skills/` |
 | competitive-intel | business-agent | declined | n/a | `183eef5` | 2026-11-29 | wired: names AGENTS.md; drop it and move to `skills/` |
@@ -96,6 +96,6 @@ It never pushes to `main`. Each run's changes arrive as one `harvest/auto-<date>
 | supply-chain-security | security-agent | declined | n/a | `25ce3d7` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |
 | threat-intelligence | security-agent | mirrored | `skills/domain/security/threat-intelligence` | `25ce3d7` | 2026-11-29 | wired: passes tier test; mentions sibling workspace skills only as pointers |
 | threat-modeling | security-agent | declined | n/a | `2bfa00d` | 2026-11-29 | wired: points at the workspace finding-verifier agent and vulnerability-triage; drop them and move to `skills/` |
-| vulnerability-disclosure | security-agent | mirrored | `skills/domain/security/vulnerability-disclosure` | `2bfa00d` | 2026-11-08 | passes tier test — no workspace layout assumed |
+| vulnerability-disclosure | security-agent | mirrored | `skills/domain/security/vulnerability-disclosure` | `25ce3d7` | 2026-12-28 | passes tier test — no workspace layout assumed; ledger SHA caught up 2026-12-28, mirror already matched source |
 | vulnerability-triage | security-agent | declined | n/a | `2bfa00d` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |
 | web-app-pentest | security-agent | declined | n/a | `2bfa00d` | 2026-11-29 | wired: writes to workspace findings/, artifacts/ or recon/; drop them and move to `skills/` |

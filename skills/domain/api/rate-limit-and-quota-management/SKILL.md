@@ -25,14 +25,21 @@ discovering you crossed it.
 
 | Header | Meaning |
 |:---|:---|
-| `RateLimit-Limit` / `X-RateLimit-Limit` | The ceiling for the current window |
-| `RateLimit-Remaining` / `X-RateLimit-Remaining` | Calls left in this window |
-| `RateLimit-Reset` / `X-RateLimit-Reset` | When the window resets — epoch seconds or delta seconds, and providers disagree on which |
+| `X-RateLimit-Limit` / `RateLimit-Limit` | The ceiling for the current window |
+| `X-RateLimit-Remaining` / `RateLimit-Remaining` | Calls left in this window |
+| `X-RateLimit-Reset` / `RateLimit-Reset` | When the window resets — epoch seconds or delta seconds, and providers disagree on which |
+| `RateLimit-Policy` | IETF draft: the quota (`q`) and window in seconds (`w`) of each named policy |
+| `RateLimit` | IETF draft: per policy, the quota still available (`a`) and the effective window (`w`), e.g. `"default";a=50;w=30` |
 | `Retry-After` | On a `429` or `503`: seconds, or an HTTP date |
+
+The `-Limit`/`-Remaining`/`-Reset` trio is a vendor convention (and early drafts of the
+[IETF RateLimit headers](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/));
+current drafts define only `RateLimit` and `RateLimit-Policy`, and it is not yet an RFC.
+Parse what the provider documents. If `Retry-After` is also present, it wins.
 
 Two details cause real bugs:
 
-- **`RateLimit-Reset` is ambiguous.** Some providers send an absolute epoch, some a
+- **`X-RateLimit-Reset` is ambiguous.** Some providers send an absolute epoch, some a
   relative number of seconds. A value under about 10,000 is almost certainly a
   delta; larger is an epoch. Check the documentation and pin the interpretation in
   the adapter, with a comment saying which one this provider uses.
@@ -64,6 +71,8 @@ class TokenBucket:
 
     def acquire(self, tokens: float = 1.0) -> None:
         """Block until `tokens` are available."""
+        if tokens > self.capacity:
+            raise ValueError("tokens exceeds capacity; this would never return")
         while True:
             with self._lock:
                 now = time.monotonic()
