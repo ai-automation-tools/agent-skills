@@ -27,7 +27,7 @@ One question decides: **would you invoke it from a repo other than the one it wa
 
 - Skills install **flat** as `<skills-dir>/<name>/`, so `name` must be unique **across the whole repo**
   (the installer throws on a collision), and it must equal the leaf folder name. Kebab-case, no personal
-  or project suffixes.
+  or project suffixes. Claude Code reserves `synced` and `anthropic-skills`.
 - The leaf folder is the portable unit: self-contained, nothing that assumes the repo around it.
 - **`resources/skill-data/<tier>/…/<name>/`** mirrors the `skills/` path and holds bulky material about
   a skill (examples, screenshots, sample reports), so the skill stays lean. Its `README.md` is the

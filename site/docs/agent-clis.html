@@ -111,7 +111,7 @@
 which other CLIs&#39; folders they also read, and how you call a skill by name. <strong>Reads the
 <code>-AllAgents</code> copy from</strong> is where the installer&#39;s copy reaches it; <strong>also reads</strong> is the CLI&#39;s
 other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked against each CLI&#39;s docs on
-2026-11-11 (Copilot CLI on 2026-12-24).</p>
+2026-11-11 (Antigravity and Copilot CLI on 2026-12-29).</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
@@ -146,14 +146,14 @@ other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked ag
 <tr>
 <td align="left"><strong>agy</strong> (Antigravity CLI)</td>
 <td align="left"><code>~/.gemini/config/skills</code> (shared with the IDE)</td>
-<td align="left"><code>~/.gemini/antigravity-cli/skills</code>, <code>~/.gemini/skills</code></td>
+<td align="left"><code>~/.agents/skills</code>, <code>~/.gemini/antigravity-cli/skills</code>, <code>~/.gemini/skills</code></td>
 <td align="left"><code>.agents/skills</code> (<code>.agent/skills</code> still works)</td>
 <td align="left"><code>/&lt;name&gt;</code>; <code>/skills reload</code> after adding one</td>
 </tr>
 <tr>
 <td align="left"><strong>Antigravity IDE / App</strong></td>
 <td align="left"><code>~/.gemini/config/skills</code></td>
-<td align="left"><code>~/.gemini/antigravity/skills</code> (IDE, legacy)</td>
+<td align="left"><code>~/.agents/skills</code>, <code>~/.gemini/antigravity/skills</code> (IDE, legacy)</td>
 <td align="left"><code>.agents/skills</code></td>
 <td align="left"><code>/&lt;name&gt;</code> in the App; name it in the prompt in the IDE</td>
 </tr>
@@ -175,7 +175,7 @@ other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked ag
 <td align="left"><strong>GitHub Copilot CLI</strong></td>
 <td align="left"><code>~/.agents/skills</code> (shared)</td>
 <td align="left"><code>~/.copilot/skills</code></td>
-<td align="left"><code>.github/skills</code>, <code>.claude/skills</code>, <code>.agents/skills</code></td>
+<td align="left"><code>.github/skills</code>, <code>.claude/skills</code>, <code>.agents/skills</code>, <code>.copilot/skills</code> (trusted folders, 1.0.129+)</td>
 <td align="left"><code>/&lt;name&gt;</code>; <code>/skills reload</code> after adding one</td>
 </tr>
 </tbody></table></div>
@@ -189,6 +189,7 @@ opencode, Kilo and Copilot CLI all read it. agy and the Antigravity IDE share <c
 So <code>-AllAgents</code> writes <code>~/.claude/skills</code>, <code>~/.agents/skills</code> and <code>~/.gemini/config/skills</code>,
 each only when a CLI that reads it is installed.</li>
 <li><strong>Kimi Code reads both of its folders.</strong> It scans <code>~/.kimi-code/skills</code> and <code>~/.agents/skills</code>, so the <code>-AllAgents</code> copy in <code>~/.agents/skills</code> always reaches it. (The older Kimi CLI read only the first of <code>~/.config/agents/skills</code> and <code>~/.agents/skills</code>; Kimi Code's docs name no such rule.) Source: the <a href="https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/customization/skills.md">Kimi Code skills docs</a>, checked 2026-12-15.</li>
+<li><strong>agy and Antigravity also read <code>~/.agents/skills</code>.</strong> They see the shared copy as well as the one in <code>~/.gemini/config/skills</code>, which wins when the names match. Source: the <a href="https://antigravity.google/docs/skills">Antigravity skills docs</a>, checked 2026-12-29.</li>
 <li><strong>Copilot CLI prefers its own folder.</strong> When a skill of the same name is in both <code>~/.copilot/skills</code> and
 <code>~/.agents/skills</code>, it loads the one in <code>~/.copilot/skills</code>. <code>-AllAgents</code> never writes that folder, so an old copy
 you put there hides the installed one. Source: the <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skills-reference">Copilot CLI skills reference</a>, checked 2026-12-24.</li>

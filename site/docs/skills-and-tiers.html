@@ -142,7 +142,7 @@ description: One-line summary that tells the agent WHEN this skill applies.
 Instructions the agent loads on invocation...
 </code></pre></div>
 <ul>
-<li><strong><code>name</code></strong> — kebab-case, unique. This is what you type to invoke it (<code>/skill-name</code> in Claude Code).</li>
+<li><strong><code>name</code></strong> — kebab-case, unique, and not <code>synced</code> or <code>anthropic-skills</code>, which Claude Code reserves. This is what you type to invoke it (<code>/skill-name</code> in Claude Code).</li>
 <li><strong><code>description</code></strong> — the single most important line. The agent reads <em>only</em> the description to decide whether to load the skill, so it must clearly state the trigger conditions (&quot;Use when…&quot;). Lead with capability, then triggers.</li>
 <li><strong>Body</strong> — the full instructions, principles, checklists, and anti-patterns. Loaded only after invocation, so it can be as detailed as needed.</li>
 </ul>
