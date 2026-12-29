@@ -209,6 +209,9 @@ for skill_md in sorted((REPO / "skills").rglob("SKILL.md")):
 check(not ws_validator.errors, "frontmatter: agent-workspace-builder's validator passes every skill here"
       + (f" ({ws_validator.errors[:3]})" if ws_validator.errors else ""))
 
+check(repo_validator.RESERVED_NAMES == ("synced", "anthropic-skills"),
+      "repo validator: rejects the folder names Claude Code reserves")
+
 if failures:
     print(f"\n{len(failures)} check(s) failed.")
     sys.exit(1)

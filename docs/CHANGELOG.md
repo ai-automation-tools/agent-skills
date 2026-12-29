@@ -26,6 +26,9 @@ Skills named here keep the name they had at the time. The four `-mfs` skills wer
 
 ## Unreleased
 
+**Fixed**
+- Upstream check: `validate-skills.py` fails a skill named `synced` or `anthropic-skills`, which Claude Code silently skips; the Agent CLIs page records that agy and Antigravity also read `~/.agents/skills`, and that Copilot CLI loads project skills from `.copilot/skills`.
+
 **Added**
 - `-AllAgents` reaches GitHub Copilot CLI *(Phase 3)*: `~/.copilot` now counts as a CLI that reads the shared `~/.agents/skills`, so a machine with only Copilot CLI gets Core there (nothing is written to `~/.copilot/skills`). `test-install-skills.ps1` covers that home, and the docs site's Agent CLIs page has a Copilot CLI row. The same table's Codex row shows `$<name>` again instead of a leftover `{{BODY}}` placeholder.
 - The homepage's Install section says Core also installs as a Claude Code plugin, linking the docs.
