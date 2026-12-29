@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Agent CLIs · Agent Skills docs</title>
-  <meta name="description" content="Where Claude Code, Codex, Kimi, agy, Antigravity, opencode and Kilo read skills, and how each calls one by name." />
+  <meta name="description" content="Where Claude Code, Codex, Kimi, agy, Antigravity, opencode, Kilo and Copilot CLI read skills, and how each calls one by name." />
   <link rel="canonical" href="https://agent-skills.ai-automation-tools.dev/docs/agent-clis.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="ai-automation-tools" />
   <meta property="og:title" content="Agent CLIs · Agent Skills docs" />
-  <meta property="og:description" content="Where Claude Code, Codex, Kimi, agy, Antigravity, opencode and Kilo read skills, and how each calls one by name." />
+  <meta property="og:description" content="Where Claude Code, Codex, Kimi, agy, Antigravity, opencode, Kilo and Copilot CLI read skills, and how each calls one by name." />
   <meta property="og:url" content="https://agent-skills.ai-automation-tools.dev/docs/agent-clis.html" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#060606" />
@@ -104,14 +104,14 @@
   <main class="article" id="main">
     <p class="crumb">Get started</p>
     <h1>Agent CLIs</h1>
-    <p class="lede">Where Claude Code, Codex, Kimi, agy, Antigravity, opencode and Kilo read skills, and how each calls one by name.</p>
+    <p class="lede">Where Claude Code, Codex, Kimi, agy, Antigravity, opencode, Kilo and Copilot CLI read skills, and how each calls one by name.</p>
     <div class="prose">
 <h2 id="where-each-agent-cli-looks" tabindex="-1">Where each agent CLI looks</h2>
 <p>Every CLI below reads the same <code>&lt;skill-name&gt;/SKILL.md</code> folder. They differ in where they look,
 which other CLIs&#39; folders they also read, and how you call a skill by name. <strong>Reads the
 <code>-AllAgents</code> copy from</strong> is where the installer&#39;s copy reaches it; <strong>also reads</strong> is the CLI&#39;s
 other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked against each CLI&#39;s docs on
-2026-11-11.</p>
+2026-11-11 (Copilot CLI on 2026-12-24).</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
@@ -134,7 +134,7 @@ other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked ag
 <td align="left"><code>~/.agents/skills</code> (shared)</td>
 <td align="left">— (<code>~/.codex/skills</code> is legacy; a copy there shows up twice)</td>
 <td align="left"><code>.agents/skills</code>, from the cwd up to the repo root</td>
-<td align="left"><code>{{BODY}}lt;name&gt;</code>, or pick from <code>/skills</code></td>
+<td align="left"><code>$&lt;name&gt;</code>, or pick from <code>/skills</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Kimi Code</strong></td>
@@ -171,17 +171,27 @@ other user-scope folders, which <code>-AllAgents</code> leaves alone. Checked ag
 <td align="left"><code>.kilo/skills</code>, <code>.agents/skills</code></td>
 <td align="left"><code>/&lt;name&gt;</code>; <code>/reload</code> mid-session</td>
 </tr>
+<tr>
+<td align="left"><strong>GitHub Copilot CLI</strong></td>
+<td align="left"><code>~/.agents/skills</code> (shared)</td>
+<td align="left"><code>~/.copilot/skills</code></td>
+<td align="left"><code>.github/skills</code>, <code>.claude/skills</code>, <code>.agents/skills</code></td>
+<td align="left"><code>/&lt;name&gt;</code>; <code>/skills reload</code> after adding one</td>
+</tr>
 </tbody></table></div>
 <h2 id="what-follows-from-the-table" tabindex="-1">What follows from the table</h2>
 <ul>
 <li><strong>All of them load a skill on their own</strong> when a request matches its <code>description</code>, so the
 same trigger wording has to work everywhere. Codex can turn that off per skill
 (<code>allow_implicit_invocation</code>), Kimi with <code>disableModelInvocation</code>.</li>
-<li><strong>Three folders reach all seven.</strong> <code>~/.agents/skills</code> is the shared one: Codex, Kimi,
-opencode and Kilo all read it. agy and the Antigravity IDE share <code>~/.gemini/config/skills</code>.
+<li><strong>Three folders reach all eight.</strong> <code>~/.agents/skills</code> is the shared one: Codex, Kimi,
+opencode, Kilo and Copilot CLI all read it. agy and the Antigravity IDE share <code>~/.gemini/config/skills</code>.
 So <code>-AllAgents</code> writes <code>~/.claude/skills</code>, <code>~/.agents/skills</code> and <code>~/.gemini/config/skills</code>,
 each only when a CLI that reads it is installed.</li>
 <li><strong>Kimi Code reads both of its folders.</strong> It scans <code>~/.kimi-code/skills</code> and <code>~/.agents/skills</code>, so the <code>-AllAgents</code> copy in <code>~/.agents/skills</code> always reaches it. (The older Kimi CLI read only the first of <code>~/.config/agents/skills</code> and <code>~/.agents/skills</code>; Kimi Code's docs name no such rule.) Source: the <a href="https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/customization/skills.md">Kimi Code skills docs</a>, checked 2026-12-15.</li>
+<li><strong>Copilot CLI prefers its own folder.</strong> When a skill of the same name is in both <code>~/.copilot/skills</code> and
+<code>~/.agents/skills</code>, it loads the one in <code>~/.copilot/skills</code>. <code>-AllAgents</code> never writes that folder, so an old copy
+you put there hides the installed one. Source: the <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#skills-reference">Copilot CLI skills reference</a>, checked 2026-12-24.</li>
 <li><strong>opencode still sees two copies</strong>, from <code>~/.claude/skills</code> and <code>~/.agents/skills</code> (Kilo too,
 with Claude Code compatibility on). Claude Code reads only its own folder, so dropping either
 would cost a CLI its skills. The copies are byte-identical, so nothing conflicts.</li>
@@ -190,7 +200,7 @@ would cost a CLI its skills. The copies are byte-identical, so nothing conflicts
 next <code>-AllAgents</code> run removes the folders there that are named like a skill it installs, and
 leaves anything else in them alone. <code>-WhatIf</code> shows what it would remove.</li>
 <li><strong>Restart or reload after installing.</strong> Claude Code and Kilo re-scan at session start, agy
-on <code>/skills reload</code>, and Codex picks up changes on its own (restart it if one doesn&#39;t appear).</li>
+and Copilot CLI on <code>/skills reload</code>, and Codex picks up changes on its own (restart it if one doesn&#39;t appear).</li>
 <li><strong>The folder name must match <code>name:</code>.</strong> Kilo enforces it; the rest just expect it.</li>
 </ul>
 <h2 id="invoking-a-skill" tabindex="-1">Invoking a skill</h2>

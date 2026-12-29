@@ -12,7 +12,8 @@
        under a second category, and asserts the install throws on the collision.
     4. Runs -AllAgents with HOME pointed at a fake home in the temp directory and
        asserts it writes the three shared folders, skips absent CLIs, and removes old
-       copies from the folders it no longer writes without touching anything else.
+       copies from the folders it no longer writes without touching anything else. A home
+       with only ~/.copilot gets Core in ~/.agents/skills and nowhere else.
     5. Ownership: a hand-made same-named skill survives without -Force and is replaced
        with it; a previous install (marked, or an unmarked copy of a shipped SKILL.md)
        is replaced silently.
@@ -135,6 +136,20 @@ try {
     Assert (-not (Test-Path (Join-Path $fakeHome ".config/opencode/skills/$one"))) "-AllAgents removes an old copy ($one) from a retired folder"
     Assert (Test-Path (Join-Path $fakeHome '.config/opencode/skills/my-own-skill')) '-AllAgents leaves a skill it did not install alone'
     Assert (-not (Get-ChildItem -Path $fakeHome -Recurse -Directory -Force -Filter '.agent-skills-staging')) 'no staging folder is left behind'
+
+    # Copilot CLI alone: it reads ~/.agents/skills, so that folder is written and its own is not.
+    $copilotHome = Join-Path $Tmp 'copilothome'
+    New-Item -ItemType Directory -Path (Join-Path $copilotHome '.copilot') -Force | Out-Null
+    try {
+        $env:HOME = $copilotHome; $env:USERPROFILE = $copilotHome
+        & $pwsh -NoProfile -File $Installer -AllAgents -ToolList $NoTools *> $null
+        Assert ($LASTEXITCODE -eq 0) '-AllAgents exits cleanly with only Copilot CLI present'
+    } finally { $env:HOME, $env:USERPROFILE = $saved }
+    $got = @(Get-ChildItem -Path (Join-Path $copilotHome '.agents/skills') -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name | Sort-Object)
+    Assert (-not (Compare-Object $coreExpected $got)) 'Copilot CLI alone gets the Core tier in ~/.agents/skills'
+    foreach ($d in '.copilot/skills', '.claude', '.gemini') {
+        Assert (-not (Test-Path (Join-Path $copilotHome $d))) "Copilot CLI alone: ~/$d is not created"
+    }
 
     # 5. Ownership. A hand-made folder with a library skill's name is the user's own.
     $own  = Join-Path $Tmp 'own'
