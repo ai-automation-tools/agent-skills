@@ -7,7 +7,8 @@ Standard library only, so it runs the same on Windows and in CI:
 
 Checks, for every leaf skill (a folder that directly holds a SKILL.md):
   - the YAML frontmatter parses (hand-parsed: it's a small, known shape)
-  - `name` is kebab-case, at most 64 characters, equals its leaf folder, and is unique across all tiers
+  - `name` is kebab-case, at most 64 characters, equals its leaf folder, is unique across all tiers, and
+    is not a name Claude Code reserves (`synced`, `anthropic-skills`)
   - `description` exists and is 40-1,024 characters long
   - every skill-relative path the body names (scripts/..., references/...,
     prompts/..., evals/...) exists inside the skill
@@ -37,6 +38,8 @@ TOP_KEY = re.compile(r"^([A-Za-z_][\w-]*):\s*(.*)$")
 # YAML forbids ': ' and ' #' inside an unquoted value. A hand parser reads past them, but Claude
 # Code's YAML parser rejects the whole frontmatter and the skill loses its description.
 PLAIN_BAD = re.compile(r": |:$| #")
+# Claude Code silently skips a skill with one of these folder names (code.claude.com/docs/en/skills).
+RESERVED_NAMES = ("synced", "anthropic-skills")
 # A skill-relative file path: not glued to a preceding path segment (so
 # `site/scripts/x.ts` is someone else's file), and ending in a file extension.
 BODY_PATH = re.compile(
@@ -144,6 +147,8 @@ def main():
                 fail(rel, f"name {name!r} is not kebab-case")
             if len(name) > 64:  # open spec: agentskills.io/specification
                 fail(rel, f"name is {len(name)} characters; the open spec caps it at 64")
+            if name in RESERVED_NAMES:
+                fail(rel, f"name {name!r} is reserved by Claude Code, which will not load it")
             if name != folder:
                 fail(rel, f"name {name!r} does not match its folder {folder!r}")
             if name in seen:
