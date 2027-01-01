@@ -24,6 +24,7 @@
         "./skills/core/cooking/recipe-validator",
         "./skills/core/documentation/docs-html-library",
         "./skills/core/documentation/repo-docs-builder",
+        "./skills/core/engineering/commit-msg-writer",
         "./skills/core/engineering/debugging-methodology",
         "./skills/core/engineering/diff-carve",
         "./skills/core/engineering/full-stack-feature",

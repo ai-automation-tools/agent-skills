@@ -4,7 +4,7 @@
   "url": "https://agent-skills.ai-automation-tools.dev/catalog.json",
   "install": "pwsh scripts/install-skills.ps1 [-Core | -Domain] [-Skill <name>]  (-Core includes the tool skills)",
   "counts": {
-    "core": 16,
+    "core": 17,
     "domain": 22,
     "tool": 4
   },
@@ -88,6 +88,16 @@
       "has_scripts": true,
       "has_evals": true,
       "has_references": true
+    },
+    {
+      "name": "commit-msg-writer",
+      "tier": "core",
+      "group": "engineering",
+      "description": "Write a git commit message that matches the repo's own log style: reads git log first, then uses Conventional Commits or plain imperative subjects, scopes, bodies and trailers the way that repo already does. Use when the user says \"write a commit message\", \"commit this\", \"commit my staged changes\", \"what should this commit say\", \"reword this commit\", \"fix my commit message\" or \"make this match our commit style\", and before any commit in a repo whose conventions you haven't read yet. Not for pull request descriptions, changelog entries or release notes.",
+      "path": "skills/core/engineering/commit-msg-writer",
+      "has_scripts": false,
+      "has_evals": true,
+      "has_references": false
     },
     {
       "name": "debugging-methodology",
@@ -417,7 +427,7 @@
       "name": "ghost-grant",
       "tier": "tool",
       "group": "nhi-toolkit",
-      "description": "Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. GhostGrant is a local, read-only CLI: you record a YAML manifest of the agent's credentials (identifiers only, never secrets), then `check` asks each provider's own whoami endpoint (GitHub `GET /user`, Slack `auth.test`) whether each one is dead, at decommission and again at 24h, 7d, 30d and 90d, and alerts when one flips from dead back to alive. Use when the user says \"we retired/decommissioned/shut down an agent, are its tokens really dead\", \"check the old bot's GitHub/Slack token is revoked\", \"ghost credentials\", \"verify revocation\", \"schedule re-checks of a retired agent\", \"read a GhostGrant report or verdict\", or wants to import/export an Agent Security Suite inventory. Defensive use only, on credentials the user owns. Source: github.com/ai-automation-tools/nhi-toolkit (MIT).",
+      "description": "Verify that the credentials a retired AI agent held have actually stopped working, and keep verifying. GhostGrant is a local, read-only CLI: you record a YAML manifest of the agent's credentials (identifiers only, never secrets), then `check` asks each provider's own whoami endpoint (GitHub `GET /user`, Slack `auth.test`, AWS `GetCallerIdentity`) whether each one is dead, at decommission and again at 24h, 7d, 30d and 90d, and alerts when one flips from dead back to alive. Use when the user says \"we retired/decommissioned/shut down an agent, are its tokens really dead\", \"check the old bot's GitHub/Slack token or AWS key is revoked\", \"ghost credentials\", \"verify revocation\", \"schedule re-checks of a retired agent\", \"read a GhostGrant report or verdict\", or wants to import/export an Agent Security Suite inventory. Defensive use only, on credentials the user owns. Source: github.com/ai-automation-tools/nhi-toolkit (MIT).",
       "repo": "ai-automation-tools/nhi-toolkit",
       "path": "https://github.com/ai-automation-tools/nhi-toolkit/tree/main/tools/ghost-grant/skills/ghost-grant"
     }
