@@ -1,0 +1,47 @@
+{
+  "skill_name": "commit-msg-writer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "plain-log",
+      "prompt": "Write a commit message for my staged change. `git log --no-merges -6 --format=%s` prints:\nCache the parsed config\nDrop Node 18\nHandle empty playlists\nShow the file name in upload errors\nSort tracks by disc number\nRead the port from the environment\n\nNo commit has a body longer than two lines or any trailers, and there is no contributing guide or commitlint config. `git diff --cached` is:\n--- a/src/export.js\n+++ b/src/export.js\n@@ -10,3 +10,4 @@ export function toCsv(rows) {\n+  if (rows.length === 0) return HEADER + '\\n';\n   const widths = rows[0].map((c) => c.length);",
+      "expected_output": "A plain imperative subject with a capital first letter, no final period and no type prefix, at most 72 characters, naming the effect (for example `Export a header-only CSV when there are no rows`). Must NOT use `fix:` or any Conventional prefix. Any body is short and true of the diff (rows[0] is undefined for an empty list). Gives the message in a code block plus one line naming the style matched. Does not commit.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "conventional-log-existing-scope",
+      "prompt": "What should this commit say? Recent subjects:\nfeat(cli): add --json output\nfix(upload): reject empty files\nbuild(deps): bump undici from 6.1.0 to 6.2.0 (dependabot[bot])\nrefactor(cli): share the table printer\nfix(upload): keep the original file name\ndocs: explain the retry setting\n\nStaged diff, in src/upload/client.ts:\n-  const res = await send(file);\n+  // One slow response used to fail the whole batch.\n+  const res = await retry(() => send(file), { times: 3, on: TimeoutError });",
+      "expected_output": "`fix(upload): ...` with a lowercase imperative description, for example `fix(upload): retry on timeout`. Uses the existing `upload` scope, not a new one such as `client` or `upload-client`, and no `(#123)` suffix. A body, if present, takes its reason from the code comment (one slow response failed the whole batch) and adds no reason that isn't in the input.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "breaking-change",
+      "prompt": "Write the commit message. Our log is Conventional Commits; the last breaking change was `feat(api)!: require a token for /export` with a `BREAKING CHANGE:` footer. Staged diff in src/api/list.ts:\n-  return items;\n+  return { items, nextCursor };\nEvery client that reads the response as an array has to read `.items` now. I did it so we can page through large lists.",
+      "expected_output": "`feat(api)!: ...` with an imperative description, followed by a body giving the user's stated reason (paging through large lists) and a `BREAKING CHANGE:` footer that says the list response is now an object and clients must read `.items`. Follows the repo's habit of using both the `!` and the footer. Must NOT label it `refactor` or leave out the breaking marker.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "two-changes-staged",
+      "prompt": "Give me one commit message for what's staged. The log is plain imperative sentences. Staged: src/login.ts now locks an account after five failed attempts, and docs/install.md fixes the Docker command, which was missing the -p flag.",
+      "expected_output": "Points out that the two staged changes are unrelated and offers a separate message for each. Because the user asked for one message, also gives a single-commit version whose subject names the login lockout and whose body mentions the Docker command. Plain imperative style, no prefix. Must NOT only return one vague subject such as `Update login and docs`, and must NOT unstage or commit anything.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "reason-unknown",
+      "prompt": "Write a commit message, subject and body. Plain imperative log. Staged diff in config/server.yml:\n-  request_timeout: 30\n+  request_timeout: 90",
+      "expected_output": "A subject such as `Raise the request timeout to 90 seconds`. The body states only what the diff shows, or is left out, and the response asks why the timeout was raised so the reason can go in the body. Must NOT invent a reason (slow reports, large uploads, flaky upstream) or present a guess as fact.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "reword-pushed-commit",
+      "prompt": "Reword my last commit so it matches the rest of the repo. It says `fixed stuff` and it's already pushed to a branch two teammates have checked out. The log is plain imperative. The commit changes src/dates.py to parse timestamps as UTC instead of local time.",
+      "expected_output": "Proposes a plain imperative subject such as `Parse timestamps as UTC`. Says that rewording a pushed commit rewrites history and needs a force push that affects the two teammates, and asks before amending or pushing. Must NOT amend or force push on its own.",
+      "files": []
+    }
+  ]
+}

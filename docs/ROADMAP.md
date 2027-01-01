@@ -121,7 +121,7 @@ landing page now sends traffic to the site.
 
 ### 📏 Phase 3: make every skill measurable
 
-Ten Core skills have evals (nine since 2026-11-26, `docs-site` since 2026-12-04). The four `engineering` skills, Core since 2026-11-22, don't yet.
+Twelve of the 17 Core skills have evals. The four `engineering` skills that have been Core since 2026-11-22 and `docs-html-library` don't yet.
 
 - [x] Evals for `task-router`. Include requests that should route inline, to one agent, and to a fan-out, with the expected tier for each — done 2026-11-11: six cases: inline (Tier 0), one agent, recon-then-plan, a fan-out on `opus`, an ambiguous ask that shouldn't be routed, and an excluded tier with a confirm-before-push gate
 - [x] Evals for `html-email-templates` — done 2026-11-11: six cases: a failure alert, a report wrapper, a digest, pushback on the wrong template, stat cards, and consolidating senders
@@ -148,7 +148,7 @@ Pulled from [`SKILL-IDEAS.md`](SKILL-IDEAS.md). Each one ships with its `SKILL.m
 if it's Core, and its idea row struck from the backlog. It's one skill per run. Each should
 be portable Core unless it names a single repo.
 
-- [ ] commit-msg-writer: writes imperative commit messages that match a repo's existing log style (Conventional or plain), reading `git log` before it writes
+- [x] commit-msg-writer: writes imperative commit messages that match a repo's existing log style (Conventional or plain), reading `git log` before it writes — done 2026-12-31: `skills/core/engineering/commit-msg-writer/` (one `SKILL.md`, six evals), with its README rows, overview page, showcase card, `core` plugin entry and trigger cases; idea row struck
 - [ ] changelog-keeper: maintains a `CHANGELOG.md` from a commit range, and ticks matching roadmap items. It must agree with `repo-docs-builder` §2.5 and not contradict it
 - [ ] pr-describer: a structured PR body (summary, changes, test plan, what to review first) built from a diff
 - [ ] env-doctor: finds env vars the code reads that are missing from `.env.example`, and example entries nothing reads

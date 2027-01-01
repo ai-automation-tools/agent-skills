@@ -92,6 +92,13 @@
       ],
       "skip": ["Generate Jest and React Testing Library tests for the Button component in src/components/Button.tsx."]
     },
+    "commit-msg-writer": {
+      "load": [
+        "Write a commit message for this change: the uploader now retries three times when a request times out.",
+        "My last commit just says 'fixed stuff'. Reword it so it matches how the rest of this repo's commits are written."
+      ],
+      "skip": ["Write the pull request description for my branch: a summary, a test plan and what to review first."]
+    },
     "debugging-methodology": {
       "load": [
         "This endpoint returns a 500 about one request in fifty, and I've changed four things trying to fix it. Help me actually pin it down.",

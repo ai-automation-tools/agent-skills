@@ -94,7 +94,7 @@
       <h1>Capabilities the agent loads <em>only</em> when it needs them.</h1>
       <p class="lede">
         A skill is one <code>SKILL.md</code>, YAML frontmatter and a set of instructions, that
-        stays out of the model's context until it's invoked. This is the Core catalog: <!-- gen:core-count-word -->sixteen<!-- /gen:core-count-word -->
+        stays out of the model's context until it's invoked. This is the Core catalog: <!-- gen:core-count-word -->seventeen<!-- /gen:core-count-word -->
         portable skills that assume nothing about the repository you're standing in.
       </p>
       <div class="cta">
@@ -133,7 +133,7 @@
   </div>
 
   <dl class="strip">
-    <div><dt>Core skills</dt><dd><!-- gen:core-count -->16<!-- /gen:core-count --></dd></div>
+    <div><dt>Core skills</dt><dd><!-- gen:core-count -->17<!-- /gen:core-count --></dd></div>
     <div><dt>Categories</dt><dd><!-- gen:category-count -->07<!-- /gen:category-count --></dd></div>
     <div><dt>Files per skill</dt><dd>01</dd></div>
     <div><dt>Dependencies</dt><dd>00</dd></div>
@@ -145,19 +145,19 @@
       <p class="eyebrow"><b>01</b> · Catalog</p>
       <h2>Core skills</h2>
       <p class="sub">
-        <!-- gen:core-count-Word -->Sixteen<!-- /gen:core-count-Word --> skills across <!-- gen:category-count-word -->seven<!-- /gen:category-count-word --> categories. Every one installs <em>flat</em> into
+        <!-- gen:core-count-Word -->Seventeen<!-- /gen:core-count-Word --> skills across <!-- gen:category-count-word -->seven<!-- /gen:category-count-word --> categories. Every one installs <em>flat</em> into
         <code>~/.claude/skills</code>, so a name must be unique across the whole repo.
       </p>
     </div>
 
     <div class="filters reveal" role="group" aria-label="Filter skills by category">
       <!-- gen:chips -->
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>16</span></button>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>17</span></button>
         <button class="chip" type="button" data-filter="automation" aria-pressed="false">Automation <span>4</span></button>
         <button class="chip" type="button" data-filter="business" aria-pressed="false">Business <span>1</span></button>
         <button class="chip" type="button" data-filter="cooking" aria-pressed="false">Cooking <span>1</span></button>
         <button class="chip" type="button" data-filter="documentation" aria-pressed="false">Documentation <span>2</span></button>
-        <button class="chip" type="button" data-filter="engineering" aria-pressed="false">Engineering <span>5</span></button>
+        <button class="chip" type="button" data-filter="engineering" aria-pressed="false">Engineering <span>6</span></button>
         <button class="chip" type="button" data-filter="image-gen" aria-pressed="false">Image-Gen <span>1</span></button>
         <button class="chip" type="button" data-filter="web" aria-pressed="false">Web <span>2</span></button>
       <!-- /gen:chips -->
@@ -482,6 +482,38 @@
         </article>
 
         <!-- 12 -->
+        <article class="card reveal" data-category="engineering" data-skill="commit-msg-writer">
+          <div class="card-media">
+            <div class="shot-fallback" aria-hidden="true">
+              <span class="glyph">✍️</span>
+              <b>commit-msg-writer</b>
+              <small>screenshot to come</small>
+            </div>
+            <span class="idx">12</span>
+          </div>
+          <div class="card-body">
+            <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
+            <h3 class="card-title"><span class="glyph" aria-hidden="true">✍️</span><code>commit-msg-writer</code></h3>
+            <p class="tagline">A commit message that reads like the repo's own log.</p>
+            <ul class="caps" aria-label="Ships with"><li class="tag" title="Ships eval cases">evals</li></ul>
+            <ul class="feat">
+              <li>Reads the contributing rules and <code>git log</code> before writing a word</li>
+              <li>Conventional Commits or plain sentences, whichever the repo uses</li>
+              <li>Scopes and trailers only from the ones already in use</li>
+              <li>Describes the staged diff, and never invents a reason for it</li>
+              <li>Commits, amends or pushes only when asked</li>
+            </ul>
+            <div class="card-foot">
+              <button class="cmd" type="button" data-copy="pwsh scripts/install-skills.ps1 -Core -Skill commit-msg-writer" title="Copy install command">
+                <span class="cmd-text">-Skill commit-msg-writer</span>
+                <span class="cmd-icon" aria-hidden="true">copy</span>
+              </button>
+              <a class="link" href="https://github.com/ai-automation-tools/agent-skills/blob/main/skills/core/engineering/commit-msg-writer/SKILL.md" target="_blank" rel="noopener">SKILL.md <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 -->
         <article class="card reveal" data-category="engineering" data-skill="debugging-methodology">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -489,7 +521,7 @@
               <b>debugging-methodology</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">12</span>
+            <span class="idx">13</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -512,7 +544,7 @@
           </div>
         </article>
 
-        <!-- 13 -->
+        <!-- 14 -->
         <article class="card reveal" data-category="engineering" data-skill="diff-carve">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -520,7 +552,7 @@
               <b>diff-carve</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">13</span>
+            <span class="idx">14</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -544,7 +576,7 @@
           </div>
         </article>
 
-        <!-- 14 -->
+        <!-- 15 -->
         <article class="card reveal" data-category="engineering" data-skill="full-stack-feature">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -552,7 +584,7 @@
               <b>full-stack-feature</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">14</span>
+            <span class="idx">15</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -576,7 +608,7 @@
           </div>
         </article>
 
-        <!-- 15 -->
+        <!-- 16 -->
         <article class="card reveal" data-category="engineering" data-skill="performance-optimization">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -584,7 +616,7 @@
               <b>performance-optimization</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">15</span>
+            <span class="idx">16</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -607,7 +639,7 @@
           </div>
         </article>
 
-        <!-- 16 -->
+        <!-- 17 -->
         <article class="card reveal" data-category="engineering" data-skill="testing-strategy">
           <div class="card-media">
             <div class="shot-fallback" aria-hidden="true">
@@ -615,7 +647,7 @@
               <b>testing-strategy</b>
               <small>screenshot to come</small>
             </div>
-            <span class="idx">16</span>
+            <span class="idx">17</span>
           </div>
           <div class="card-body">
             <span class="cat" data-cat="engineering"><i aria-hidden="true"></i>Engineering</span>
@@ -805,7 +837,7 @@
       </div>
       <div class="install-cmds reveal">
         <div class="codeblock">
-          <div class="codeblock-head"><span>Core: all <!-- gen:core-count-word -->sixteen<!-- /gen:core-count-word --></span><button class="copy" type="button" data-copy="pwsh scripts/install-skills.ps1 -Core" aria-label="Copy command">copy</button></div>
+          <div class="codeblock-head"><span>Core: all <!-- gen:core-count-word -->seventeen<!-- /gen:core-count-word --></span><button class="copy" type="button" data-copy="pwsh scripts/install-skills.ps1 -Core" aria-label="Copy command">copy</button></div>
           <pre><code><span class="p">pwsh</span> scripts/install-skills.ps1 <span class="f">-Core</span></code></pre>
         </div>
         <div class="codeblock">

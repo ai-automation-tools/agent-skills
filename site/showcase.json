@@ -151,6 +151,18 @@
       ]
     },
     {
+      "name": "commit-msg-writer",
+      "glyph": "✍️",
+      "tagline": "A commit message that reads like the repo's own log.",
+      "features": [
+        "Reads the contributing rules and <code>git log</code> before writing a word",
+        "Conventional Commits or plain sentences, whichever the repo uses",
+        "Scopes and trailers only from the ones already in use",
+        "Describes the staged diff, and never invents a reason for it",
+        "Commits, amends or pushes only when asked"
+      ]
+    },
+    {
       "name": "debugging-methodology",
       "glyph": "🐞",
       "tagline": "Find the cause, not a fix that happens to make the symptom go away.",
